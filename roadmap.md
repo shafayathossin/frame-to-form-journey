@@ -5,6 +5,7 @@
 - [x] Redesign homepage header and opening section in the chosen premium direction.
 - [x] Arrange courses, enrollment information, and a review section in the requested order.
 - [x] Verify the redesigned homepage and navigation on desktop and phone.
-- [ ] Replace the homepage visual design with modern courses, sliding kitchen highlights, live cooking and video sections.
-- [ ] Verify the new homepage interactions and phone layout.
-- [ ] Add a student-cooking video showcase; actual recordings are needed for playback.
+- [x] Replace the homepage visual design with modern courses, sliding kitchen highlights, live cooking and video sections.
+- [x] Verify the new homepage interactions and phone layout.
+- [x] Add a student-cooking video showcase.
+- [ ] Student video playback: waiting for the user's recordings or video links.
