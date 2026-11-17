@@ -39,5 +39,5 @@ export const courseCatalog = [
       { title: 'Donuts & Muffins', items: ['Donut', 'Muffin'] },
       { title: 'Bread', items: ['White Bread', 'Croissant'] },
     ], orientation: ['Bakery equipment safety', 'Baking tools & measuring techniques', 'Ingredients & their functions', 'Oven safety & temperature control', 'Dough & batter handling basics'] },
-];
+] as const;
 export const formatCourseFee = (fee: number) => `৳${fee.toLocaleString('en-US')}`;
