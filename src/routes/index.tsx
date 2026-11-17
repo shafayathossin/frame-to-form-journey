@@ -3,7 +3,7 @@ import { useEffect, useState } from "react";
 import * as Dialog from "@radix-ui/react-dialog";
 import { createFileRoute } from "@tanstack/react-router";
 import { Button } from "@/components/ui/button";
-import { ArrowUpRight, Menu, X, Quote, ChefHat } from "lucide-react";
+import { ArrowUpRight, Menu, X, Quote } from "lucide-react";
 import capturedCSS from "../styles/site.css?raw";
 
 export const Route = createFileRoute("/")({
