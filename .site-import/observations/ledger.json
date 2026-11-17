@@ -1,0 +1,802 @@
+[
+  {
+    "site": "source",
+    "route": "https://frame-to-form-men.lovable.app/",
+    "viewport": "desktop",
+    "trigger": "top",
+    "scroll": 0,
+    "screenshot": "/tmp/browser/import-review/source-desktop-top.png"
+  },
+  {
+    "site": "source",
+    "route": "https://frame-to-form-men.lovable.app/",
+    "viewport": "desktop",
+    "trigger": "Courses-dropdown",
+    "scroll": 0,
+    "screenshot": "/tmp/browser/import-review/source-desktop-Courses-dropdown.png"
+  },
+  {
+    "site": "source",
+    "route": "https://frame-to-form-men.lovable.app/",
+    "viewport": "desktop",
+    "trigger": "Student-Life-dropdown",
+    "scroll": 0,
+    "screenshot": "/tmp/browser/import-review/source-desktop-Student-Life-dropdown.png"
+  },
+  {
+    "site": "source",
+    "route": "https://frame-to-form-men.lovable.app/",
+    "viewport": "desktop",
+    "trigger": "section-0",
+    "scroll": 0,
+    "screenshot": "/tmp/browser/import-review/source-desktop-section-0.png",
+    "expected": {
+      "id": "top",
+      "y": 0,
+      "h": 1033,
+      "text": "BANGLADESH CHEF ACADEMY\n\nTURN YOUR PASSION FOR COOKING INTO A PROFESSION.\n\nLearn professional culinary skills from expert chefs. Master international cuisines, develop practical ex"
+    },
+    "header": "fixed inset-x-0 top-0 z-50 transition-all duration-500 border-b border-transparent bg-transparent"
+  },
+  {
+    "site": "source",
+    "route": "https://frame-to-form-men.lovable.app/",
+    "viewport": "desktop",
+    "trigger": "section-1",
+    "scroll": 1033,
+    "screenshot": "/tmp/browser/import-review/source-desktop-section-1.png",
+    "expected": {
+      "id": "courses",
+      "y": 1032.640625,
+      "h": 1541,
+      "text": "THIS MONTH'S MENU OF COURSES\n\nFour disciplines. One month each.\n\nFocused, practical courses taught in a professional kitchen \u2014 12 classes per course, 10 of them hands-on.\n\nAPPLY FO"
+    },
+    "header": "fixed inset-x-0 top-0 z-50 transition-all duration-500 border-b border-hairline bg-ivory/95 backdrop-blur-md"
+  },
+  {
+    "site": "source",
+    "route": "https://frame-to-form-men.lovable.app/",
+    "viewport": "desktop",
+    "trigger": "section-2",
+    "scroll": 2573,
+    "screenshot": "/tmp/browser/import-review/source-desktop-section-2.png",
+    "expected": {
+      "id": "about",
+      "y": 2573.703125,
+      "h": 983,
+      "text": "10/12\n\nClasses in every course are practical, hands-on kitchen sessions.\n\nABOUT THE ACADEMY\n\nWhere passion meets professional culinary excellence\n\nBangladesh Chef Academy is dedica"
+    },
+    "header": "fixed inset-x-0 top-0 z-50 transition-all duration-500 border-b border-hairline bg-ivory/95 backdrop-blur-md"
+  },
+  {
+    "site": "source",
+    "route": "https://frame-to-form-men.lovable.app/",
+    "viewport": "desktop",
+    "trigger": "section-3",
+    "scroll": 3557,
+    "screenshot": "/tmp/browser/import-review/source-desktop-section-3.png",
+    "expected": {
+      "id": "why",
+      "y": 3556.84375,
+      "h": 800,
+      "text": "WHY CHOOSE US\n\nBuilt in the kitchen, not the classroom.\n\nEverything about our training is designed to give you real, practical confidence.\n\nHands-on Practical Training\n\n10 of every"
+    },
+    "header": "fixed inset-x-0 top-0 z-50 transition-all duration-500 border-b border-hairline bg-ivory/95 backdrop-blur-md"
+  },
+  {
+    "site": "source",
+    "route": "https://frame-to-form-men.lovable.app/",
+    "viewport": "desktop",
+    "trigger": "section-4",
+    "scroll": 4357,
+    "screenshot": "/tmp/browser/import-review/source-desktop-section-4.png",
+    "expected": {
+      "id": "training",
+      "y": 4357.09375,
+      "h": 1833,
+      "text": "PRACTICAL TRAINING EXPERIENCE\n\nLearning happens at the station.\n\nA look inside the kitchen \u2014 knife work, live fire, dough, pastry and international technique.\n\n01\nChefs preparing f"
+    },
+    "header": "fixed inset-x-0 top-0 z-50 transition-all duration-500 border-b border-hairline bg-ivory/95 backdrop-blur-md"
+  },
+  {
+    "site": "source",
+    "route": "https://frame-to-form-men.lovable.app/",
+    "viewport": "desktop",
+    "trigger": "section-5",
+    "scroll": 6190,
+    "screenshot": "/tmp/browser/import-review/source-desktop-section-5.png",
+    "expected": {
+      "id": "instructors",
+      "y": 6189.78125,
+      "h": 999,
+      "text": "OUR INSTRUCTORS\n\nLearn from chefs who cook for a living.\n\nOur chef instructors guide every class at the station \u2014 demonstrating, correcting and coaching.\n\nPHOTO TO BE ADDED\nInstruc"
+    },
+    "header": "fixed inset-x-0 top-0 z-50 transition-all duration-500 border-b border-hairline bg-ivory/95 backdrop-blur-md"
+  },
+  {
+    "site": "source",
+    "route": "https://frame-to-form-men.lovable.app/",
+    "viewport": "desktop",
+    "trigger": "section-6",
+    "scroll": 7189,
+    "screenshot": "/tmp/browser/import-review/source-desktop-section-6.png",
+    "expected": {
+      "id": "student-life",
+      "y": 7188.796875,
+      "h": 1187,
+      "text": "STUDENT EXPERIENCE\n\nThe journey from student to cook.\n01\nPractical learning\n\nYou cook from the very first class \u2014 technique learned by doing.\n\n02\nProfessional cooking techniques\n\nK"
+    },
+    "header": "fixed inset-x-0 top-0 z-50 transition-all duration-500 border-b border-hairline bg-ivory/95 backdrop-blur-md"
+  },
+  {
+    "site": "source",
+    "route": "https://frame-to-form-men.lovable.app/",
+    "viewport": "desktop",
+    "trigger": "section-7",
+    "scroll": 8376,
+    "screenshot": "/tmp/browser/import-review/source-desktop-section-7.png",
+    "expected": {
+      "id": "admission",
+      "y": 8376.0625,
+      "h": 665,
+      "text": "ADMISSIONS OPEN\n\nYOUR CULINARY JOURNEY STARTS HERE.\n\nTake the first step toward developing your professional culinary skills.\n\nAPPLY FOR ADMISSION\nEXPLORE COURSES"
+    },
+    "header": "fixed inset-x-0 top-0 z-50 transition-all duration-500 border-b border-hairline bg-ivory/95 backdrop-blur-md"
+  },
+  {
+    "site": "source",
+    "route": "https://frame-to-form-men.lovable.app/",
+    "viewport": "desktop",
+    "trigger": "section-8",
+    "scroll": 8957,
+    "screenshot": "/tmp/browser/import-review/source-desktop-section-8.png",
+    "expected": {
+      "id": "contact",
+      "y": 9041.328125,
+      "h": 1213,
+      "text": "CONTACT & ADMISSION\n\nVisit the kitchen. Ask us anything.\n\nQuestions about courses or admission? Send us a message or reach the academy directly.\n\nADDRESS\n\n[Academy address \u2014 to be "
+    },
+    "header": "fixed inset-x-0 top-0 z-50 transition-all duration-500 border-b border-hairline bg-ivory/95 backdrop-blur-md"
+  },
+  {
+    "site": "source",
+    "route": "https://frame-to-form-men.lovable.app/",
+    "viewport": "desktop",
+    "trigger": "bottom",
+    "scroll": 8957,
+    "screenshot": "/tmp/browser/import-review/source-desktop-bottom.png"
+  },
+  {
+    "site": "source",
+    "route": "https://frame-to-form-men.lovable.app/",
+    "viewport": "desktop",
+    "trigger": "returned-top",
+    "scroll": 0,
+    "screenshot": "/tmp/browser/import-review/source-desktop-returned-top.png"
+  },
+  {
+    "site": "source",
+    "route": "https://frame-to-form-men.lovable.app/#courses",
+    "viewport": "desktop",
+    "trigger": "hero-courses",
+    "scroll": 945,
+    "screenshot": "/tmp/browser/import-review/source-desktop-hero-courses.png",
+    "status": "passed"
+  },
+  {
+    "site": "source",
+    "route": "https://frame-to-form-men.lovable.app/#courses",
+    "viewport": "desktop",
+    "trigger": "details",
+    "scroll": 945,
+    "screenshot": "/tmp/browser/import-review/source-desktop-details.png"
+  },
+  {
+    "site": "source",
+    "route": "https://frame-to-form-men.lovable.app/",
+    "viewport": "phone",
+    "trigger": "top",
+    "scroll": 0,
+    "screenshot": "/tmp/browser/import-review/source-phone-top.png"
+  },
+  {
+    "site": "source",
+    "route": "https://frame-to-form-men.lovable.app/",
+    "viewport": "phone",
+    "trigger": "menu",
+    "scroll": 0,
+    "screenshot": "/tmp/browser/import-review/source-phone-menu.png"
+  },
+  {
+    "site": "source",
+    "route": "https://frame-to-form-men.lovable.app/",
+    "viewport": "phone",
+    "trigger": "Show-Courses-links",
+    "scroll": 0,
+    "screenshot": "/tmp/browser/import-review/source-phone-Show-Courses-links.png",
+    "contents": "Home\nAbout Us\nCourses\nJapanese Cuisine\nContinental Cuisine\nClassic Italian Pizza\nBakery & Pastry\nOur Instructors\nStudent Life\nContact\nSTUDENT PORTAL\nAPPLY NOW"
+  },
+  {
+    "site": "source",
+    "route": "https://frame-to-form-men.lovable.app/",
+    "viewport": "phone",
+    "trigger": "Show-Student-Life-links",
+    "scroll": 0,
+    "screenshot": "/tmp/browser/import-review/source-phone-Show-Student-Life-links.png",
+    "contents": "Home\nAbout Us\nCourses\nOur Instructors\nStudent Life\nPractical Training\nStudent Experience\nWhy Choose Us\nContact\nSTUDENT PORTAL\nAPPLY NOW"
+  },
+  {
+    "site": "source",
+    "route": "https://frame-to-form-men.lovable.app/",
+    "viewport": "phone",
+    "trigger": "section-0",
+    "scroll": 0,
+    "screenshot": "/tmp/browser/import-review/source-phone-section-0.png",
+    "expected": {
+      "id": "top",
+      "y": 0,
+      "h": 1424,
+      "text": "BANGLADESH CHEF ACADEMY\n\nTURN YOUR PASSION FOR COOKING INTO A PROFESSION.\n\nLearn professional culinary skills from expert chefs. Master international cuisines, develop practical ex"
+    },
+    "header": "fixed inset-x-0 top-0 z-50 transition-all duration-500 border-b border-transparent bg-transparent"
+  },
+  {
+    "site": "source",
+    "route": "https://frame-to-form-men.lovable.app/",
+    "viewport": "phone",
+    "trigger": "section-1",
+    "scroll": 1424,
+    "screenshot": "/tmp/browser/import-review/source-phone-section-1.png",
+    "expected": {
+      "id": "courses",
+      "y": 1423.859375,
+      "h": 2426,
+      "text": "THIS MONTH'S MENU OF COURSES\n\nFour disciplines. One month each.\n\nFocused, practical courses taught in a professional kitchen \u2014 12 classes per course, 10 of them hands-on.\n\nAPPLY FO"
+    },
+    "header": "fixed inset-x-0 top-0 z-50 transition-all duration-500 border-b border-hairline bg-ivory/95 backdrop-blur-md"
+  },
+  {
+    "site": "source",
+    "route": "https://frame-to-form-men.lovable.app/",
+    "viewport": "phone",
+    "trigger": "section-2",
+    "scroll": 3850,
+    "screenshot": "/tmp/browser/import-review/source-phone-section-2.png",
+    "expected": {
+      "id": "about",
+      "y": 3849.984375,
+      "h": 1536,
+      "text": "ABOUT THE ACADEMY\n\nWhere passion meets professional culinary excellence\n\nBangladesh Chef Academy is dedicated to developing skilled culinary professionals through practical trainin"
+    },
+    "header": "fixed inset-x-0 top-0 z-50 transition-all duration-500 border-b border-hairline bg-ivory/95 backdrop-blur-md"
+  },
+  {
+    "site": "source",
+    "route": "https://frame-to-form-men.lovable.app/",
+    "viewport": "phone",
+    "trigger": "section-3",
+    "scroll": 5385,
+    "screenshot": "/tmp/browser/import-review/source-phone-section-3.png",
+    "expected": {
+      "id": "why",
+      "y": 5385.640625,
+      "h": 1719,
+      "text": "WHY CHOOSE US\n\nBuilt in the kitchen, not the classroom.\n\nEverything about our training is designed to give you real, practical confidence.\n\nHands-on Practical Training\n\n10 of every"
+    },
+    "header": "fixed inset-x-0 top-0 z-50 transition-all duration-500 border-b border-hairline bg-ivory/95 backdrop-blur-md"
+  },
+  {
+    "site": "source",
+    "route": "https://frame-to-form-men.lovable.app/",
+    "viewport": "phone",
+    "trigger": "section-4",
+    "scroll": 7105,
+    "screenshot": "/tmp/browser/import-review/source-phone-section-4.png",
+    "expected": {
+      "id": "training",
+      "y": 7104.5,
+      "h": 1561,
+      "text": "PRACTICAL TRAINING EXPERIENCE\n\nLearning happens at the station.\n\nA look inside the kitchen \u2014 knife work, live fire, dough, pastry and international technique.\n\n01\nChefs preparing f"
+    },
+    "header": "fixed inset-x-0 top-0 z-50 transition-all duration-500 border-b border-hairline bg-ivory/95 backdrop-blur-md"
+  },
+  {
+    "site": "source",
+    "route": "https://frame-to-form-men.lovable.app/",
+    "viewport": "phone",
+    "trigger": "section-5",
+    "scroll": 8666,
+    "screenshot": "/tmp/browser/import-review/source-phone-section-5.png",
+    "expected": {
+      "id": "instructors",
+      "y": 8665.609375,
+      "h": 2717,
+      "text": "OUR INSTRUCTORS\n\nLearn from chefs who cook for a living.\n\nOur chef instructors guide every class at the station \u2014 demonstrating, correcting and coaching.\n\nPHOTO TO BE ADDED\nInstruc"
+    },
+    "header": "fixed inset-x-0 top-0 z-50 transition-all duration-500 border-b border-hairline bg-ivory/95 backdrop-blur-md"
+  },
+  {
+    "site": "source",
+    "route": "https://frame-to-form-men.lovable.app/",
+    "viewport": "phone",
+    "trigger": "section-6",
+    "scroll": 11382,
+    "screenshot": "/tmp/browser/import-review/source-phone-section-6.png",
+    "expected": {
+      "id": "student-life",
+      "y": 11382.46875,
+      "h": 1526,
+      "text": "STUDENT EXPERIENCE\n\nThe journey from student to cook.\n01\nPractical learning\n\nYou cook from the very first class \u2014 technique learned by doing.\n\n02\nProfessional cooking techniques\n\nK"
+    },
+    "header": "fixed inset-x-0 top-0 z-50 transition-all duration-500 border-b border-hairline bg-ivory/95 backdrop-blur-md"
+  },
+  {
+    "site": "source",
+    "route": "https://frame-to-form-men.lovable.app/",
+    "viewport": "phone",
+    "trigger": "section-7",
+    "scroll": 12909,
+    "screenshot": "/tmp/browser/import-review/source-phone-section-7.png",
+    "expected": {
+      "id": "admission",
+      "y": 12908.703125,
+      "h": 621,
+      "text": "ADMISSIONS OPEN\n\nYOUR CULINARY JOURNEY STARTS HERE.\n\nTake the first step toward developing your professional culinary skills.\n\nAPPLY FOR ADMISSION\nEXPLORE COURSES"
+    },
+    "header": "fixed inset-x-0 top-0 z-50 transition-all duration-500 border-b border-hairline bg-ivory/95 backdrop-blur-md"
+  },
+  {
+    "site": "source",
+    "route": "https://frame-to-form-men.lovable.app/",
+    "viewport": "phone",
+    "trigger": "section-8",
+    "scroll": 13530,
+    "screenshot": "/tmp/browser/import-review/source-phone-section-8.png",
+    "expected": {
+      "id": "contact",
+      "y": 13529.96875,
+      "h": 1893,
+      "text": "CONTACT & ADMISSION\n\nVisit the kitchen. Ask us anything.\n\nQuestions about courses or admission? Send us a message or reach the academy directly.\n\nADDRESS\n\n[Academy address \u2014 to be "
+    },
+    "header": "fixed inset-x-0 top-0 z-50 transition-all duration-500 border-b border-hairline bg-ivory/95 backdrop-blur-md"
+  },
+  {
+    "site": "source",
+    "route": "https://frame-to-form-men.lovable.app/",
+    "viewport": "phone",
+    "trigger": "bottom",
+    "scroll": 15771,
+    "screenshot": "/tmp/browser/import-review/source-phone-bottom.png"
+  },
+  {
+    "site": "source",
+    "route": "https://frame-to-form-men.lovable.app/",
+    "viewport": "phone",
+    "trigger": "returned-top",
+    "scroll": 0,
+    "screenshot": "/tmp/browser/import-review/source-phone-returned-top.png"
+  },
+  {
+    "site": "source",
+    "route": "https://frame-to-form-men.lovable.app/#courses",
+    "viewport": "phone",
+    "trigger": "hero-courses",
+    "scroll": 1336,
+    "screenshot": "/tmp/browser/import-review/source-phone-hero-courses.png",
+    "status": "passed"
+  },
+  {
+    "site": "source",
+    "route": "https://frame-to-form-men.lovable.app/#courses",
+    "viewport": "phone",
+    "trigger": "details",
+    "scroll": 2295,
+    "screenshot": "/tmp/browser/import-review/source-phone-details.png"
+  },
+  {
+    "site": "preview",
+    "route": "http://localhost:8080/",
+    "viewport": "desktop",
+    "trigger": "top",
+    "scroll": 0,
+    "screenshot": "/tmp/browser/import-review/preview-desktop-top.png"
+  },
+  {
+    "site": "preview",
+    "route": "http://localhost:8080/",
+    "viewport": "desktop",
+    "trigger": "Courses-dropdown",
+    "scroll": 0,
+    "screenshot": "/tmp/browser/import-review/preview-desktop-Courses-dropdown.png"
+  },
+  {
+    "site": "preview",
+    "route": "http://localhost:8080/",
+    "viewport": "desktop",
+    "trigger": "Student-Life-dropdown",
+    "scroll": 0,
+    "screenshot": "/tmp/browser/import-review/preview-desktop-Student-Life-dropdown.png"
+  },
+  {
+    "site": "preview",
+    "route": "http://localhost:8080/",
+    "viewport": "desktop",
+    "trigger": "section-0",
+    "scroll": 0,
+    "screenshot": "/tmp/browser/import-review/preview-desktop-section-0.png",
+    "expected": {
+      "id": "top",
+      "y": 0,
+      "h": 1033,
+      "text": "BANGLADESH CHEF ACADEMY\n\nTURN YOUR PASSION FOR COOKING INTO A PROFESSION.\n\nLearn professional culinary skills from expert chefs. Master international cuisines, develop practical ex"
+    },
+    "header": "fixed inset-x-0 top-0 z-50 transition-all duration-500 border-b border-transparent bg-transparent"
+  },
+  {
+    "site": "preview",
+    "route": "http://localhost:8080/",
+    "viewport": "desktop",
+    "trigger": "section-1",
+    "scroll": 1033,
+    "screenshot": "/tmp/browser/import-review/preview-desktop-section-1.png",
+    "expected": {
+      "id": "courses",
+      "y": 1032.640625,
+      "h": 1541,
+      "text": "THIS MONTH'S MENU OF COURSES\n\nFour disciplines. One month each.\n\nFocused, practical courses taught in a professional kitchen \u2014 12 classes per course, 10 of them hands-on.\n\nAPPLY FO"
+    },
+    "header": "fixed inset-x-0 top-0 z-50 transition-all duration-500 border-b border-hairline bg-ivory/95 backdrop-blur-md"
+  },
+  {
+    "site": "preview",
+    "route": "http://localhost:8080/",
+    "viewport": "desktop",
+    "trigger": "section-2",
+    "scroll": 2573,
+    "screenshot": "/tmp/browser/import-review/preview-desktop-section-2.png",
+    "expected": {
+      "id": "about",
+      "y": 2573.703125,
+      "h": 983,
+      "text": "10/12\n\nClasses in every course are practical, hands-on kitchen sessions.\n\nABOUT THE ACADEMY\n\nWhere passion meets professional culinary excellence\n\nBangladesh Chef Academy is dedica"
+    },
+    "header": "fixed inset-x-0 top-0 z-50 transition-all duration-500 border-b border-hairline bg-ivory/95 backdrop-blur-md"
+  },
+  {
+    "site": "preview",
+    "route": "http://localhost:8080/",
+    "viewport": "desktop",
+    "trigger": "section-3",
+    "scroll": 3557,
+    "screenshot": "/tmp/browser/import-review/preview-desktop-section-3.png",
+    "expected": {
+      "id": "why",
+      "y": 3556.84375,
+      "h": 800,
+      "text": "WHY CHOOSE US\n\nBuilt in the kitchen, not the classroom.\n\nEverything about our training is designed to give you real, practical confidence.\n\nHands-on Practical Training\n\n10 of every"
+    },
+    "header": "fixed inset-x-0 top-0 z-50 transition-all duration-500 border-b border-hairline bg-ivory/95 backdrop-blur-md"
+  },
+  {
+    "site": "preview",
+    "route": "http://localhost:8080/",
+    "viewport": "desktop",
+    "trigger": "section-4",
+    "scroll": 4357,
+    "screenshot": "/tmp/browser/import-review/preview-desktop-section-4.png",
+    "expected": {
+      "id": "training",
+      "y": 4357.09375,
+      "h": 1833,
+      "text": "PRACTICAL TRAINING EXPERIENCE\n\nLearning happens at the station.\n\nA look inside the kitchen \u2014 knife work, live fire, dough, pastry and international technique.\n\n01\nChefs preparing f"
+    },
+    "header": "fixed inset-x-0 top-0 z-50 transition-all duration-500 border-b border-hairline bg-ivory/95 backdrop-blur-md"
+  },
+  {
+    "site": "preview",
+    "route": "http://localhost:8080/",
+    "viewport": "desktop",
+    "trigger": "section-5",
+    "scroll": 6190,
+    "screenshot": "/tmp/browser/import-review/preview-desktop-section-5.png",
+    "expected": {
+      "id": "instructors",
+      "y": 6189.78125,
+      "h": 999,
+      "text": "OUR INSTRUCTORS\n\nLearn from chefs who cook for a living.\n\nOur chef instructors guide every class at the station \u2014 demonstrating, correcting and coaching.\n\nPHOTO TO BE ADDED\nInstruc"
+    },
+    "header": "fixed inset-x-0 top-0 z-50 transition-all duration-500 border-b border-hairline bg-ivory/95 backdrop-blur-md"
+  },
+  {
+    "site": "preview",
+    "route": "http://localhost:8080/",
+    "viewport": "desktop",
+    "trigger": "section-6",
+    "scroll": 7189,
+    "screenshot": "/tmp/browser/import-review/preview-desktop-section-6.png",
+    "expected": {
+      "id": "student-life",
+      "y": 7188.796875,
+      "h": 1187,
+      "text": "STUDENT EXPERIENCE\n\nThe journey from student to cook.\n01\nPractical learning\n\nYou cook from the very first class \u2014 technique learned by doing.\n\n02\nProfessional cooking techniques\n\nK"
+    },
+    "header": "fixed inset-x-0 top-0 z-50 transition-all duration-500 border-b border-hairline bg-ivory/95 backdrop-blur-md"
+  },
+  {
+    "site": "preview",
+    "route": "http://localhost:8080/",
+    "viewport": "desktop",
+    "trigger": "section-7",
+    "scroll": 8376,
+    "screenshot": "/tmp/browser/import-review/preview-desktop-section-7.png",
+    "expected": {
+      "id": "admission",
+      "y": 8376.0625,
+      "h": 665,
+      "text": "ADMISSIONS OPEN\n\nYOUR CULINARY JOURNEY STARTS HERE.\n\nTake the first step toward developing your professional culinary skills.\n\nAPPLY FOR ADMISSION\nEXPLORE COURSES"
+    },
+    "header": "fixed inset-x-0 top-0 z-50 transition-all duration-500 border-b border-hairline bg-ivory/95 backdrop-blur-md"
+  },
+  {
+    "site": "preview",
+    "route": "http://localhost:8080/",
+    "viewport": "desktop",
+    "trigger": "section-8",
+    "scroll": 8957,
+    "screenshot": "/tmp/browser/import-review/preview-desktop-section-8.png",
+    "expected": {
+      "id": "contact",
+      "y": 9041.328125,
+      "h": 1213,
+      "text": "CONTACT & ADMISSION\n\nVisit the kitchen. Ask us anything.\n\nQuestions about courses or admission? Send us a message or reach the academy directly.\n\nADDRESS\n\n[Academy address \u2014 to be "
+    },
+    "header": "fixed inset-x-0 top-0 z-50 transition-all duration-500 border-b border-hairline bg-ivory/95 backdrop-blur-md"
+  },
+  {
+    "site": "preview",
+    "route": "http://localhost:8080/",
+    "viewport": "desktop",
+    "trigger": "bottom",
+    "scroll": 8957,
+    "screenshot": "/tmp/browser/import-review/preview-desktop-bottom.png"
+  },
+  {
+    "site": "preview",
+    "route": "http://localhost:8080/",
+    "viewport": "desktop",
+    "trigger": "returned-top",
+    "scroll": 0,
+    "screenshot": "/tmp/browser/import-review/preview-desktop-returned-top.png"
+  },
+  {
+    "site": "preview",
+    "route": "http://localhost:8080/#courses",
+    "viewport": "desktop",
+    "trigger": "hero-courses",
+    "scroll": 945,
+    "screenshot": "/tmp/browser/import-review/preview-desktop-hero-courses.png",
+    "status": "passed"
+  },
+  {
+    "site": "preview",
+    "route": "http://localhost:8080/#courses",
+    "viewport": "desktop",
+    "trigger": "details",
+    "scroll": 945,
+    "screenshot": "/tmp/browser/import-review/preview-desktop-details.png"
+  },
+  {
+    "site": "preview",
+    "route": "http://localhost:8080/",
+    "viewport": "phone",
+    "trigger": "top",
+    "scroll": 0,
+    "screenshot": "/tmp/browser/import-review/preview-phone-top.png"
+  },
+  {
+    "site": "preview",
+    "route": "http://localhost:8080/",
+    "viewport": "phone",
+    "trigger": "menu",
+    "scroll": 0,
+    "screenshot": "/tmp/browser/import-review/preview-phone-menu.png"
+  },
+  {
+    "site": "preview",
+    "route": "http://localhost:8080/",
+    "viewport": "phone",
+    "trigger": "Show-Courses-links",
+    "scroll": 0,
+    "screenshot": "/tmp/browser/import-review/preview-phone-Show-Courses-links.png",
+    "contents": "Home\nAbout Us\nCourses\nJapanese Cuisine\nContinental Cuisine\nClassic Italian Pizza\nBakery & Pastry\nOur Instructors\nStudent Life\nContact\nSTUDENT PORTAL\nAPPLY NOW"
+  },
+  {
+    "site": "preview",
+    "route": "http://localhost:8080/",
+    "viewport": "phone",
+    "trigger": "Show-Student-Life-links",
+    "scroll": 0,
+    "screenshot": "/tmp/browser/import-review/preview-phone-Show-Student-Life-links.png",
+    "contents": "Home\nAbout Us\nCourses\nOur Instructors\nStudent Life\nPractical Training\nStudent Experience\nWhy Choose Us\nContact\nSTUDENT PORTAL\nAPPLY NOW"
+  },
+  {
+    "site": "preview",
+    "route": "http://localhost:8080/",
+    "viewport": "phone",
+    "trigger": "section-0",
+    "scroll": 0,
+    "screenshot": "/tmp/browser/import-review/preview-phone-section-0.png",
+    "expected": {
+      "id": "top",
+      "y": 0,
+      "h": 1424,
+      "text": "BANGLADESH CHEF ACADEMY\n\nTURN YOUR PASSION FOR COOKING INTO A PROFESSION.\n\nLearn professional culinary skills from expert chefs. Master international cuisines, develop practical ex"
+    },
+    "header": "fixed inset-x-0 top-0 z-50 transition-all duration-500 border-b border-transparent bg-transparent"
+  },
+  {
+    "site": "preview",
+    "route": "http://localhost:8080/",
+    "viewport": "phone",
+    "trigger": "section-1",
+    "scroll": 1424,
+    "screenshot": "/tmp/browser/import-review/preview-phone-section-1.png",
+    "expected": {
+      "id": "courses",
+      "y": 1423.859375,
+      "h": 2426,
+      "text": "THIS MONTH'S MENU OF COURSES\n\nFour disciplines. One month each.\n\nFocused, practical courses taught in a professional kitchen \u2014 12 classes per course, 10 of them hands-on.\n\nAPPLY FO"
+    },
+    "header": "fixed inset-x-0 top-0 z-50 transition-all duration-500 border-b border-hairline bg-ivory/95 backdrop-blur-md"
+  },
+  {
+    "site": "preview",
+    "route": "http://localhost:8080/",
+    "viewport": "phone",
+    "trigger": "section-2",
+    "scroll": 3850,
+    "screenshot": "/tmp/browser/import-review/preview-phone-section-2.png",
+    "expected": {
+      "id": "about",
+      "y": 3849.984375,
+      "h": 1536,
+      "text": "ABOUT THE ACADEMY\n\nWhere passion meets professional culinary excellence\n\nBangladesh Chef Academy is dedicated to developing skilled culinary professionals through practical trainin"
+    },
+    "header": "fixed inset-x-0 top-0 z-50 transition-all duration-500 border-b border-hairline bg-ivory/95 backdrop-blur-md"
+  },
+  {
+    "site": "preview",
+    "route": "http://localhost:8080/",
+    "viewport": "phone",
+    "trigger": "section-3",
+    "scroll": 5385,
+    "screenshot": "/tmp/browser/import-review/preview-phone-section-3.png",
+    "expected": {
+      "id": "why",
+      "y": 5385.640625,
+      "h": 1719,
+      "text": "WHY CHOOSE US\n\nBuilt in the kitchen, not the classroom.\n\nEverything about our training is designed to give you real, practical confidence.\n\nHands-on Practical Training\n\n10 of every"
+    },
+    "header": "fixed inset-x-0 top-0 z-50 transition-all duration-500 border-b border-hairline bg-ivory/95 backdrop-blur-md"
+  },
+  {
+    "site": "preview",
+    "route": "http://localhost:8080/",
+    "viewport": "phone",
+    "trigger": "section-4",
+    "scroll": 7105,
+    "screenshot": "/tmp/browser/import-review/preview-phone-section-4.png",
+    "expected": {
+      "id": "training",
+      "y": 7104.5,
+      "h": 1561,
+      "text": "PRACTICAL TRAINING EXPERIENCE\n\nLearning happens at the station.\n\nA look inside the kitchen \u2014 knife work, live fire, dough, pastry and international technique.\n\n01\nChefs preparing f"
+    },
+    "header": "fixed inset-x-0 top-0 z-50 transition-all duration-500 border-b border-hairline bg-ivory/95 backdrop-blur-md"
+  },
+  {
+    "site": "preview",
+    "route": "http://localhost:8080/",
+    "viewport": "phone",
+    "trigger": "section-5",
+    "scroll": 8666,
+    "screenshot": "/tmp/browser/import-review/preview-phone-section-5.png",
+    "expected": {
+      "id": "instructors",
+      "y": 8665.609375,
+      "h": 2717,
+      "text": "OUR INSTRUCTORS\n\nLearn from chefs who cook for a living.\n\nOur chef instructors guide every class at the station \u2014 demonstrating, correcting and coaching.\n\nPHOTO TO BE ADDED\nInstruc"
+    },
+    "header": "fixed inset-x-0 top-0 z-50 transition-all duration-500 border-b border-hairline bg-ivory/95 backdrop-blur-md"
+  },
+  {
+    "site": "preview",
+    "route": "http://localhost:8080/",
+    "viewport": "phone",
+    "trigger": "section-6",
+    "scroll": 11382,
+    "screenshot": "/tmp/browser/import-review/preview-phone-section-6.png",
+    "expected": {
+      "id": "student-life",
+      "y": 11382.46875,
+      "h": 1526,
+      "text": "STUDENT EXPERIENCE\n\nThe journey from student to cook.\n01\nPractical learning\n\nYou cook from the very first class \u2014 technique learned by doing.\n\n02\nProfessional cooking techniques\n\nK"
+    },
+    "header": "fixed inset-x-0 top-0 z-50 transition-all duration-500 border-b border-hairline bg-ivory/95 backdrop-blur-md"
+  },
+  {
+    "site": "preview",
+    "route": "http://localhost:8080/",
+    "viewport": "phone",
+    "trigger": "section-7",
+    "scroll": 12909,
+    "screenshot": "/tmp/browser/import-review/preview-phone-section-7.png",
+    "expected": {
+      "id": "admission",
+      "y": 12908.703125,
+      "h": 621,
+      "text": "ADMISSIONS OPEN\n\nYOUR CULINARY JOURNEY STARTS HERE.\n\nTake the first step toward developing your professional culinary skills.\n\nAPPLY FOR ADMISSION\nEXPLORE COURSES"
+    },
+    "header": "fixed inset-x-0 top-0 z-50 transition-all duration-500 border-b border-hairline bg-ivory/95 backdrop-blur-md"
+  },
+  {
+    "site": "preview",
+    "route": "http://localhost:8080/",
+    "viewport": "phone",
+    "trigger": "section-8",
+    "scroll": 13530,
+    "screenshot": "/tmp/browser/import-review/preview-phone-section-8.png",
+    "expected": {
+      "id": "contact",
+      "y": 13529.96875,
+      "h": 1893,
+      "text": "CONTACT & ADMISSION\n\nVisit the kitchen. Ask us anything.\n\nQuestions about courses or admission? Send us a message or reach the academy directly.\n\nADDRESS\n\n[Academy address \u2014 to be "
+    },
+    "header": "fixed inset-x-0 top-0 z-50 transition-all duration-500 border-b border-hairline bg-ivory/95 backdrop-blur-md"
+  },
+  {
+    "site": "preview",
+    "route": "http://localhost:8080/",
+    "viewport": "phone",
+    "trigger": "bottom",
+    "scroll": 15771,
+    "screenshot": "/tmp/browser/import-review/preview-phone-bottom.png"
+  },
+  {
+    "site": "preview",
+    "route": "http://localhost:8080/",
+    "viewport": "phone",
+    "trigger": "returned-top",
+    "scroll": 0,
+    "screenshot": "/tmp/browser/import-review/preview-phone-returned-top.png"
+  },
+  {
+    "site": "preview",
+    "route": "http://localhost:8080/#courses",
+    "viewport": "phone",
+    "trigger": "hero-courses",
+    "scroll": 1336,
+    "screenshot": "/tmp/browser/import-review/preview-phone-hero-courses.png",
+    "status": "passed"
+  },
+  {
+    "site": "preview",
+    "route": "http://localhost:8080/#courses",
+    "viewport": "phone",
+    "trigger": "details",
+    "scroll": 2295,
+    "screenshot": "/tmp/browser/import-review/preview-phone-details.png"
+  },
+  {
+    "route": "/",
+    "item": "Enquiry submission",
+    "status": "unverified",
+    "reason": "Source submissions were not performed; message delivery is not connected."
+  },
+  {
+    "route": "/",
+    "item": "Scroll entrance motion",
+    "status": "partial",
+    "reason": "Imported sections remain visible; source progressive reveal timing is not reproduced."
+  }
+]

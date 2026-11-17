@@ -1,0 +1,79 @@
+Skipping host requirements validation logic because `PLAYWRIGHT_SKIP_VALIDATE_HOST_REQUIREMENTS` env variable is set.
+0 COURSE DETAILS
+
+Japanese Cuisine
+
+Precision, balance and respect for ingredients — learn the techniques behind classic Japanese dishes.
+
+WHAT YOU'LL PRACTISE
+Knife skills & preparation
+Rice and core techniques
+Presentation & plating
+Duration
+1 Month
+10 Practical + 2 Theory
+12 Classes
+COURSE FEE
+৳20,000
+APPLY FOR THIS COURSE
+Close
+apply https://frame-to-form-men.lovable.app/#contact 
+1 COURSE DETAILS
+
+Continental Cuisine
+
+Build a strong foundation in European cooking — stocks, sauces, proteins and refined plating.
+
+WHAT YOU'LL PRACTISE
+Stocks & mother sauces
+Meat, poultry & fish
+Classic plating
+Duration
+1 Month
+10 Practical + 2 Theory
+12 Classes
+COURSE FEE
+৳20,000
+APPLY FOR THIS COURSE
+Close
+apply https://frame-to-form-men.lovable.app/#contact 
+2 COURSE DETAILS
+
+Classic Italian Pizza
+
+From dough to oven — master the craft of authentic Italian pizza with hands-on practice.
+
+WHAT YOU'LL PRACTISE
+Dough & fermentation
+Sauces & toppings
+Baking technique
+Duration
+1 Month
+10 Practical + 2 Theory
+12 Classes
+COURSE FEE
+৳20,000
+APPLY FOR THIS COURSE
+Close
+apply https://frame-to-form-men.lovable.app/#contact 
+3 COURSE DETAILS
+
+Bakery & Pastry
+
+Learn the precision of baking — breads, pastries and desserts made with professional method.
+
+WHAT YOU'LL PRACTISE
+Doughs & laminated pastry
+Creams & fillings
+Finishing & decoration
+Duration
+1 Month
+10 Practical + 2 Theory
+12 Classes
+COURSE FEE
+৳15,000
+APPLY FOR THIS COURSE
+Close
+apply https://frame-to-form-men.lovable.app/#contact 
+portal https://frame-to-form-men.lovable.app/#student-portal []
+form html
