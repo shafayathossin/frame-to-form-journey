@@ -174,4 +174,7 @@
 .inquiry-success { padding:36px; border-top:2px solid var(--academy-leaf); }
 .inquiry-success svg { color:var(--academy-leaf); }
 .inquiry-success p { margin:16px 0 24px; color:var(--academy-subtle); }
+.inquiry-success .academy-button-outline { color:var(--academy-leaf); border-color:var(--academy-leaf); }
+.academy-home #contact>div>div { min-width:0; }
+.academy-home #contact li>div { min-width:0; overflow-wrap:anywhere; }
 @media(max-width:650px) { .inquiry-form { padding:24px; } .inquiry-fields { grid-template-columns:1fr; gap:20px; } .video-heading { align-items:start; gap:15px; flex-direction:column; } .video-dialog { padding:18px; } .academy-brand-logo { width:145px; height:58px; } }
