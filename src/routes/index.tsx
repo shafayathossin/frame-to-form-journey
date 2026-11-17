@@ -7,7 +7,10 @@ import { ArrowUpRight, ArrowRight, ArrowLeft, Menu, X, Quote, ChefHat, Clock3, L
 import useEmblaCarousel from "embla-carousel-react";
 import capturedCSS from "../styles/site.css?raw";
 import modernCSS from "../styles/home.css?raw";
-import brandLogo from "@/assets/bca-logo.jpg.asset.json";
+import brandLogo from "@/assets/bca-logo-transparent.png";
+import { useServerFn } from "@tanstack/react-start";
+import { courseInquirySchema, inquiryCourses } from "@/lib/course-inquiry";
+import { submitCourseInquiry } from "@/lib/course-inquiry.functions";
 import brandBanner from "@/assets/bca-hero-banner.jpg.asset.json";
 
 export const Route = createFileRoute("/")({
@@ -788,41 +791,7 @@ function ImportedSectionVisitTheKitchenAsk() {
           </div>
         </div>
         <div className={"lg:col-span-6 \x6cg:\x63ol-start-7"}>
-          <form className={"reveal \x62order \x62order-hairline \x62g-ivory p-7 md:p-12 is-visible"} noValidate aria-labelledby="contact-form-title">
-            <h3 className="text-3xl font-light text-forest" id="contact-form-title">Send an enquiry</h3>
-            <p className="mt-2 text-sm text-muted-foreground">Fields marked * are required.</p>
-            <div className="mt-10 grid gap-8 md:grid-cols-2">
-              <div>
-                <label className="eyebrow block text-forest" htmlFor="name">Full name *</label>
-                <input className={"w-full rounded-none \x62order-0 \x62order-b \x62order-input bg-transparent px-0 py-3 text-base text-charcoal \x70laceholder:\x74ext-muted-foreground/\x370 transition-colors \x66ocus:\x62order-copper \x66ocus:\x6futline-none \x66ocus:\x72ing-0"} id="name" autoComplete="name" maxLength={100} placeholder="Your name" aria-invalid="false" name="name" />
-              </div>
-              <div>
-                <label className="eyebrow block text-forest" htmlFor="phone">Phone *</label>
-                <input className={"w-full rounded-none \x62order-0 \x62order-b \x62order-input bg-transparent px-0 py-3 text-base text-charcoal \x70laceholder:\x74ext-muted-foreground/\x370 transition-colors \x66ocus:\x62order-copper \x66ocus:\x6futline-none \x66ocus:\x72ing-0"} id="phone" autoComplete="tel" maxLength={20} placeholder="+880" aria-invalid="false" type="tel" name="phone" />
-              </div>
-              <div>
-                <label className="eyebrow block text-forest" htmlFor="email">Email</label>
-                <input className={"w-full rounded-none \x62order-0 \x62order-b \x62order-input bg-transparent px-0 py-3 text-base text-charcoal \x70laceholder:\x74ext-muted-foreground/\x370 transition-colors \x66ocus:\x62order-copper \x66ocus:\x6futline-none \x66ocus:\x72ing-0"} id="email" autoComplete="email" maxLength={255} placeholder="you@example.com" aria-invalid="false" type="email" name="email" />
-              </div>
-              <div>
-                <label className="eyebrow block text-forest" htmlFor="course" id="bb-customSelect-2P9na-label">Course of interest</label>
-                <select className={"w-full rounded-none \x62order-0 \x62order-b \x62order-input bg-transparent px-0 py-3 text-base text-charcoal \x70laceholder:\x74ext-muted-foreground/\x370 transition-colors \x66ocus:\x62order-copper \x66ocus:\x6futline-none \x66ocus:\x72ing-0"} id="course" name="course" defaultValue="">
-                    <option value="">Select a course</option>
-                    <option value="japanese-cuisine">Japanese Cuisine</option>
-                    <option value="continental-cuisine">Continental Cuisine</option>
-                    <option value="classic-italian-pizza">Classic Italian Pizza</option>
-                    <option value="bakery-pastry">Bakery &amp; Pastry</option>
-                  </select>
-              </div>
-              <div className="md:col-span-2">
-                <div>
-                  <label className="eyebrow block text-forest" htmlFor="message">Message</label>
-                  <textarea className={"w-full rounded-none \x62order-0 \x62order-b \x62order-input bg-transparent px-0 py-3 text-base text-charcoal \x70laceholder:\x74ext-muted-foreground/\x370 transition-colors \x66ocus:\x62order-copper \x66ocus:\x6futline-none \x66ocus:\x72ing-0 resize-none"} id="message" name="message" rows={4} maxLength={1000} placeholder="How can we help?" aria-invalid="false" />
-                </div>
-              </div>
-            </div>
-            <button className={"inline-flex items-center justify-center gap-2 whitespace-nowrap cursor-pointer \x66ocus-visible:\x6futline-none \x66ocus-visible:\x72ing-1 \x66ocus-visible:\x72ing-ring \x64isabled:\x70ointer-events-none disabled:opacity-50 \x64isabled:\x63ursor-not-allowed [&\x5fsvg]:\x70ointer-events-none [&\x5fsvg]:\x73ize-4 [&\x5fsvg]:\x73hrink-0 rounded-none \x62g-forest text-forest-foreground tracking-[0.14em] uppercase text-xs font-semibold \x68over:\x62g-copper transition-colors duration-500 h-14 px-8 mt-10 w-full sm:w-auto"} type="submit">Send Message <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.635l-19 6.5a.5.5 0 0 0-.024.937l7.93 3.18a2 2 0 0 1 1.112 1.11z" /><path d="m21.854 2.147-10.94 10.939" /></svg></button>
-          </form>
+          <AcademyInquiryForm />
         </div>
       </div>
     </section>
@@ -1120,7 +1089,7 @@ function AcademyHeader({ menuOpen, toggleMenu, closeMenu }: { menuOpen: boolean;
     return () => { document.removeEventListener("keydown", escape); document.removeEventListener("pointerdown", outside); };
   }, [coursesOpen]);
   return <header className="academy-header" onBlur={event => { if (!event.currentTarget.contains(event.relatedTarget)) closeCourses(); }}><div className="academy-wrap academy-header-inner">
-    <a className="academy-brand" href="#top" aria-label="Bangladesh Chef Academy home"><img className="academy-brand-logo" src={brandLogo.url} alt="Bangladesh Chef Academy — Skills for Global Kitchens" width={64} height={64} /><span><strong>Bangladesh Chef</strong><small>Academy · Culinary arts</small></span></a>
+    <a className="academy-brand" href="#top" aria-label="Bangladesh Chef Academy home"><img className="academy-brand-logo" src={brandLogo} alt="Bangladesh Chef Academy — Skills for Global Kitchens" width={64} height={64} /><span><strong>Bangladesh Chef</strong><small>Academy · Culinary arts</small></span></a>
     <nav className="academy-nav" aria-label="Main">{academyNavigation.map(([label, id]) => id === "courses" ? <Button key={id} variant="ghost" className="mega-trigger" aria-expanded={coursesOpen} aria-controls="courses-mega-menu" onClick={() => setCoursesOpen(value => !value)}>Courses <ChevronDown className={coursesOpen ? "mega-chevron-open" : ""} /></Button> : <a key={id} href={`#${id}`} onClick={closeCourses}>{label}</a>)}</nav>
     <div className="flex items-center gap-3"><Button asChild variant="academy" className="hidden sm:inline-flex"><a href="#enrollment">Enroll now <ArrowUpRight /></a></Button><Button variant="academyMenu" size="icon" onClick={toggleMenu} aria-label={menuOpen ? "Close menu" : "Open menu"} aria-expanded={menuOpen} aria-controls="mobile-menu">{menuOpen ? <X /> : <Menu />}</Button></div>
   </div>{coursesOpen && <div id="courses-mega-menu" className="academy-mega-menu"><div className="academy-wrap"><AcademyCourseMenu close={closeCourses} /></div></div>}{menuOpen && <nav id="mobile-menu" className="academy-mobile-nav" aria-label="Mobile">{academyNavigation.map(([label,id]) => id === "courses" ? <div key={id}><Button variant="ghost" className="mobile-courses-trigger" aria-expanded={coursesOpen} aria-controls="mobile-course-list" onClick={() => setCoursesOpen(value => !value)}>Courses <ChevronDown /></Button>{coursesOpen && <div id="mobile-course-list"><AcademyCourseMenu close={() => { closeCourses(); closeMenu(); }} /></div>}</div> : <a key={id} href={`#${id}`} onClick={() => { closeCourses(); closeMenu(); }}>{label}</a>)}<Button variant="academy" asChild><a href="#enrollment" onClick={closeMenu}>Enroll now <ArrowUpRight /></a></Button></nav>}</header>;
@@ -1150,7 +1119,7 @@ function AcademyKitchen() {
  return <section className="academy-section kitchen-section" id="student-life"><div className="academy-wrap"><div className="academy-section-heading"><div><span className="academy-kicker">Beyond the recipe</span><h2>A taste of<br /><em>life in our kitchen.</em></h2></div><p>A little teamwork. A lot of creativity.<br />This is where your skills take shape.</p></div><div className="kitchen-viewport" ref={ref}><div className="kitchen-track">{kitchenHighlights.map(item=><article className="kitchen-slide" key={item.title}><img src={item.image} alt={item.title} loading="lazy" /><h3>{item.title}</h3><p>{item.description}</p></article>)}</div></div><div className="slider-bottom"><span>0{selected+1} / 0{kitchenHighlights.length}</span><div className="slider-controls"><Button variant="ghost" size="icon" aria-label="Previous kitchen highlight" title="Previous highlight" onClick={()=>api?.scrollPrev()}><ArrowLeft /></Button><Button variant="ghost" size="icon" aria-label="Next kitchen highlight" title="Next highlight" onClick={()=>api?.scrollNext()}><ArrowRight /></Button></div></div></div></section>;
 }
 function AcademyLive() {
- return <section className="academy-section live-section" id="training"><div className="academy-wrap"><div className="live-layout"><div className="live-image"><img src="/site-assets/bbf7e7b7b544e5aa.jpg" alt="Chef demonstrating ingredient preparation" loading="lazy" /><span className="live-label"><Radio /> Cooking, up close</span></div><div className="live-copy"><span className="academy-kicker">See the technique. Learn the craft.</span><h2>Cooking classes.<br /><em>Real-time inspiration.</em></h2><p>Explore chef-led demonstrations, practical techniques, and the details that make a dish. Ask the academy about live cooking classes and upcoming sessions.</p><div className="live-topics"><span>Knife skills</span><span>Perfect plating</span><span>Kitchen essentials</span></div><span className="live-status"><Clock3 /> Live session schedule to be announced</span><Button variant="academy" asChild><a href="#contact">Ask about cooking classes <ArrowUpRight /></a></Button></div></div><div id="student-videos" className="video-heading"><div><span className="academy-kicker">Students in action</span><h3>From our students’ kitchens.</h3></div><span>Video stories · Coming soon</span></div><div className="video-grid">{[{image:"/site-assets/800b2f0309b3a34b.jpg",title:"Cooking together",description:"Student teamwork and hands-on preparation"},{image:"/site-assets/42146aca0ff874d6.jpg",title:"The final flourish",description:"Student plating and presentation"},{image:"/site-assets/80af6c5923dbd240.jpg",title:"Made from scratch",description:"Baking, pastry, and creative finishing"}].map(video=><article key={video.title}><div className="video-still"><img src={video.image} alt={video.description + " — illustrative photo"} loading="lazy" /><span>Student video coming soon</span></div><h4>{video.title}</h4><p>{video.description}</p></article>)}</div></div></section>;
+ return <section className="academy-section live-section" id="training"><div className="academy-wrap"><div className="live-layout"><div className="live-image"><img src="/site-assets/bbf7e7b7b544e5aa.jpg" alt="Chef demonstrating ingredient preparation" loading="lazy" /><span className="live-label"><Radio /> Cooking, up close</span></div><div className="live-copy"><span className="academy-kicker">See the technique. Learn the craft.</span><h2>Cooking classes.<br /><em>Real-time inspiration.</em></h2><p>Explore chef-led demonstrations, practical techniques, and the details that make a dish. Ask the academy about live cooking classes and upcoming sessions.</p><div className="live-topics"><span>Knife skills</span><span>Perfect plating</span><span>Kitchen essentials</span></div><span className="live-status"><Clock3 /> Live session schedule to be announced</span><Button variant="academy" asChild><a href="#contact">Ask about cooking classes <ArrowUpRight /></a></Button></div></div><AcademyVideoGallery /></div></section>;
 }
 function AcademyEnrollment() {
  return <section id="enrollment" className="academy-section academy-enrollment"><div className="academy-wrap academy-enrollment-grid"><img src="/site-assets/3d25da623779f7da.jpg" className="academy-enrollment-photo" alt="Chef carefully finishing a plated dish" loading="lazy" /><div><span className="academy-kicker">The next step is yours</span><h2>Bring your passion.<br /><em>We’ll bring the practice.</em></h2><p>Every great culinary journey starts somewhere. Choose a course, meet your ambition, and find your place in the kitchen.</p><ol className="academy-steps"><li><span>01</span><strong>Find the course that excites you.</strong></li><li><span>02</span><strong>Enquire about admission and availability.</strong></li><li><span>03</span><strong>Confirm your enrollment and class schedule.</strong></li></ol><Button variant="academy" asChild><a href="#contact">Let’s talk about your future <ArrowUpRight /></a></Button></div></div></section>;
@@ -1167,4 +1136,72 @@ const academyFAQs = [
 function AcademyFAQ() {
  const [open,setOpen]=useState<number|null>(1);
  return <section className="academy-section" id="about"><div className="academy-wrap faq-layout"><div><span className="academy-kicker">A few things you might wonder</span><h2>Curious minds.<br /><em>Great beginnings.</em></h2></div><div className="faq-list">{academyFAQs.map(([question,answer],i)=><article key={question}><Button variant="ghost" aria-expanded={open===i} aria-controls={`faq-${i}`} onClick={()=>setOpen(open===i?null:i)}>{question}{open===i?<Minus />:<Plus />}</Button>{open===i&&<p id={`faq-${i}`}>{answer}</p>}</article>)}</div></div></section>;
+}
+
+
+function AcademyInquiryForm() {
+  const submitInquiry = useServerFn(submitCourseInquiry);
+  const [busy, setBusy] = useState(false);
+  const [sent, setSent] = useState(false);
+  const [error, setError] = useState('');
+  const [errors, setErrors] = useState<Record<string, string>>({});
+  const [course, setCourse] = useState('');
+  useEffect(() => {
+    const pickCourse = (event: MouseEvent) => {
+      const link = event.target instanceof Element ? event.target.closest('[data-bca-course]') : null;
+      const value = link?.getAttribute('data-bca-course');
+      if (value && inquiryCourses.some(item => item.id === value)) { setCourse(value); setSent(false); }
+    };
+    document.addEventListener('click', pickCourse);
+    return () => document.removeEventListener('click', pickCourse);
+  }, []);
+  async function send(event: React.FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    if (busy) return;
+    const form = event.currentTarget;
+    const parsed = courseInquirySchema.safeParse(Object.fromEntries(new FormData(form)));
+    setError('');
+    if (!parsed.success) {
+      const next: Record<string, string> = {};
+      parsed.error.issues.forEach(issue => { next[String(issue.path[0])] = issue.message; });
+      setErrors(next);
+      const first = form.elements.namedItem(Object.keys(next)[0]);
+      if (first instanceof HTMLElement) first.focus();
+      return;
+    }
+    setErrors({}); setBusy(true);
+    try { await submitInquiry({ data: parsed.data }); setSent(true); form.reset(); setCourse(''); }
+    catch { setError('Your inquiry could not be sent. Please try again.'); }
+    finally { setBusy(false); }
+  }
+  if (sent) return <div className="inquiry-success" role="status"><Check size={32} /><h3>Inquiry received.</h3><p>Your chosen course and contact details have been sent to the academy for follow-up.</p><Button variant="academyOutline" onClick={() => setSent(false)}>Send another inquiry <ArrowRight /></Button></div>;
+  return <form className="inquiry-form" noValidate onSubmit={send} aria-labelledby="contact-form-title">
+    <span className="academy-kicker">Your next chapter</span><h3 id="contact-form-title">Course inquiry</h3><p>Tell us which course interests you.</p>
+    <div className="inquiry-fields">
+      {[{id:'name',label:'Full name *',type:'text',auto:'name',max:100},{id:'phone',label:'Phone number *',type:'tel',auto:'tel',max:20},{id:'email',label:'Email address (optional)',type:'email',auto:'email',max:255}].map(field => <div key={field.id}><label htmlFor={field.id}>{field.label}</label><input id={field.id} name={field.id} type={field.type} autoComplete={field.auto} maxLength={field.max} required={field.id !== 'email'} aria-invalid={Boolean(errors[field.id])} aria-describedby={errors[field.id] ? `${field.id}-error` : undefined} />{errors[field.id] && <small className="inquiry-error" id={`${field.id}-error`}>{errors[field.id]}</small>}</div>)}
+      <div><label htmlFor="course">Course of interest *</label><select id="course" name="course" value={course} onChange={event => setCourse(event.target.value)} required aria-invalid={Boolean(errors.course)} aria-describedby={errors.course ? 'course-error' : undefined}><option value="">Select a course</option>{inquiryCourses.map(item => <option key={item.id} value={item.id}>{item.name}</option>)}</select>{errors.course && <small className="inquiry-error" id="course-error">{errors.course}</small>}</div>
+      <div className="inquiry-wide"><label htmlFor="message">Your questions (optional)</label><textarea id="message" name="message" maxLength={1000} rows={4} />{errors.message && <small className="inquiry-error">{errors.message}</small>}</div>
+    </div><div hidden aria-hidden="true"><label htmlFor="website">Website</label><input id="website" name="website" tabIndex={-1} autoComplete="off" defaultValue="" /></div>
+    <p className="inquiry-privacy">Your details are shared only with the academy to respond to your inquiry.</p>
+    {error && <p className="inquiry-error" role="alert">{error}</p>}
+    <Button type="submit" variant="academy" disabled={busy}>{busy ? 'Sending inquiry…' : 'Send course inquiry'}<ArrowUpRight /></Button>
+  </form>;
+}
+
+// Only genuine academy recordings belong here; never substitute stock video.
+const studentCookingVideos: { title: string; category: string; image: string; description: string; src?: string }[] = [
+  { title: 'Cooking together', category: 'Cooking', image: '/site-assets/800b2f0309b3a34b.jpg', description: 'Teamwork and hands-on preparation' },
+  { title: 'The final flourish', category: 'Plating', image: '/site-assets/42146aca0ff874d6.jpg', description: 'Plating and presentation' },
+  { title: 'Made from scratch', category: 'Baking', image: '/site-assets/80af6c5923dbd240.jpg', description: 'Baking, pastry, and creative finishing' },
+];
+function AcademyVideoGallery() {
+  const [category, setCategory] = useState('All');
+  const [active, setActive] = useState<typeof studentCookingVideos[number] | null>(null);
+  const [playError, setPlayError] = useState(false);
+  return <div id="student-videos" className="student-gallery">
+    <div className="video-heading"><div><span className="academy-kicker">Students in action</span><h3>From our students’ kitchens.</h3></div><span>Student recordings coming soon</span></div>
+    <div className="video-filters" role="group" aria-label="Filter student videos">{['All', 'Cooking', 'Plating', 'Baking'].map(item => <Button key={item} variant="ghost" aria-pressed={category === item} onClick={() => setCategory(item)}>{item}</Button>)}</div>
+    <div className="video-grid">{studentCookingVideos.filter(item => category === 'All' || item.category === category).map(video => <article key={video.title}><div className="video-still"><img src={video.image} alt={video.description + ' — illustrative photo'} loading="lazy" /><Button variant="academy" size="icon" className="video-play" disabled={!video.src} aria-label={video.src ? `Play ${video.title}` : `${video.title}: recording not available yet`} title={video.src ? `Play ${video.title}` : 'Recording coming soon'} onClick={() => { setPlayError(false); setActive(video); }}><Play /></Button>{!video.src && <span>Recording coming soon</span>}</div><h4>{video.title}</h4><p>{video.category} · {video.description}</p></article>)}</div>
+    <Dialog.Root open={Boolean(active)} onOpenChange={open => { if (!open) setActive(null); }}><Dialog.Portal><Dialog.Overlay className="video-overlay" /><Dialog.Content className="video-dialog" aria-describedby="video-description"><Dialog.Title>{active?.title}</Dialog.Title><Dialog.Description id="video-description">{active?.description}</Dialog.Description><Dialog.Close asChild><Button variant="ghost" size="icon" className="video-close" aria-label="Close video"><X /></Button></Dialog.Close>{active?.src && <video key={active.src} controls autoPlay playsInline preload="metadata" poster={active.image} onError={() => setPlayError(true)} src={active.src} aria-label={active.title} />}{playError && <p role="alert">This recording is unavailable right now. Please try again later.</p>}</Dialog.Content></Dialog.Portal></Dialog.Root>
+  </div>;
 }
