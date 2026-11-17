@@ -32,3 +32,5 @@ use the editor.
 - Keep imported page markup and interactions in its route file, with source CSS and media separate, to preserve capture fidelity.
 - Keep homepage presentation in the index route with scoped modern CSS and use Embla for touch-accessible kitchen highlights; this preserves the imported interactions while isolating the redesign.
 - Drive homepage entrance effects with IntersectionObserver and honor reduced motion; content remains visible without JavaScript or animation support.
+- Validate inquiries with a shared schema and save through a write-only server function; contact details stay private in Cloud management.
+- Populate video playback only with genuine supplied student recordings; unavailable entries must not simulate playback.

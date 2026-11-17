@@ -1,7 +1,7 @@
 - [x] Import website and downloaded assets.
 - [x] Restore phone navigation and course popups.
 - [x] Verify desktop and phone sections, images, menus and course application destinations.
-- [ ] Enquiry delivery: no recipient or delivery service configured in the supplied website.
+- [x] Connect and verify saved course inquiries in Cloud.
 - [x] Redesign homepage header and opening section in the chosen premium direction.
 - [x] Arrange courses, enrollment information, and a review section in the requested order.
 - [x] Verify the redesigned homepage and navigation on desktop and phone.
@@ -11,4 +11,7 @@
 - [ ] Student video playback: waiting for the user's recordings or video links.
 - [x] Add an image-rich Courses mega menu and section scrolling effects; verify desktop and phone.
 - [x] Apply uploaded Pizza Hub logo, orange accents and browser icon; verify display.
-- [ ] Confirm website brand name: uploaded logo says Pizza Hub; awaiting the user's choice.
+- [x] Confirm brand name and apply Bangladesh Chef Academy logo.
+- [x] Add responsive video gallery with filters and accessible playback controls; real recordings pending.
+- [x] Make the header logo background transparent and verify mobile display.
+- [ ] Owner email notifications: needs a verified sending domain and notification recipient.
