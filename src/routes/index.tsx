@@ -1165,7 +1165,7 @@ function AcademyInquiryForm() {
       const next: Record<string, string> = {};
       parsed.error.issues.forEach(issue => { next[String(issue.path[0])] = issue.message; });
       setErrors(next);
-      const first = form.elements.namedItem(Object.keys(next)[0]);
+      const first = form.elements.namedItem(Object.keys(next)[0] ?? "name");
       if (first instanceof HTMLElement) first.focus();
       return;
     }
@@ -1179,8 +1179,8 @@ function AcademyInquiryForm() {
     <span className="academy-kicker">Your next chapter</span><h3 id="contact-form-title">Course inquiry</h3><p>Tell us which course interests you.</p>
     <div className="inquiry-fields">
       {[{id:'name',label:'Full name *',type:'text',auto:'name',max:100},{id:'phone',label:'Phone number *',type:'tel',auto:'tel',max:20},{id:'email',label:'Email address (optional)',type:'email',auto:'email',max:255}].map(field => <div key={field.id}><label htmlFor={field.id}>{field.label}</label><input id={field.id} name={field.id} type={field.type} autoComplete={field.auto} maxLength={field.max} required={field.id !== 'email'} aria-invalid={Boolean(errors[field.id])} aria-describedby={errors[field.id] ? `${field.id}-error` : undefined} />{errors[field.id] && <small className="inquiry-error" id={`${field.id}-error`}>{errors[field.id]}</small>}</div>)}
-      <div><label htmlFor="course">Course of interest *</label><select id="course" name="course" value={course} onChange={event => setCourse(event.target.value)} required aria-invalid={Boolean(errors.course)} aria-describedby={errors.course ? 'course-error' : undefined}><option value="">Select a course</option>{inquiryCourses.map(item => <option key={item.id} value={item.id}>{item.name}</option>)}</select>{errors.course && <small className="inquiry-error" id="course-error">{errors.course}</small>}</div>
-      <div className="inquiry-wide"><label htmlFor="message">Your questions (optional)</label><textarea id="message" name="message" maxLength={1000} rows={4} />{errors.message && <small className="inquiry-error">{errors.message}</small>}</div>
+      <div><label htmlFor="course">Course of interest *</label><select id="course" name="course" value={course} onChange={event => setCourse(event.target.value)} required aria-invalid={Boolean(errors['course'])} aria-describedby={errors['course'] ? 'course-error' : undefined}><option value="">Select a course</option>{inquiryCourses.map(item => <option key={item.id} value={item.id}>{item.name}</option>)}</select>{errors['course'] && <small className="inquiry-error" id="course-error">{errors['course']}</small>}</div>
+      <div className="inquiry-wide"><label htmlFor="message">Your questions (optional)</label><textarea id="message" name="message" maxLength={1000} rows={4} />{errors['message'] && <small className="inquiry-error">{errors['message']}</small>}</div>
     </div><div hidden aria-hidden="true"><label htmlFor="website">Website</label><input id="website" name="website" tabIndex={-1} autoComplete="off" defaultValue="" /></div>
     <p className="inquiry-privacy">Your details are shared only with the academy to respond to your inquiry.</p>
     {error && <p className="inquiry-error" role="alert">{error}</p>}
