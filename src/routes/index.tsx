@@ -2,6 +2,8 @@ import type { CSSProperties } from "react";
 import { useEffect, useState } from "react";
 import * as Dialog from "@radix-ui/react-dialog";
 import { createFileRoute } from "@tanstack/react-router";
+import { Button } from "@/components/ui/button";
+import { ArrowUpRight, Menu, X, Quote } from "lucide-react";
 import capturedCSS from "../styles/site.css?raw";
 
 export const Route = createFileRoute("/")({
@@ -29,27 +31,23 @@ function Index() {
     return () => { document.body.style.overflow = previous; document.removeEventListener("keydown", close); };
   }, [menuOpen]);
   return (
-    <>
+    <div className="academy-home">
       <style>{capturedCSS}</style>
       <ImportedAsideEditWithLovable />
-      <ImportedHeader menuOpen={menuOpen} toggleMenu={() => setMenuOpen(value => !value)} />
-      <div className={`fixed inset-x-0 bottom-0 z-40 overflow-y-auto bg-ivory transition-all duration-500 xl:hidden top-[88px] ${menuOpen ? "visible opacity-100" : "invisible opacity-0"}`} id="mobile-menu">
-        <ImportedNavMobile closeMenu={() => setMenuOpen(false)} />
-      </div>
+      <AcademyHeader menuOpen={menuOpen} toggleMenu={() => setMenuOpen(value => !value)} closeMenu={() => setMenuOpen(false)} />
       <main>
-        <ImportedSectionTurnYourPassionFor />
-        <ImportedSectionFourDisciplinesOneMonth />
+        <AcademyHero />
+        <AcademyFacts />
+        <AcademyCourses />
+        <AcademyEnrollment />
+        <AcademyReviews />
         <ImportedSectionWherePassionMeetsProfessional />
-        <ImportedSectionBuiltInTheKitchen />
         <ImportedSectionLearningHappensAtThe />
-        <ImportedSectionLearnFromChefsWho />
-        <ImportedSectionTheJourneyFromStudent />
-        <ImportedSectionYourCulinaryJourneyStarts />
         <ImportedSectionVisitTheKitchenAsk />
       </main>
       <ImportedFooter />
       <section aria-label="Notifications alt+T" tabIndex={-1} aria-live="polite" aria-relevant="additions text" aria-atomic="false" />
-    </>
+    </div>
   );
 }
 
@@ -1079,4 +1077,34 @@ function CourseDetails3() {
       <Dialog.Close className="absolute right-4 top-4 text-forest" aria-label="Close">×</Dialog.Close>
     </Dialog.Content>
   </Dialog.Portal></Dialog.Root>;
+}
+
+const academyCourses = [
+  { name: "Japanese Cuisine", image: "/site-assets/886151222f99742b.jpg", price: "৳20,000", description: "Precision, balance, and the art of Japanese cooking.", Details: CourseDetails0 },
+  { name: "Continental Cuisine", image: "/site-assets/7c66f053006b19ae.jpg", price: "৳20,000", description: "Classic European techniques. A professional foundation.", Details: CourseDetails1 },
+  { name: "Classic Italian Pizza", image: "/site-assets/c46df7bf8e9cbc38.jpg", price: "৳20,000", description: "From perfect dough to the craft of the oven.", Details: CourseDetails2 },
+  { name: "Bakery & Pastry", image: "/site-assets/23474fee00361df2.jpg", price: "৳15,000", description: "Beautiful breads, delicate pastries, precise technique.", Details: CourseDetails3 },
+];
+const academyNavigation = [["Home", "top"], ["Courses", "courses"], ["Enrollment", "enrollment"], ["Reviews", "reviews"], ["About us", "about"], ["Contact", "contact"]];
+function AcademyHeader({ menuOpen, toggleMenu, closeMenu }: { menuOpen: boolean; toggleMenu: () => void; closeMenu: () => void }) {
+  return <header className="academy-header"><div className="academy-wrap academy-header-inner">
+    <a className="academy-brand" href="#top" aria-label="Bangladesh Chef Academy home"><span className="academy-monogram">BCA</span><span><strong>Bangladesh Chef</strong><small>Academy · Culinary arts</small></span></a>
+    <nav className="academy-nav" aria-label="Main">{academyNavigation.map(([label, id]) => <a key={id} href={`#${id}`}>{label}</a>)}</nav>
+    <div className="flex items-center gap-3"><Button asChild variant="academy" className="hidden sm:inline-flex"><a href="#enrollment">Enroll now <ArrowUpRight /></a></Button><Button variant="academyMenu" size="icon" onClick={toggleMenu} aria-label={menuOpen ? "Close menu" : "Open menu"} aria-expanded={menuOpen} aria-controls="mobile-menu">{menuOpen ? <X /> : <Menu />}</Button></div>
+  </div>{menuOpen && <nav id="mobile-menu" className="academy-mobile-nav" aria-label="Mobile">{academyNavigation.map(([label,id]) => <a key={id} href={`#${id}`} onClick={closeMenu}>{label}</a>)}<Button variant="academy" asChild><a href="#enrollment" onClick={closeMenu}>Enroll now <ArrowUpRight /></a></Button></nav>}</header>;
+}
+function AcademyHero() {
+  return <section id="top" className="academy-hero"><img className="academy-hero-photo" src="/site-assets/c654d26dcafad152.jpg" alt="Chef guiding students in a professional culinary training kitchen" fetchPriority="high" /><div className="academy-wrap"><div className="academy-hero-copy"><span className="academy-kicker">The art of cooking. The craft of a career.</span><h1>Bangladesh<br />Chef Academy<span className="block"><em>Where chefs begin.</em></span></h1><p>Turn your passion into a profession. Learn international cuisines, master your technique, and find your place in the kitchen.</p><div className="academy-hero-actions"><Button variant="academy" asChild><a href="#courses">Explore our courses <ArrowUpRight /></a></Button><Button variant="academyOutline" asChild><a href="#enrollment">Begin your journey</a></Button></div></div></div><p className="academy-hero-note">Real kitchens.<br />Real skills. Your future.</p></section>;
+}
+function AcademyFacts() {
+ return <section className="academy-facts" aria-label="Training at a glance"><div className="academy-wrap academy-facts-inner">{[["01", "Month per course"], ["12", "Classes per course"], ["10", "Hands-on practical classes"], ["04", "Culinary disciplines"]].map(([value,label]) => <article key={label}><strong>{value}</strong><span>{label}</span></article>)}</div></section>;
+}
+function AcademyCourses() {
+ return <section id="courses" className="academy-section"><div className="academy-wrap"><div className="academy-section-heading"><div><span className="academy-kicker">Our signature courses</span><h2>Find your <em>culinary calling.</em></h2></div><p>Four focused disciplines. One month each.<br />Professional skills, learned hands-on.</p></div><div className="academy-course-grid">{academyCourses.map(({name,image,price,description,Details},i) => <article className="academy-course" key={name}><div className="academy-course-image"><img src={image} alt={name + " course dish"} loading="lazy" /><span>0{i+1} / Culinary arts</span></div><h3>{name}</h3><p>{description}</p><div className="academy-course-meta"><strong>{price}</strong><span>1 month · 12 classes</span></div><div className="academy-course-actions"><Button variant="academy" asChild><a href="#enrollment">Enroll now <ArrowUpRight /></a></Button><Details /></div></article>)}</div></div></section>;
+}
+function AcademyEnrollment() {
+ return <section id="enrollment" className="academy-section academy-enrollment"><div className="academy-wrap academy-enrollment-grid"><img src="/site-assets/800b2f0309b3a34b.jpg" className="academy-enrollment-photo" alt="Culinary students preparing and plating dishes together" loading="lazy" /><div><span className="academy-kicker">Your place in the kitchen</span><h2>A new chapter.<br /><em>A course worth taking.</em></h2><p>Choose your discipline and take the first step toward professional culinary training at Bangladesh Chef Academy.</p><ol className="academy-steps"><li><span>01</span><strong>Choose the course that inspires you.</strong></li><li><span>02</span><strong>Send an admission enquiry to the academy.</strong></li><li><span>03</span><strong>Discuss your enrollment and class schedule.</strong></li></ol><Button variant="academy" asChild><a href="#contact">Enquire about enrollment <ArrowUpRight /></a></Button></div></div></section>;
+}
+function AcademyReviews() {
+ return <section id="reviews" className="academy-section"><div className="academy-wrap"><span className="academy-kicker">Student voices</span><h2>From our kitchen.<br /><em>In their words.</em></h2><div className="academy-review-empty"><Quote size={36} /><div><h3>Student reviews are coming soon.</h3><p>Have a question about the learning experience? Speak with the academy.</p><a className="inline-flex items-center gap-2 mt-5 text-sm text-forest" href="#contact">Get in touch <ArrowUpRight size={16} /></a></div></div></div></section>;
 }

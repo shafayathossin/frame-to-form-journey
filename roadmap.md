@@ -2,6 +2,6 @@
 - [x] Restore phone navigation and course popups.
 - [x] Verify desktop and phone sections, images, menus and course application destinations.
 - [ ] Enquiry delivery: no recipient or delivery service configured in the supplied website.
-- [ ] Redesign homepage header and opening section after design direction is chosen.
-- [ ] Arrange courses, enrollment information, and student reviews in the requested order.
-- [ ] Verify the redesigned homepage and navigation on desktop and phone.
+- [x] Redesign homepage header and opening section in the chosen premium direction.
+- [x] Arrange courses, enrollment information, and a review section in the requested order.
+- [x] Verify the redesigned homepage and navigation on desktop and phone.
