@@ -807,7 +807,6 @@ function ImportedSectionVisitTheKitchenAsk() {
                     <option value="classic-italian-pizza">Classic Italian Pizza</option>
                     <option value="bakery-pastry">Bakery &amp; Pastry</option>
                   </select>
-                </div>
               </div>
               <div className="md:col-span-2">
                 <div>
