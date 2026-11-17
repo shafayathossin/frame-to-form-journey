@@ -1,0 +1,3 @@
+- [x] Import website and downloaded assets.
+- [x] Restore phone navigation and course popups.
+- [ ] Verify desktop and phone sections and controls.
