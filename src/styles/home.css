@@ -5,6 +5,7 @@
 .academy-header-inner { height:82px; }
 .academy-brand strong { font:800 16px/1.2 Manrope,sans-serif; }
 .academy-brand small { font-size:9px; }
+.academy-brand-logo { width:64px; height:64px; object-fit:contain; flex-shrink:0; }
 .academy-monogram { border:0; background:var(--academy-leaf); color:var(--academy-on-dark); border-radius:6px; height:43px; width:43px; }
 .academy-nav { gap:24px; font-size:12px; }
 .academy-button { border-radius:5px; font-size:12px; height:46px; font-weight:700; }
@@ -131,7 +132,7 @@
 .mega-meta { border-top:1px solid var(--academy-line); margin-top:12px; padding-top:10px; display:flex; justify-content:space-between; gap:6px; font-size:9px; color:var(--academy-subtle); }
 .mega-meta strong { color:var(--academy-leaf); font-size:11px; }
 .academy-mobile-nav { max-height:calc(100dvh - 72px); overflow-y:auto; overscroll-behavior:contain; }
-.mobile-courses-trigger { padding:0; justify-content:space-between; width:100%; height:auto; color:var(--academy-ink); }
+.mobile-courses-trigger { padding:0; justify-content:space-between; width:100%; height:auto; color:var(--academy-ink); background:transparent; }
 .academy-reveal.academy-in-view { animation:academy-section-enter .85s cubic-bezier(.2,.7,.3,1) both; }
 .academy-course:nth-child(2),.video-grid>article:nth-child(2) { animation-delay:90ms; }
 .academy-course:nth-child(3),.video-grid>article:nth-child(3) { animation-delay:180ms; }

@@ -7,6 +7,7 @@ import { ArrowUpRight, ArrowRight, ArrowLeft, Menu, X, Quote, ChefHat, Clock3, L
 import useEmblaCarousel from "embla-carousel-react";
 import capturedCSS from "../styles/site.css?raw";
 import modernCSS from "../styles/home.css?raw";
+import brandLogo from "@/assets/pizza-hub-logo.png.asset.json";
 
 export const Route = createFileRoute("/")({
   head: () => ({ meta: [
@@ -1117,7 +1118,7 @@ function AcademyHeader({ menuOpen, toggleMenu, closeMenu }: { menuOpen: boolean;
     return () => { document.removeEventListener("keydown", escape); document.removeEventListener("pointerdown", outside); };
   }, [coursesOpen]);
   return <header className="academy-header" onBlur={event => { if (!event.currentTarget.contains(event.relatedTarget)) closeCourses(); }}><div className="academy-wrap academy-header-inner">
-    <a className="academy-brand" href="#top" aria-label="Bangladesh Chef Academy home"><span className="academy-monogram"><ChefHat size={25} /></span><span><strong>Bangladesh Chef</strong><small>Academy · Culinary arts</small></span></a>
+    <a className="academy-brand" href="#top" aria-label="Bangladesh Chef Academy home"><img className="academy-brand-logo" src={brandLogo.url} alt="Pizza Hub — Eat, Connect, Sip" width={64} height={64} /><span><strong>Bangladesh Chef</strong><small>Academy · Culinary arts</small></span></a>
     <nav className="academy-nav" aria-label="Main">{academyNavigation.map(([label, id]) => id === "courses" ? <Button key={id} variant="ghost" className="mega-trigger" aria-expanded={coursesOpen} aria-controls="courses-mega-menu" onClick={() => setCoursesOpen(value => !value)}>Courses <ChevronDown className={coursesOpen ? "mega-chevron-open" : ""} /></Button> : <a key={id} href={`#${id}`} onClick={closeCourses}>{label}</a>)}</nav>
     <div className="flex items-center gap-3"><Button asChild variant="academy" className="hidden sm:inline-flex"><a href="#enrollment">Enroll now <ArrowUpRight /></a></Button><Button variant="academyMenu" size="icon" onClick={toggleMenu} aria-label={menuOpen ? "Close menu" : "Open menu"} aria-expanded={menuOpen} aria-controls="mobile-menu">{menuOpen ? <X /> : <Menu />}</Button></div>
   </div>{coursesOpen && <div id="courses-mega-menu" className="academy-mega-menu"><div className="academy-wrap"><AcademyCourseMenu close={closeCourses} /></div></div>}{menuOpen && <nav id="mobile-menu" className="academy-mobile-nav" aria-label="Mobile">{academyNavigation.map(([label,id]) => id === "courses" ? <div key={id}><Button variant="ghost" className="mobile-courses-trigger" aria-expanded={coursesOpen} aria-controls="mobile-course-list" onClick={() => setCoursesOpen(value => !value)}>Courses <ChevronDown /></Button>{coursesOpen && <div id="mobile-course-list"><AcademyCourseMenu close={() => { closeCourses(); closeMenu(); }} /></div>}</div> : <a key={id} href={`#${id}`} onClick={() => { closeCourses(); closeMenu(); }}>{label}</a>)}<Button variant="academy" asChild><a href="#enrollment" onClick={closeMenu}>Enroll now <ArrowUpRight /></a></Button></nav>}</header>;
