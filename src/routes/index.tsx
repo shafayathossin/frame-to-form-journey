@@ -1,23 +1,1030 @@
+import type { CSSProperties } from "react";
+import { useEffect } from "react";
 import { createFileRoute } from "@tanstack/react-router";
+import capturedCSS from "../styles/site.css?raw";
 
-// The home route ships no og:image, so serve-time hosting can inject the
-// project's social preview (explicit og:image or latest screenshot).
 export const Route = createFileRoute("/")({
+  head: () => ({ meta: [{ title: "Bangladesh Chef Academy — Professional Culinary Training" }] }),
+  staticData: { importedDocument: { html: { "lang": "en" }, body: {  } } },
   component: Index,
 });
 
-// IMPORTANT: Replace this placeholder. See ./README.md for routing conventions.
 function Index() {
+  useImportedLayout();
   return (
-    <div
-      className="flex min-h-screen items-center justify-center"
-      style={{ backgroundColor: "#fcfbf8" }}
-    >
-      <img
-        data-lovable-blank-page-placeholder="REMOVE_THIS"
-        src="https://cdn.gpteng.co/blank-app-v1.svg"
-        alt="Your app will live here!"
-      />
-    </div>
+    <>
+      <style>{capturedCSS}</style>
+      <ImportedAsideEditWithLovable />
+      <ImportedHeader />
+      <div className={"fixed \x69nset-x-0 bottom-0 z-40 overflow-y-auto \x62g-ivory transition-all duration-500 \x78l:\x68idden top-[88px] invisible opacity-0"} id="mobile-menu">
+        <ImportedNavMobile />
+      </div>
+      <main>
+        <ImportedSectionTurnYourPassionFor />
+        <ImportedSectionFourDisciplinesOneMonth />
+        <ImportedSectionWherePassionMeetsProfessional />
+        <ImportedSectionBuiltInTheKitchen />
+        <ImportedSectionLearningHappensAtThe />
+        <ImportedSectionLearnFromChefsWho />
+        <ImportedSectionTheJourneyFromStudent />
+        <ImportedSectionYourCulinaryJourneyStarts />
+        <ImportedSectionVisitTheKitchenAsk />
+      </main>
+      <ImportedFooter />
+      <section aria-label="Notifications alt+T" tabIndex={-1} aria-live="polite" aria-relevant="additions text" aria-atomic="false" />
+    </>
   );
+}
+
+function ImportedAsideEditWithLovable() {
+  return (
+    <aside className="[will-change:transform,opacity]" id="lovable-badge" role="complementary" dir="ltr" lang="en" aria-label="Edit with Lovable"><a aria-label="Edit with Lovable" href="https://lovable.dev/projects/lovp_5gsat0ed6y9pgrm7tprchqhx8e?utm_source=lovable-badge" id="lovable-badge-cta" rel="noopener nofollow" target="_blank">{"\n\t\t"}<span id="lovable-badge-text">Edit with</span>{"\n\t\t"}<span id="lovable-badge-logo"><svg xmlns="http://www.w3.org/2000/svg" width="52" height="16" fill="none" viewBox="0 0 52 16">{"\n  "}<path fill="#FCFBF8" fillRule="evenodd" d="M20.318 5.25c.643 0 1.206.14 1.69.418a2.81 2.81 0 0 1 1.118 1.191c.266.513.4 1.115.4 1.807s-.134 1.296-.4 1.812a2.81 2.81 0 0 1-1.118 1.193c-.484.278-1.047.418-1.69.418s-1.208-.14-1.695-.418a2.85 2.85 0 0 1-1.125-1.193c-.262-.516-.393-1.12-.393-1.812s.131-1.294.393-1.807a2.848 2.848 0 0 1 1.125-1.191c.487-.279 1.052-.418 1.695-.418Zm0 1.425c-.27 0-.504.076-.7.228-.193.147-.34.37-.443.67-.102.295-.153.66-.153 1.093 0 .435.05.801.153 1.1.102.3.25.524.443.676.196.147.43.22.7.22.27 0 .502-.073.694-.22.193-.152.341-.375.443-.67.103-.299.153-.667.153-1.106 0-.65-.112-1.145-.337-1.481a1.08 1.08 0 0 0-.953-.51ZM32.7 5.25c.61 0 1.127.1 1.549.3.422.197.74.48.953.849.217.368.325.809.325 1.32v2.704c0 .29.02.562.062.812.044.245.108.4.19.466V12h-1.935a5.895 5.895 0 0 1-.105-.684 7.745 7.745 0 0 1-.02-.228 2.293 2.293 0 0 1-.151.203c-.205.242-.47.437-.793.584-.32.143-.685.215-1.094.215-.406 0-.77-.08-1.094-.24a1.845 1.845 0 0 1-.756-.682 1.984 1.984 0 0 1-.27-1.045c0-.606.178-1.069.535-1.388.356-.324.87-.534 1.542-.633l1.125-.16c.225-.032.403-.074.534-.123a.622.622 0 0 0 .288-.196.549.549 0 0 0 .093-.327.65.65 0 0 0-.11-.367.702.702 0 0 0-.32-.27c-.14-.07-.31-.105-.51-.105-.32 0-.576.083-.768.251-.193.164-.298.39-.314.676h-1.923c.016-.434.147-.82.393-1.155.25-.34.596-.604 1.039-.792.442-.189.954-.283 1.535-.283Zm.99 3.498a.98.98 0 0 1-.215.14 2.49 2.49 0 0 1-.584.178l-.473.092c-.315.061-.553.156-.713.283-.155.127-.233.305-.233.534 0 .23.084.412.252.547.168.135.383.203.645.203s.494-.058.694-.173c.201-.118.355-.282.461-.49.11-.21.166-.448.166-.714v-.6Zm4.526-2.375c.065-.125.138-.243.221-.349.197-.25.437-.44.719-.571.282-.135.6-.203.952-.203.528 0 .988.138 1.377.412.389.275.688.67.896 1.186.21.512.314 1.12.314 1.824 0 .7-.107 1.309-.32 1.825-.213.512-.518.906-.915 1.18-.393.275-.854.412-1.383.412-.352 0-.667-.062-.946-.184a1.832 1.832 0 0 1-.7-.554 2.2 2.2 0 0 1-.234-.383V12h-1.843V3h1.862v3.373Zm1.284.296c-.274 0-.51.085-.707.253-.192.163-.338.397-.436.7a3.376 3.376 0 0 0-.148 1.05c0 .406.05.759.148 1.058.098.299.243.53.436.694.197.164.433.246.707.246.279 0 .512-.082.7-.246.193-.164.336-.395.43-.694.099-.3.148-.652.148-1.058 0-.405-.05-.757-.147-1.056-.095-.299-.238-.53-.43-.694a1.015 1.015 0 0 0-.7-.253Zm9.416-1.419c.602 0 1.136.131 1.604.393.466.262.829.643 1.086 1.143.263.5.394 1.097.394 1.794 0 .25-.002.449-.006.596H47.51c.018.288.071.538.164.75a1.3 1.3 0 0 0 .491.596c.214.13.465.196.757.196.319 0 .583-.082.792-.246.209-.167.34-.403.393-.706h1.862a2.48 2.48 0 0 1-.485 1.235 2.54 2.54 0 0 1-1.051.805c-.439.188-.949.283-1.53.283-.655 0-1.225-.125-1.708-.375a2.672 2.672 0 0 1-1.13-1.143c-.267-.508-.4-1.137-.4-1.887 0-.712.14-1.327.418-1.843a2.86 2.86 0 0 1 1.155-1.186c.491-.27 1.051-.405 1.678-.405Zm-.044 1.345c-.274 0-.516.068-.725.203a1.29 1.29 0 0 0-.479.59 2.045 2.045 0 0 0-.132.498h2.562a1.873 1.873 0 0 0-.138-.602 1.061 1.061 0 0 0-.418-.516 1.243 1.243 0 0 0-.67-.173Z" clipRule="evenodd" />{"\n  "}<path fill="#FCFBF8" d="m26.605 9.995 1.342-4.566h1.924L27.628 12h-2.07l-2.33-6.57h1.98l1.397 4.565Zm-13.013.143h2.256c1.632 0 1.421 1.837 1.418 1.861h-5.603V3h1.93v7.138Zm31.516 1.861h-1.862V3h1.862v8.999Z" />{"\n  "}<path fill="url(#a)" fillRule="evenodd" d="M2.7 3c1.492 0 2.7 1.192 2.7 2.663v1.012h.9c1.49 0 2.7 1.192 2.7 2.662S7.791 12 6.3 12H0V5.663C0 4.193 1.209 3 2.7 3Z" clipRule="evenodd" />{"\n  "}<defs><radialGradient id="a" cx="0" cy="0" r="1" gradientTransform="matrix(-1.54236 7.07838 -10.231 -2.15602 4.627 5.022)" gradientUnits="userSpaceOnUse"><stop offset=".106" stopColor="#FE7B02" /><stop offset=".394" stopColor="#FE3F21" /><stop offset=".608" stopColor="#F858BC" /><stop offset=".929" stopColor="#575ECF" /></radialGradient></defs>{"\n"}</svg>{"\n\n"}</span>{"\n\t"}</a><span id="lovable-badge-divider" aria-hidden="true" /><button id="lovable-badge-close" aria-label="Dismiss" title="Dismiss" type="button">{"\n\t\t"}<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewBox="0 0 16 16" aria-hidden="true">{"\n\t\t\t"}<path d="M10.646 4.646a.5.5 0 1 1 .707.708L8.707 8l2.646 2.646a.5.5 0 1 1-.707.707L8 8.707l-2.646 2.646a.5.5 0 1 1-.708-.707L7.293 8 4.646 5.354a.5.5 0 1 1 .708-.708L8 7.293l2.646-2.647Z" />{"\n\t\t"}</svg>{"\n\t"}</button></aside>
+  );
+}
+
+function ImportedHeader() {
+  return (
+    <header className={"fixed \x69nset-x-0 top-0 z-50 transition-all duration-500 \x62order-b \x62order-transparent bg-transparent"} data-site-import-scroll-header={"{\"desktop\":{\"added\":[\"border-hairline\",\"bg-ivory/95\",\"backdrop-blur-md\"],\"removed\":[\"border-transparent\",\"bg-transparent\"],\"threshold\":648},\"mobile\":{\"added\":[\"border-hairline\",\"bg-ivory/95\",\"backdrop-blur-md\"],\"removed\":[\"border-transparent\",\"bg-transparent\"],\"threshold\":633}}"}>
+      <div className="mx-auto flex max-w-[1400px] items-center justify-between gap-6 px-5 transition-all duration-500 md:px-10 h-[88px]" data-site-import-scroll-header={"{\"desktop\":{\"added\":[\"h-[72px]\"],\"removed\":[\"h-[88px]\"],\"threshold\":648},\"mobile\":{\"added\":[\"h-[72px]\"],\"removed\":[\"h-[88px]\"],\"threshold\":633}}"}>
+        <a className="group flex items-center gap-3" aria-label="Bangladesh Chef Academy — home" href="#top">
+          <span className={"grid h-11 w-11 shrink-0 place-items-center \x62order font-display text-[0.95rem] font-medium italic tracking-tight transition-colors duration-500 \x62order-forest/\x330 text-forest \x67roup-hover:\x62order-copper \x67roup-hover:\x74ext-copper"} aria-hidden="true">BCA</span>
+          <span className="flex flex-col leading-none">
+            <span className="font-display text-[1.05rem] font-medium tracking-tight text-forest">Bangladesh Chef</span>
+            <span className={"eyebrow mt-1 !\x74ext-[\x30.\x36rem] !tracking-[0.42em] text-copper"}>Academy</span>
+          </span>
+        </a>
+        <nav className={"hidden \x78l:\x62lock"} aria-label="Main">
+          <ul className="flex items-center gap-8">
+            <li className="group relative">
+              <a className="link-underline flex items-center gap-1 py-2 text-[0.82rem] font-medium text-charcoal transition-colors hover:text-forest" href="#top">Home</a>
+            </li>
+            <li className="group relative">
+              <a className="link-underline flex items-center gap-1 py-2 text-[0.82rem] font-medium text-charcoal transition-colors hover:text-forest" href="#about">About Us</a>
+            </li>
+            <li className="group relative">
+              <a className="link-underline flex items-center gap-1 py-2 text-[0.82rem] font-medium text-charcoal transition-colors hover:text-forest" aria-haspopup="true" href="#courses">Courses<svg className={"h-3.5 w-3.5 text-copper transition-transform duration-300 \x67roup-hover:\x72otate-180 \x67roup-focus-within:\x72otate-180"} xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></a>
+              <div className={"invisible absolute left-1/2 top-full \x2dtranslate-x-1/\x32 \x74ranslate-y-2 pt-3 opacity-0 transition-all duration-300 \x67roup-hover:\x76isible \x67roup-hover:\x74ranslate-y-0 \x67roup-hover:\x6fpacity-100 \x67roup-focus-within:\x76isible \x67roup-focus-within:\x74ranslate-y-0 \x67roup-focus-within:\x6fpacity-100"}>
+                <ul className={"min-w-60 \x62order \x62order-hairline \x62g-cream p-2 \x73hadow-soft"}>
+                  <li>
+                    <a className={"flex items-center justify-between gap-6 px-4 py-3 text-sm text-charcoal transition-colors \x68over:\x62g-ivory hover:text-forest"} href="#course-japanese-cuisine">Japanese Cuisine<span className={"h-px w-4 \x62g-copper/\x360"} aria-hidden="true" /></a>
+                  </li>
+                  <li>
+                    <a className={"flex items-center justify-between gap-6 px-4 py-3 text-sm text-charcoal transition-colors \x68over:\x62g-ivory hover:text-forest"} href="#course-continental-cuisine">Continental Cuisine<span className={"h-px w-4 \x62g-copper/\x360"} aria-hidden="true" /></a>
+                  </li>
+                  <li>
+                    <a className={"flex items-center justify-between gap-6 px-4 py-3 text-sm text-charcoal transition-colors \x68over:\x62g-ivory hover:text-forest"} href="#course-classic-italian-pizza">Classic Italian Pizza<span className={"h-px w-4 \x62g-copper/\x360"} aria-hidden="true" /></a>
+                  </li>
+                  <li>
+                    <a className={"flex items-center justify-between gap-6 px-4 py-3 text-sm text-charcoal transition-colors \x68over:\x62g-ivory hover:text-forest"} href="#course-bakery-pastry">Bakery &amp; Pastry<span className={"h-px w-4 \x62g-copper/\x360"} aria-hidden="true" /></a>
+                  </li>
+                </ul>
+              </div>
+            </li>
+            <li className="group relative">
+              <a className="link-underline flex items-center gap-1 py-2 text-[0.82rem] font-medium text-charcoal transition-colors hover:text-forest" href="#instructors">Our Instructors</a>
+            </li>
+            <li className="group relative">
+              <a className="link-underline flex items-center gap-1 py-2 text-[0.82rem] font-medium text-charcoal transition-colors hover:text-forest" aria-haspopup="true" href="#student-life">Student Life<svg className={"h-3.5 w-3.5 text-copper transition-transform duration-300 \x67roup-hover:\x72otate-180 \x67roup-focus-within:\x72otate-180"} xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></a>
+              <div className={"invisible absolute left-1/2 top-full \x2dtranslate-x-1/\x32 \x74ranslate-y-2 pt-3 opacity-0 transition-all duration-300 \x67roup-hover:\x76isible \x67roup-hover:\x74ranslate-y-0 \x67roup-hover:\x6fpacity-100 \x67roup-focus-within:\x76isible \x67roup-focus-within:\x74ranslate-y-0 \x67roup-focus-within:\x6fpacity-100"}>
+                <ul className={"min-w-60 \x62order \x62order-hairline \x62g-cream p-2 \x73hadow-soft"}>
+                  <li>
+                    <a className={"flex items-center justify-between gap-6 px-4 py-3 text-sm text-charcoal transition-colors \x68over:\x62g-ivory hover:text-forest"} href="#training">Practical Training<span className={"h-px w-4 \x62g-copper/\x360"} aria-hidden="true" /></a>
+                  </li>
+                  <li>
+                    <a className={"flex items-center justify-between gap-6 px-4 py-3 text-sm text-charcoal transition-colors \x68over:\x62g-ivory hover:text-forest"} href="#student-life">Student Experience<span className={"h-px w-4 \x62g-copper/\x360"} aria-hidden="true" /></a>
+                  </li>
+                  <li>
+                    <a className={"flex items-center justify-between gap-6 px-4 py-3 text-sm text-charcoal transition-colors \x68over:\x62g-ivory hover:text-forest"} href="#why">Why Choose Us<span className={"h-px w-4 \x62g-copper/\x360"} aria-hidden="true" /></a>
+                  </li>
+                </ul>
+              </div>
+            </li>
+            <li className="group relative">
+              <a className="link-underline flex items-center gap-1 py-2 text-[0.82rem] font-medium text-charcoal transition-colors hover:text-forest" href="#contact">Contact</a>
+            </li>
+          </ul>
+        </nav>
+        <div className={"hidden items-center gap-5 \x78l:\x66lex"}>
+          <a className="link-underline flex items-center gap-2 text-[0.82rem] font-medium text-forest" href="#student-portal"><svg className="h-4 w-4 text-copper" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="5" /><path d="M20 21a8 8 0 0 0-16 0" /></svg>Student Portal</a>
+          <a className={"inline-flex items-center justify-center gap-2 whitespace-nowrap cursor-pointer \x66ocus-visible:\x6futline-none \x66ocus-visible:\x72ing-1 \x66ocus-visible:\x72ing-ring \x64isabled:\x70ointer-events-none disabled:opacity-50 \x64isabled:\x63ursor-not-allowed [&\x5fsvg]:\x70ointer-events-none [&\x5fsvg]:\x73ize-4 [&\x5fsvg]:\x73hrink-0 rounded-none \x62g-forest text-forest-foreground tracking-[0.14em] uppercase text-xs font-semibold \x68over:\x62g-copper transition-colors duration-500 h-11 px-6"} href="#contact">Apply Now</a>
+        </div>
+        <button className={"grid h-11 w-11 place-items-center \x62order \x62order-hairline text-forest \x78l:\x68idden"} type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu">
+          <svg className="h-5 w-5" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+            <path d="M4 5h16" />
+            <path d="M4 12h16" />
+            <path d="M4 19h16" />
+          </svg>
+        </button>
+      </div>
+    </header>
+  );
+}
+
+function ImportedNavMobile() {
+  return (
+    <nav className="px-5 pb-10 pt-4 md:px-10" aria-label="Mobile">
+      <ul className={"\x64ivide-y \x64ivide-hairline \x62order-y \x62order-hairline"}>
+        <li>
+          <div className="flex items-center justify-between">
+            <a className="flex-1 py-5 font-display text-2xl font-light text-forest" href="#top">Home</a>
+          </div>
+        </li>
+        <li>
+          <div className="flex items-center justify-between">
+            <a className="flex-1 py-5 font-display text-2xl font-light text-forest" href="#about">About Us</a>
+          </div>
+        </li>
+        <li>
+          <div className="flex items-center justify-between">
+            <a className="flex-1 py-5 font-display text-2xl font-light text-forest" href="#courses">Courses</a>
+            <button className="grid h-11 w-11 place-items-center text-copper" type="button" aria-label="Show Courses links" aria-expanded="false">
+              <svg className="h-5 w-5 transition-transform duration-300" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                <path d="m6 9 6 6 6-6" />
+              </svg>
+            </button>
+          </div>
+        </li>
+        <li>
+          <div className="flex items-center justify-between">
+            <a className="flex-1 py-5 font-display text-2xl font-light text-forest" href="#instructors">Our Instructors</a>
+          </div>
+        </li>
+        <li>
+          <div className="flex items-center justify-between">
+            <a className="flex-1 py-5 font-display text-2xl font-light text-forest" href="#student-life">Student Life</a>
+            <button className="grid h-11 w-11 place-items-center text-copper" type="button" aria-label="Show Student Life links" aria-expanded="false">
+              <svg className="h-5 w-5 transition-transform duration-300" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                <path d="m6 9 6 6 6-6" />
+              </svg>
+            </button>
+          </div>
+        </li>
+        <li>
+          <div className="flex items-center justify-between">
+            <a className="flex-1 py-5 font-display text-2xl font-light text-forest" href="#contact">Contact</a>
+          </div>
+        </li>
+      </ul>
+      <div className="mt-8 grid gap-3 sm:grid-cols-2">
+        <a className={"inline-flex items-center justify-center gap-2 whitespace-nowrap cursor-pointer \x66ocus-visible:\x6futline-none \x66ocus-visible:\x72ing-1 \x66ocus-visible:\x72ing-ring \x64isabled:\x70ointer-events-none disabled:opacity-50 \x64isabled:\x63ursor-not-allowed [&\x5fsvg]:\x70ointer-events-none [&\x5fsvg]:\x73ize-4 [&\x5fsvg]:\x73hrink-0 rounded-none \x62order \x62order-charcoal/\x330 bg-transparent text-charcoal tracking-[0.14em] uppercase text-xs font-semibold \x68over:\x62order-forest \x68over:\x62g-forest hover:text-forest-foreground transition-colors duration-500 h-14 px-8"} href="#student-portal"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="5" /><path d="M20 21a8 8 0 0 0-16 0" /></svg> Student Portal</a>
+        <a className={"inline-flex items-center justify-center gap-2 whitespace-nowrap cursor-pointer \x66ocus-visible:\x6futline-none \x66ocus-visible:\x72ing-1 \x66ocus-visible:\x72ing-ring \x64isabled:\x70ointer-events-none disabled:opacity-50 \x64isabled:\x63ursor-not-allowed [&\x5fsvg]:\x70ointer-events-none [&\x5fsvg]:\x73ize-4 [&\x5fsvg]:\x73hrink-0 rounded-none \x62g-forest text-forest-foreground tracking-[0.14em] uppercase text-xs font-semibold \x68over:\x62g-copper transition-colors duration-500 h-14 px-8"} href="#contact">Apply Now</a>
+      </div>
+    </nav>
+  );
+}
+
+function ImportedSectionTurnYourPassionFor() {
+  return (
+    <section className={"relative overflow-hidden \x62g-ivory pt-[88px]"} id="top">
+      <div className="mx-auto grid max-w-[1400px] gap-12 px-5 pb-16 pt-10 md:px-10 lg:grid-cols-12 lg:gap-10 lg:pb-24 lg:pt-16">
+        <div className="flex flex-col justify-center lg:col-span-6 xl:col-span-6">
+          <p className={"eyebrow flex \x61nimate-rise items-center gap-3 text-copper"} style={{ transform: "translateY(0px)", opacity: "1" }}><span className={"h-px w-10 \x62g-copper"} aria-hidden="true" />Bangladesh Chef Academy</p>
+          <h1 className={"mt-7 \x61nimate-rise text-[2.7rem] font-light uppercase leading-[0.98] tracking-[-0.02em] text-forest sm:text-6xl \x6cg:\x74ext-[\x34.\x34rem] \x78l:\x74ext-[\x35.\x32rem]"} style={{ animationDelay: "80ms", transform: "translateY(0px)", opacity: "1" } as CSSProperties}>Turn your passion for cooking into a <em className="font-normal italic text-copper">profession.</em></h1>
+          <p className={"mt-8 max-w-xl \x61nimate-rise text-base leading-relaxed text-muted-foreground md:text-lg"} style={{ animationDelay: "160ms", transform: "translateY(0px)", opacity: "1" } as CSSProperties}>Learn professional culinary skills from expert chefs. Master international cuisines, develop practical experience, and build your future in the culinary industry.</p>
+          <p className={"mt-5 max-w-xl \x61nimate-rise \x62order-l-2 \x62order-copper pl-4 \x66ont-bangla text-lg text-forest md:text-xl"} style={{ animationDelay: "220ms", transform: "translateY(0px)", opacity: "1" } as CSSProperties} lang="bn">আপনার রান্নার প্রতিভাকে পেশাদার দক্ষতায় রূপ দিন।</p>
+          <div className={"mt-10 flex \x61nimate-rise flex-col gap-3 \x73m:\x66lex-row"} style={{ animationDelay: "280ms", transform: "translateY(0px)", opacity: "1" } as CSSProperties}>
+            <a className={"inline-flex items-center justify-center gap-2 whitespace-nowrap cursor-pointer \x66ocus-visible:\x6futline-none \x66ocus-visible:\x72ing-1 \x66ocus-visible:\x72ing-ring \x64isabled:\x70ointer-events-none disabled:opacity-50 \x64isabled:\x63ursor-not-allowed [&\x5fsvg]:\x70ointer-events-none [&\x5fsvg]:\x73ize-4 [&\x5fsvg]:\x73hrink-0 rounded-none \x62g-forest text-forest-foreground tracking-[0.14em] uppercase text-xs font-semibold \x68over:\x62g-copper transition-colors duration-500 h-14 px-8"} href="#courses">Explore Our Courses <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></svg></a>
+            <a className={"inline-flex items-center justify-center gap-2 whitespace-nowrap cursor-pointer \x66ocus-visible:\x6futline-none \x66ocus-visible:\x72ing-1 \x66ocus-visible:\x72ing-ring \x64isabled:\x70ointer-events-none disabled:opacity-50 \x64isabled:\x63ursor-not-allowed [&\x5fsvg]:\x70ointer-events-none [&\x5fsvg]:\x73ize-4 [&\x5fsvg]:\x73hrink-0 rounded-none \x62order \x62order-charcoal/\x330 bg-transparent text-charcoal tracking-[0.14em] uppercase text-xs font-semibold \x68over:\x62order-forest \x68over:\x62g-forest hover:text-forest-foreground transition-colors duration-500 h-14 px-8"} href="#contact">Apply for Admission</a>
+          </div>
+          <dl className={"mt-14 grid \x61nimate-rise grid-cols-3 \x62order-t \x62order-hairline pt-8"} style={{ animationDelay: "360ms", transform: "translateY(0px)", opacity: "1" } as CSSProperties}>
+            <div className="flex flex-col-reverse pr-4">
+              <dt className="mt-2 text-[0.7rem] leading-snug text-muted-foreground md:text-xs">Professional Training</dt>
+              <dd className="font-display text-xl font-light text-forest md:text-3xl">1 Month</dd>
+            </div>
+            <div className={"flex flex-col-reverse \x62order-l \x62order-hairline pl-4 md:pl-6"}>
+              <dt className="mt-2 text-[0.7rem] leading-snug text-muted-foreground md:text-xs">Hands-on Practical Classes</dt>
+              <dd className="font-display text-xl font-light text-forest md:text-3xl">10 of 12</dd>
+            </div>
+            <div className={"flex flex-col-reverse \x62order-l \x62order-hairline pl-4 md:pl-6"}>
+              <dt className="mt-2 text-[0.7rem] leading-snug text-muted-foreground md:text-xs">Industry-Focused Learning</dt>
+              <dd className="font-display text-xl font-light text-forest md:text-3xl">4 Courses</dd>
+            </div>
+          </dl>
+        </div>
+        <div className="relative lg:col-span-6 xl:col-span-6">
+          <div className={"absolute -right-10 top-10 hidden h-[85%] w-[70%] \x62g-forest \x6cg:\x62lock"} aria-hidden="true" />
+          <figure className={"relative \x61nimate-fade lg:ml-10"} style={{ opacity: "1" }}>
+            <img className="aspect-[4/5] w-full object-cover" alt="Professional chef plating a refined dish in a modern training kitchen" width="1024" height="1280" fetchPriority="high" src="/site-assets/3d25da623779f7da.jpg" />
+            <figcaption className={"absolute -bottom-6 left-4 max-w-[260px] \x62g-cream p-5 \x73hadow-soft md:-left-10 md:p-6"}>
+              <p className="eyebrow text-copper">Every course</p>
+              <p className="mt-2 font-display text-2xl font-light leading-tight text-forest">12 Classes</p>
+              <p className="mt-1 text-sm text-muted-foreground">10 Practical + 2 Theory</p>
+            </figcaption>
+            <a className={"absolute -right-2 bottom-8 hidden h-20 w-20 place-items-center rounded-full \x62g-copper text-cream transition-transform duration-500 \x68over:\x72otate-45 \x6dd:\x67rid"} aria-label="Scroll to About" href="#about">
+              <svg className="h-6 w-6" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                <path d="m7 7 10 10" />
+                <path d="M17 7v10H7" />
+              </svg>
+            </a>
+          </figure>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function ImportedSectionFourDisciplinesOneMonth() {
+  return (
+    <section className={"\x62g-ivory py-24 md:py-32"} id="courses">
+      <div className="mx-auto max-w-[1400px] px-5 md:px-10">
+        <div className={"flex flex-col justify-between gap-8 \x62order-b \x62order-hairline pb-10 \x6dd:\x66lex-row \x6dd:\x69tems-end"}>
+          <div className="reveal max-w-2xl is-visible">
+            <p className="eyebrow flex items-center gap-3 text-copper"><span className={"h-px w-8 \x62g-copper"} aria-hidden="true" />This Month's Menu of Courses</p>
+            <h2 className={"mt-5 text-4xl leading-[1.05] font-light md:text-5xl \x6cg:\x74ext-[\x33.\x34rem] text-forest"}>Four disciplines. <em className="italic text-copper">One month</em> each.</h2>
+            <p className="mt-6 text-base leading-relaxed md:text-lg text-muted-foreground">Focused, practical courses taught in a professional kitchen — 12 classes per course, 10 of them hands-on.</p>
+          </div>
+          <a className={"inline-flex items-center justify-center gap-2 whitespace-nowrap cursor-pointer \x66ocus-visible:\x6futline-none \x66ocus-visible:\x72ing-1 \x66ocus-visible:\x72ing-ring \x64isabled:\x70ointer-events-none disabled:opacity-50 \x64isabled:\x63ursor-not-allowed [&\x5fsvg]:\x70ointer-events-none [&\x5fsvg]:\x73ize-4 [&\x5fsvg]:\x73hrink-0 rounded-none \x62order \x62order-charcoal/\x330 bg-transparent text-charcoal tracking-[0.14em] uppercase text-xs font-semibold \x68over:\x62order-forest \x68over:\x62g-forest hover:text-forest-foreground transition-colors duration-500 h-11 px-6 reveal self-start md:self-end is-visible"} href="#contact">Apply for Admission</a>
+        </div>
+        <div className="mt-14 grid gap-x-10 gap-y-16 lg:grid-cols-12">
+          <article className="reveal group flex flex-col lg:col-span-7 is-visible" id="course-japanese-cuisine">
+            <div className="relative overflow-hidden">
+              <img className="img-zoom aspect-[4/3] w-full object-cover lg:aspect-[16/11]" alt="Japanese Cuisine — course dish" width="1024" height="1280" loading="lazy" src="/site-assets/886151222f99742b.jpg" />
+              <span className={"absolute left-0 top-0 \x62g-copper px-5 py-3 font-display text-sm italic text-cream"}>Featured Course</span>
+            </div>
+            <div className="flex flex-1 flex-col pt-8">
+              <p className="eyebrow text-copper">01 — 1 Month</p>
+              <h3 className="mt-3 font-display text-4xl font-light leading-tight text-forest md:text-5xl">Japanese Cuisine</h3>
+              <p className="mt-4 max-w-xl text-base leading-relaxed text-muted-foreground">Precision, balance and respect for ingredients — learn the techniques behind classic Japanese dishes.</p>
+              <ul className="mt-6 flex flex-wrap gap-x-8 gap-y-2 text-sm text-charcoal">
+                <li className="flex items-center gap-3"><span className={"h-px w-4 \x62g-copper"} aria-hidden="true" /> Knife skills &amp; preparation</li>
+                <li className="flex items-center gap-3"><span className={"h-px w-4 \x62g-copper"} aria-hidden="true" /> Rice and core techniques</li>
+                <li className="flex items-center gap-3"><span className={"h-px w-4 \x62g-copper"} aria-hidden="true" /> Presentation &amp; plating</li>
+              </ul>
+              <div className="mt-8 max-w-xl">
+                <dl className={"\x62order-y \x62order-hairline text-xs"}>
+                  <div className="grid grid-cols-2">
+                    <div className="flex flex-col-reverse gap-1 py-4 pr-3">
+                      <dt className="text-muted-foreground">Duration</dt>
+                      <dd className="flex items-center gap-1.5 text-sm font-semibold text-forest"><svg className="h-3.5 w-3.5 text-copper" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M8 2v4" /><path d="M16 2v4" /><rect width="18" height="18" x="3" y="4" rx="2" /><path d="M3 10h18" /><path d="M8 14h.01" /><path d="M12 14h.01" /><path d="M16 14h.01" /><path d="M8 18h.01" /><path d="M12 18h.01" /><path d="M16 18h.01" /></svg> 1 Month</dd>
+                    </div>
+                    <div className={"flex flex-col-reverse gap-1 \x62order-l \x62order-hairline py-4 pl-4"}>
+                      <dt className="text-muted-foreground">10 Practical + 2 Theory</dt>
+                      <dd className="flex items-center gap-1.5 text-sm font-semibold text-forest"><svg className="h-3.5 w-3.5 text-copper" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z" /><path d="M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12" /><path d="M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17" /></svg> 12 Classes</dd>
+                    </div>
+                  </div>
+                  <div className={"flex items-baseline justify-between \x62order-t \x62order-hairline py-4"}>
+                    <dt className="eyebrow text-muted-foreground">Course fee</dt>
+                    <dd className="font-display text-2xl font-normal leading-none text-copper">৳20,000</dd>
+                  </div>
+                </dl>
+              </div>
+              <div className={"mt-8 flex flex-col gap-3 \x73m:\x66lex-row"}>
+                <a className={"inline-flex items-center justify-center gap-2 whitespace-nowrap cursor-pointer \x66ocus-visible:\x6futline-none \x66ocus-visible:\x72ing-1 \x66ocus-visible:\x72ing-ring \x64isabled:\x70ointer-events-none disabled:opacity-50 \x64isabled:\x63ursor-not-allowed [&\x5fsvg]:\x70ointer-events-none [&\x5fsvg]:\x73ize-4 [&\x5fsvg]:\x73hrink-0 rounded-none \x62g-forest text-forest-foreground tracking-[0.14em] uppercase text-xs font-semibold \x68over:\x62g-copper transition-colors duration-500 h-14 px-8"} href="#contact">Apply Now <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></svg></a>
+                <button className={"inline-flex items-center justify-center gap-2 whitespace-nowrap cursor-pointer \x66ocus-visible:\x6futline-none \x66ocus-visible:\x72ing-1 \x66ocus-visible:\x72ing-ring \x64isabled:\x70ointer-events-none disabled:opacity-50 \x64isabled:\x63ursor-not-allowed [&\x5fsvg]:\x70ointer-events-none [&\x5fsvg]:\x73ize-4 [&\x5fsvg]:\x73hrink-0 rounded-none \x62order \x62order-charcoal/\x330 bg-transparent text-charcoal tracking-[0.14em] uppercase text-xs font-semibold \x68over:\x62order-forest \x68over:\x62g-forest hover:text-forest-foreground transition-colors duration-500 h-14 px-8"}>View Details</button>
+              </div>
+            </div>
+          </article>
+          <div className={"flex flex-col \x64ivide-y \x64ivide-hairline \x62order-y \x62order-hairline lg:col-span-5"}>
+            <article className="reveal group grid grid-cols-[7.5rem_1fr] gap-5 py-7 first:pt-7 last:pb-7 sm:grid-cols-[10rem_1fr] sm:gap-7 is-visible" style={{ transitionDelay: "90ms" }} id="course-continental-cuisine">
+              <div className="relative self-start overflow-hidden">
+                <img className="img-zoom aspect-[4/5] w-full object-cover" alt="Continental Cuisine — course dish" width="1024" height="1280" loading="lazy" src="/site-assets/7c66f053006b19ae.jpg" />
+                <span className={"absolute left-0 top-0 \x62g-ivory px-2.5 py-1.5 font-display text-xs italic text-copper"}>02</span>
+              </div>
+              <div className="flex flex-col">
+                <h3 className="font-display text-2xl font-normal leading-snug text-forest">Continental Cuisine</h3>
+                <p className="mt-2 flex-1 text-sm leading-relaxed text-muted-foreground">Build a strong foundation in European cooking — stocks, sauces, proteins and refined plating.</p>
+                <p className="mt-4 flex items-baseline gap-3 text-xs text-muted-foreground"><span className="font-display text-xl text-copper">৳20,000</span>1 Month · 12 classes</p>
+                <div className="mt-4 flex items-center gap-4">
+                  <a className={"inline-flex items-center justify-center gap-2 whitespace-nowrap cursor-pointer \x66ocus-visible:\x6futline-none \x66ocus-visible:\x72ing-1 \x66ocus-visible:\x72ing-ring \x64isabled:\x70ointer-events-none disabled:opacity-50 \x64isabled:\x63ursor-not-allowed [&\x5fsvg]:\x70ointer-events-none [&\x5fsvg]:\x73ize-4 [&\x5fsvg]:\x73hrink-0 rounded-none \x62g-forest text-forest-foreground tracking-[0.14em] uppercase text-xs font-semibold \x68over:\x62g-copper transition-colors duration-500 h-11 px-6"} href="#contact">Apply Now</a>
+                  <button className="link-underline text-sm font-medium text-forest" type="button">Details</button>
+                </div>
+              </div>
+            </article>
+            <article className="reveal group grid grid-cols-[7.5rem_1fr] gap-5 py-7 first:pt-7 last:pb-7 sm:grid-cols-[10rem_1fr] sm:gap-7 is-visible" style={{ transitionDelay: "180ms" }} id="course-classic-italian-pizza">
+              <div className="relative self-start overflow-hidden">
+                <img className="img-zoom aspect-[4/5] w-full object-cover" alt="Classic Italian Pizza — course dish" width="1024" height="1280" loading="lazy" src="/site-assets/c46df7bf8e9cbc38.jpg" />
+                <span className={"absolute left-0 top-0 \x62g-ivory px-2.5 py-1.5 font-display text-xs italic text-copper"}>03</span>
+              </div>
+              <div className="flex flex-col">
+                <h3 className="font-display text-2xl font-normal leading-snug text-forest">Classic Italian Pizza</h3>
+                <p className="mt-2 flex-1 text-sm leading-relaxed text-muted-foreground">From dough to oven — master the craft of authentic Italian pizza with hands-on practice.</p>
+                <p className="mt-4 flex items-baseline gap-3 text-xs text-muted-foreground"><span className="font-display text-xl text-copper">৳20,000</span>1 Month · 12 classes</p>
+                <div className="mt-4 flex items-center gap-4">
+                  <a className={"inline-flex items-center justify-center gap-2 whitespace-nowrap cursor-pointer \x66ocus-visible:\x6futline-none \x66ocus-visible:\x72ing-1 \x66ocus-visible:\x72ing-ring \x64isabled:\x70ointer-events-none disabled:opacity-50 \x64isabled:\x63ursor-not-allowed [&\x5fsvg]:\x70ointer-events-none [&\x5fsvg]:\x73ize-4 [&\x5fsvg]:\x73hrink-0 rounded-none \x62g-forest text-forest-foreground tracking-[0.14em] uppercase text-xs font-semibold \x68over:\x62g-copper transition-colors duration-500 h-11 px-6"} href="#contact">Apply Now</a>
+                  <button className="link-underline text-sm font-medium text-forest" type="button">Details</button>
+                </div>
+              </div>
+            </article>
+            <article className="reveal group grid grid-cols-[7.5rem_1fr] gap-5 py-7 first:pt-7 last:pb-7 sm:grid-cols-[10rem_1fr] sm:gap-7 is-visible" style={{ transitionDelay: "270ms" }} id="course-bakery-pastry">
+              <div className="relative self-start overflow-hidden">
+                <img className="img-zoom aspect-[4/5] w-full object-cover" alt={"Bakery & Pastry — course dish"} width="1024" height="1280" loading="lazy" src="/site-assets/23474fee00361df2.jpg" />
+                <span className={"absolute left-0 top-0 \x62g-ivory px-2.5 py-1.5 font-display text-xs italic text-copper"}>04</span>
+              </div>
+              <div className="flex flex-col">
+                <h3 className="font-display text-2xl font-normal leading-snug text-forest">Bakery &amp; Pastry</h3>
+                <p className="mt-2 flex-1 text-sm leading-relaxed text-muted-foreground">Learn the precision of baking — breads, pastries and desserts made with professional method.</p>
+                <p className="mt-4 flex items-baseline gap-3 text-xs text-muted-foreground"><span className="font-display text-xl text-copper">৳15,000</span>1 Month · 12 classes</p>
+                <div className="mt-4 flex items-center gap-4">
+                  <a className={"inline-flex items-center justify-center gap-2 whitespace-nowrap cursor-pointer \x66ocus-visible:\x6futline-none \x66ocus-visible:\x72ing-1 \x66ocus-visible:\x72ing-ring \x64isabled:\x70ointer-events-none disabled:opacity-50 \x64isabled:\x63ursor-not-allowed [&\x5fsvg]:\x70ointer-events-none [&\x5fsvg]:\x73ize-4 [&\x5fsvg]:\x73hrink-0 rounded-none \x62g-forest text-forest-foreground tracking-[0.14em] uppercase text-xs font-semibold \x68over:\x62g-copper transition-colors duration-500 h-11 px-6"} href="#contact">Apply Now</a>
+                  <button className="link-underline text-sm font-medium text-forest" type="button">Details</button>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function ImportedSectionWherePassionMeetsProfessional() {
+  return (
+    <section className={"\x62g-cream py-24 md:py-32"} id="about">
+      <div className="mx-auto grid max-w-[1400px] items-center gap-16 px-5 md:px-10 lg:grid-cols-12">
+        <div className="relative lg:col-span-6">
+          <div className="reveal group overflow-hidden is-visible">
+            <img className="img-zoom aspect-[5/4] w-full object-cover" alt="Chef instructor demonstrating knife technique to students" width="1280" height="1024" loading="lazy" src="/site-assets/c654d26dcafad152.jpg" />
+          </div>
+          <div className={"reveal absolute -bottom-10 right-0 hidden max-w-[260px] \x62g-forest p-7 text-forest-foreground \x6dd:\x62lock is-visible"}>
+            <p className="font-display text-5xl font-light text-copper">10<span className={"\x74ext-ivory/\x350"}>/12</span></p>
+            <p className={"mt-3 text-sm leading-relaxed \x74ext-ivory/\x375"}>Classes in every course are practical, hands-on kitchen sessions.</p>
+          </div>
+        </div>
+        <div className={"lg:col-span-5 \x6cg:\x63ol-start-8"}>
+          <div className="reveal max-w-2xl is-visible">
+            <p className="eyebrow flex items-center gap-3 text-copper"><span className={"h-px w-8 \x62g-copper"} aria-hidden="true" />About the Academy</p>
+            <h2 className={"mt-5 text-4xl leading-[1.05] font-light md:text-5xl \x6cg:\x74ext-[\x33.\x34rem] text-forest"}>Where passion meets professional <em className="italic text-copper">culinary excellence</em></h2>
+            <p className="mt-6 text-base leading-relaxed md:text-lg text-muted-foreground">Bangladesh Chef Academy is dedicated to developing skilled culinary professionals through practical training, expert guidance, and industry-focused education.</p>
+          </div>
+          <ul className={"mt-12 grid gap-px \x62g-hairline sm:grid-cols-2"}>
+            <li className={"reveal \x62g-cream p-6 is-visible"} style={{ transitionDelay: "0ms" }}>
+              <span className={"grid h-8 w-8 place-items-center \x62order \x62order-copper/\x340 text-copper"}>
+                <svg className="h-4 w-4" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                  <path d="M20 6 9 17l-5-5" />
+                </svg>
+              </span>
+              <h3 className="mt-4 font-sans text-sm font-semibold text-forest">Professional training environment</h3>
+              <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground">Learn in a working kitchen set up like the industry.</p>
+            </li>
+            <li className={"reveal \x62g-cream p-6 is-visible"} style={{ transitionDelay: "80ms" }}>
+              <span className={"grid h-8 w-8 place-items-center \x62order \x62order-copper/\x340 text-copper"}>
+                <svg className="h-4 w-4" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                  <path d="M20 6 9 17l-5-5" />
+                </svg>
+              </span>
+              <h3 className="mt-4 font-sans text-sm font-semibold text-forest">Practical learning</h3>
+              <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground">Most of every course is spent cooking, not watching.</p>
+            </li>
+            <li className={"reveal \x62g-cream p-6 is-visible"} style={{ transitionDelay: "160ms" }}>
+              <span className={"grid h-8 w-8 place-items-center \x62order \x62order-copper/\x340 text-copper"}>
+                <svg className="h-4 w-4" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                  <path d="M20 6 9 17l-5-5" />
+                </svg>
+              </span>
+              <h3 className="mt-4 font-sans text-sm font-semibold text-forest">Expert chef instructors</h3>
+              <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground">Guidance from experienced chefs at every station.</p>
+            </li>
+            <li className={"reveal \x62g-cream p-6 is-visible"} style={{ transitionDelay: "240ms" }}>
+              <span className={"grid h-8 w-8 place-items-center \x62order \x62order-copper/\x340 text-copper"}>
+                <svg className="h-4 w-4" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                  <path d="M20 6 9 17l-5-5" />
+                </svg>
+              </span>
+              <h3 className="mt-4 font-sans text-sm font-semibold text-forest">Career-focused education</h3>
+              <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground">Skills shaped around what professional kitchens need.</p>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function ImportedSectionBuiltInTheKitchen() {
+  return (
+    <section className={"relative \x62g-forest py-24 text-forest-foreground md:py-32"} id="why">
+      <div className="mx-auto max-w-[1400px] px-5 md:px-10">
+        <div className="grid gap-12 lg:grid-cols-12">
+          <div className="lg:col-span-4">
+            <div className="reveal max-w-2xl is-visible">
+              <p className="eyebrow flex items-center gap-3 text-copper"><span className={"h-px w-8 \x62g-copper"} aria-hidden="true" />Why Choose Us</p>
+              <h2 className={"mt-5 text-4xl leading-[1.05] font-light md:text-5xl \x6cg:\x74ext-[\x33.\x34rem] text-ivory"}>Built in the kitchen, <em className="italic text-copper">not the classroom.</em></h2>
+              <p className={"mt-6 text-base leading-relaxed md:text-lg \x74ext-ivory/\x375"}>Everything about our training is designed to give you real, practical confidence.</p>
+            </div>
+          </div>
+          <ul className={"grid gap-px \x62g-hairline-inverse sm:grid-cols-2 lg:col-span-8 lg:grid-cols-3"}>
+            <li className={"reveal group \x62g-forest p-8 transition-colors duration-500 \x68over:\x62g-forest-deep is-visible"} style={{ transitionDelay: "0ms" }}>
+              <svg className={"h-7 w-7 \x73troke-[\x31.\x325] text-copper transition-transform duration-500 \x67roup-hover:\x2dtranslate-y-1"} xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                <path d="M18 11V6a2 2 0 0 0-2-2a2 2 0 0 0-2 2" />
+                <path d="M14 10V4a2 2 0 0 0-2-2a2 2 0 0 0-2 2v2" />
+                <path d="M10 10.5V6a2 2 0 0 0-2-2a2 2 0 0 0-2 2v8" />
+                <path d="M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15" />
+              </svg>
+              <h3 className="mt-8 text-xl font-normal text-ivory">Hands-on Practical Training</h3>
+              <p className={"mt-3 text-sm leading-relaxed \x74ext-ivory/\x365"}>10 of every 12 classes are spent cooking at your own station.</p>
+            </li>
+            <li className={"reveal group \x62g-forest p-8 transition-colors duration-500 \x68over:\x62g-forest-deep is-visible"} style={{ transitionDelay: "70ms" }}>
+              <svg className={"h-7 w-7 \x73troke-[\x31.\x325] text-copper transition-transform duration-500 \x67roup-hover:\x2dtranslate-y-1"} xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                <path d="M17 21a1 1 0 0 0 1-1v-5.35c0-.457.316-.844.727-1.041a4 4 0 0 0-2.134-7.589 5 5 0 0 0-9.186 0 4 4 0 0 0-2.134 7.588c.411.198.727.585.727 1.041V20a1 1 0 0 0 1 1Z" />
+                <path d="M6 17h12" />
+              </svg>
+              <h3 className="mt-8 text-xl font-normal text-ivory">Expert Chef Guidance</h3>
+              <p className={"mt-3 text-sm leading-relaxed \x74ext-ivory/\x365"}>Learn directly from experienced chefs who correct and coach as you work.</p>
+            </li>
+            <li className={"reveal group \x62g-forest p-8 transition-colors duration-500 \x68over:\x62g-forest-deep is-visible"} style={{ transitionDelay: "140ms" }}>
+              <svg className={"h-7 w-7 \x73troke-[\x31.\x325] text-copper transition-transform duration-500 \x67roup-hover:\x2dtranslate-y-1"} xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                <path d="M2 12h20" />
+                <path d="M20 12v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-8" />
+                <path d="m4 8 16-4" />
+                <path d="m8.86 6.78-.45-1.81a2 2 0 0 1 1.45-2.43l1.94-.48a2 2 0 0 1 2.43 1.46l.45 1.8" />
+              </svg>
+              <h3 className="mt-8 text-xl font-normal text-ivory">Professional Kitchen Environment</h3>
+              <p className={"mt-3 text-sm leading-relaxed \x74ext-ivory/\x365"}>Train with the equipment, workflow and standards of a real kitchen.</p>
+            </li>
+            <li className={"reveal group \x62g-forest p-8 transition-colors duration-500 \x68over:\x62g-forest-deep is-visible"} style={{ transitionDelay: "210ms" }}>
+              <svg className={"h-7 w-7 \x73troke-[\x31.\x325] text-copper transition-transform duration-500 \x67roup-hover:\x2dtranslate-y-1"} xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                <path d="M21.54 15H17a2 2 0 0 0-2 2v4.54" />
+                <path d="M7 3.34V5a3 3 0 0 0 3 3a2 2 0 0 1 2 2c0 1.1.9 2 2 2a2 2 0 0 0 2-2c0-1.1.9-2 2-2h3.17" />
+                <path d="M11 21.95V18a2 2 0 0 0-2-2a2 2 0 0 1-2-2v-1a2 2 0 0 0-2-2H2.05" />
+                <circle cx="12" cy="12" r="10" />
+              </svg>
+              <h3 className="mt-8 text-xl font-normal text-ivory">International Cuisine Training</h3>
+              <p className={"mt-3 text-sm leading-relaxed \x74ext-ivory/\x365"}>Japanese, Continental, Italian pizza, bakery and pastry under one roof.</p>
+            </li>
+            <li className={"reveal group \x62g-forest p-8 transition-colors duration-500 \x68over:\x62g-forest-deep is-visible"} style={{ transitionDelay: "280ms" }}>
+              <svg className={"h-7 w-7 \x73troke-[\x31.\x325] text-copper transition-transform duration-500 \x67roup-hover:\x2dtranslate-y-1"} xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+                <path d="M16 3.128a4 4 0 0 1 0 7.744" />
+                <path d="M22 21v-2a4 4 0 0 0-3-3.87" />
+                <circle cx="9" cy="7" r="4" />
+              </svg>
+              <h3 className="mt-8 text-xl font-normal text-ivory">Small Group Learning</h3>
+              <p className={"mt-3 text-sm leading-relaxed \x74ext-ivory/\x365"}>Smaller classes mean more attention and more time on technique.</p>
+            </li>
+            <li className={"reveal group \x62g-forest p-8 transition-colors duration-500 \x68over:\x62g-forest-deep is-visible"} style={{ transitionDelay: "350ms" }}>
+              <svg className={"h-7 w-7 \x73troke-[\x31.\x325] text-copper transition-transform duration-500 \x67roup-hover:\x2dtranslate-y-1"} xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="10" />
+                <circle cx="12" cy="12" r="6" />
+                <circle cx="12" cy="12" r="2" />
+              </svg>
+              <h3 className="mt-8 text-xl font-normal text-ivory">Career-Focused Skills</h3>
+              <p className={"mt-3 text-sm leading-relaxed \x74ext-ivory/\x365"}>Practical skills built around what the culinary industry expects.</p>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function ImportedSectionLearningHappensAtThe() {
+  return (
+    <section className={"\x62g-cream py-24 md:py-32"} id="training">
+      <div className="mx-auto max-w-[1400px] px-5 md:px-10">
+        <div className="reveal max-w-2xl is-visible">
+          <p className="eyebrow flex items-center gap-3 text-copper"><span className={"h-px w-8 \x62g-copper"} aria-hidden="true" />Practical Training Experience</p>
+          <h2 className={"mt-5 text-4xl leading-[1.05] font-light md:text-5xl \x6cg:\x74ext-[\x33.\x34rem] text-forest"}>Learning happens <em className="italic text-copper">at the station.</em></h2>
+          <p className="mt-6 text-base leading-relaxed md:text-lg text-muted-foreground">A look inside the kitchen — knife work, live fire, dough, pastry and international technique.</p>
+        </div>
+        <div className="mt-16 grid grid-cols-2 gap-3 md:grid-cols-12 md:gap-4">
+          <figure className="reveal group relative overflow-hidden col-span-2 md:col-span-5 md:row-span-2 is-visible" style={{ transitionDelay: "0ms" }}>
+            <img className="img-zoom w-full object-cover aspect-[4/5] md:aspect-auto md:h-full" alt="Chef chopping fresh herbs" width="1024" height="1280" loading="lazy" src="/site-assets/bbf7e7b7b544e5aa.jpg" />
+            <div className={"overlay-image absolute inset-0 opacity-80 transition-opacity duration-500 \x67roup-hover:\x6fpacity-100"} aria-hidden="true" />
+            <figcaption className="absolute bottom-0 left-0 flex items-center gap-3 p-4 text-ivory md:p-6">
+              <span className="font-display text-sm italic text-copper">01</span>
+              <span className="text-xs font-medium tracking-wide md:text-sm">Chefs preparing food</span>
+            </figcaption>
+          </figure>
+          <figure className="reveal group relative overflow-hidden col-span-2 md:col-span-7 is-visible" style={{ transitionDelay: "80ms" }}>
+            <img className="img-zoom w-full object-cover aspect-[4/3] md:aspect-[16/9]" alt="Student tossing vegetables in a flaming pan" width="1280" height="960" loading="lazy" src="/site-assets/57ed8d6773d17840.jpg" />
+            <div className={"overlay-image absolute inset-0 opacity-80 transition-opacity duration-500 \x67roup-hover:\x6fpacity-100"} aria-hidden="true" />
+            <figcaption className="absolute bottom-0 left-0 flex items-center gap-3 p-4 text-ivory md:p-6">
+              <span className="font-display text-sm italic text-copper">02</span>
+              <span className="text-xs font-medium tracking-wide md:text-sm">Students practising</span>
+            </figcaption>
+          </figure>
+          <figure className="reveal group relative overflow-hidden col-span-1 md:col-span-4 is-visible" style={{ transitionDelay: "160ms" }}>
+            <img className="img-zoom w-full object-cover aspect-[4/5]" alt="Hands stretching pizza dough" width="1024" height="1280" loading="lazy" src="/site-assets/f8809c62d87d447e.jpg" />
+            <div className={"overlay-image absolute inset-0 opacity-80 transition-opacity duration-500 \x67roup-hover:\x6fpacity-100"} aria-hidden="true" />
+            <figcaption className="absolute bottom-0 left-0 flex items-center gap-3 p-4 text-ivory md:p-6">
+              <span className="font-display text-sm italic text-copper">03</span>
+              <span className="text-xs font-medium tracking-wide md:text-sm">Pizza preparation</span>
+            </figcaption>
+          </figure>
+          <figure className="reveal group relative overflow-hidden col-span-1 md:col-span-3 is-visible" style={{ transitionDelay: "0ms" }}>
+            <img className="img-zoom w-full object-cover aspect-[4/5]" alt="Pastry chef piping cream onto tarts" width="1024" height="1024" loading="lazy" src="/site-assets/80af6c5923dbd240.jpg" />
+            <div className={"overlay-image absolute inset-0 opacity-80 transition-opacity duration-500 \x67roup-hover:\x6fpacity-100"} aria-hidden="true" />
+            <figcaption className="absolute bottom-0 left-0 flex items-center gap-3 p-4 text-ivory md:p-6">
+              <span className="font-display text-sm italic text-copper">04</span>
+              <span className="text-xs font-medium tracking-wide md:text-sm">Bakery &amp; pastry</span>
+            </figcaption>
+          </figure>
+          <figure className="reveal group relative overflow-hidden col-span-1 md:col-span-6 is-visible" style={{ transitionDelay: "80ms" }}>
+            <img className="img-zoom w-full object-cover aspect-square md:aspect-[16/10]" alt="Chef knives and copper cookware" width="1024" height="1024" loading="lazy" src="/site-assets/9d74da16b4774581.jpg" />
+            <div className={"overlay-image absolute inset-0 opacity-80 transition-opacity duration-500 \x67roup-hover:\x6fpacity-100"} aria-hidden="true" />
+            <figcaption className="absolute bottom-0 left-0 flex items-center gap-3 p-4 text-ivory md:p-6">
+              <span className="font-display text-sm italic text-copper">05</span>
+              <span className="text-xs font-medium tracking-wide md:text-sm">Professional kitchen equipment</span>
+            </figcaption>
+          </figure>
+          <figure className="reveal group relative overflow-hidden col-span-1 md:col-span-6 is-visible" style={{ transitionDelay: "160ms" }}>
+            <img className="img-zoom w-full object-cover aspect-square md:aspect-[16/10]" alt="Sushi being plated with chopsticks" width="1024" height="1280" loading="lazy" src="/site-assets/886151222f99742b.jpg" />
+            <div className={"overlay-image absolute inset-0 opacity-80 transition-opacity duration-500 \x67roup-hover:\x6fpacity-100"} aria-hidden="true" />
+            <figcaption className="absolute bottom-0 left-0 flex items-center gap-3 p-4 text-ivory md:p-6">
+              <span className="font-display text-sm italic text-copper">06</span>
+              <span className="text-xs font-medium tracking-wide md:text-sm">International cuisine</span>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function ImportedSectionLearnFromChefsWho() {
+  return (
+    <section className={"\x62g-ivory py-24 md:py-32"} id="instructors">
+      <div className="mx-auto max-w-[1400px] px-5 md:px-10">
+        <div className="reveal max-w-2xl mx-auto text-center is-visible">
+          <p className="eyebrow flex items-center gap-3 justify-center text-copper"><span className={"h-px w-8 \x62g-copper"} aria-hidden="true" />Our Instructors</p>
+          <h2 className={"mt-5 text-4xl leading-[1.05] font-light md:text-5xl \x6cg:\x74ext-[\x33.\x34rem] text-forest"}>Learn from chefs who <em className="italic text-copper">cook for a living.</em></h2>
+          <p className="mt-6 text-base leading-relaxed md:text-lg text-muted-foreground">Our chef instructors guide every class at the station — demonstrating, correcting and coaching.</p>
+        </div>
+        <ul className="mt-16 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
+          <li className="reveal group is-visible" style={{ transitionDelay: "0ms" }}>
+            <div className={"placeholder-hatch relative grid aspect-[4/5] place-items-center \x62order \x62order-hairline"}>
+              <div className="flex flex-col items-center gap-3 text-muted-foreground">
+                <span className={"grid h-16 w-16 place-items-center rounded-full \x62order \x62order-forest/\x320 \x62g-ivory text-forest"}>
+                  <svg className={"h-7 w-7 \x73troke-[\x31.\x325]"} xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                    <path d="M17 21a1 1 0 0 0 1-1v-5.35c0-.457.316-.844.727-1.041a4 4 0 0 0-2.134-7.589 5 5 0 0 0-9.186 0 4 4 0 0 0-2.134 7.588c.411.198.727.585.727 1.041V20a1 1 0 0 0 1 1Z" />
+                    <path d="M6 17h12" />
+                  </svg>
+                </span>
+                <span className={"eyebrow !\x74ext-[\x30.\x362rem]"}>Photo to be added</span>
+              </div>
+              <span className={"absolute bottom-0 left-0 h-1 w-0 \x62g-copper transition-all duration-700 \x67roup-hover:\x77-full"} aria-hidden="true" />
+            </div>
+            <h3 className="mt-5 text-xl font-normal text-forest">Instructor Name</h3>
+            <p className="mt-1 text-xs font-semibold uppercase tracking-[0.16em] text-copper">Specialisation — to be added</p>
+            <p className="mt-3 text-sm text-muted-foreground">Short instructor biography to be added.</p>
+          </li>
+          <li className="reveal group is-visible" style={{ transitionDelay: "80ms" }}>
+            <div className={"placeholder-hatch relative grid aspect-[4/5] place-items-center \x62order \x62order-hairline"}>
+              <div className="flex flex-col items-center gap-3 text-muted-foreground">
+                <span className={"grid h-16 w-16 place-items-center rounded-full \x62order \x62order-forest/\x320 \x62g-ivory text-forest"}>
+                  <svg className={"h-7 w-7 \x73troke-[\x31.\x325]"} xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                    <path d="M17 21a1 1 0 0 0 1-1v-5.35c0-.457.316-.844.727-1.041a4 4 0 0 0-2.134-7.589 5 5 0 0 0-9.186 0 4 4 0 0 0-2.134 7.588c.411.198.727.585.727 1.041V20a1 1 0 0 0 1 1Z" />
+                    <path d="M6 17h12" />
+                  </svg>
+                </span>
+                <span className={"eyebrow !\x74ext-[\x30.\x362rem]"}>Photo to be added</span>
+              </div>
+              <span className={"absolute bottom-0 left-0 h-1 w-0 \x62g-copper transition-all duration-700 \x67roup-hover:\x77-full"} aria-hidden="true" />
+            </div>
+            <h3 className="mt-5 text-xl font-normal text-forest">Instructor Name</h3>
+            <p className="mt-1 text-xs font-semibold uppercase tracking-[0.16em] text-copper">Specialisation — to be added</p>
+            <p className="mt-3 text-sm text-muted-foreground">Short instructor biography to be added.</p>
+          </li>
+          <li className="reveal group is-visible" style={{ transitionDelay: "160ms" }}>
+            <div className={"placeholder-hatch relative grid aspect-[4/5] place-items-center \x62order \x62order-hairline"}>
+              <div className="flex flex-col items-center gap-3 text-muted-foreground">
+                <span className={"grid h-16 w-16 place-items-center rounded-full \x62order \x62order-forest/\x320 \x62g-ivory text-forest"}>
+                  <svg className={"h-7 w-7 \x73troke-[\x31.\x325]"} xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                    <path d="M17 21a1 1 0 0 0 1-1v-5.35c0-.457.316-.844.727-1.041a4 4 0 0 0-2.134-7.589 5 5 0 0 0-9.186 0 4 4 0 0 0-2.134 7.588c.411.198.727.585.727 1.041V20a1 1 0 0 0 1 1Z" />
+                    <path d="M6 17h12" />
+                  </svg>
+                </span>
+                <span className={"eyebrow !\x74ext-[\x30.\x362rem]"}>Photo to be added</span>
+              </div>
+              <span className={"absolute bottom-0 left-0 h-1 w-0 \x62g-copper transition-all duration-700 \x67roup-hover:\x77-full"} aria-hidden="true" />
+            </div>
+            <h3 className="mt-5 text-xl font-normal text-forest">Instructor Name</h3>
+            <p className="mt-1 text-xs font-semibold uppercase tracking-[0.16em] text-copper">Specialisation — to be added</p>
+            <p className="mt-3 text-sm text-muted-foreground">Short instructor biography to be added.</p>
+          </li>
+          <li className="reveal group is-visible" style={{ transitionDelay: "240ms" }}>
+            <div className={"placeholder-hatch relative grid aspect-[4/5] place-items-center \x62order \x62order-hairline"}>
+              <div className="flex flex-col items-center gap-3 text-muted-foreground">
+                <span className={"grid h-16 w-16 place-items-center rounded-full \x62order \x62order-forest/\x320 \x62g-ivory text-forest"}>
+                  <svg className={"h-7 w-7 \x73troke-[\x31.\x325]"} xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                    <path d="M17 21a1 1 0 0 0 1-1v-5.35c0-.457.316-.844.727-1.041a4 4 0 0 0-2.134-7.589 5 5 0 0 0-9.186 0 4 4 0 0 0-2.134 7.588c.411.198.727.585.727 1.041V20a1 1 0 0 0 1 1Z" />
+                    <path d="M6 17h12" />
+                  </svg>
+                </span>
+                <span className={"eyebrow !\x74ext-[\x30.\x362rem]"}>Photo to be added</span>
+              </div>
+              <span className={"absolute bottom-0 left-0 h-1 w-0 \x62g-copper transition-all duration-700 \x67roup-hover:\x77-full"} aria-hidden="true" />
+            </div>
+            <h3 className="mt-5 text-xl font-normal text-forest">Instructor Name</h3>
+            <p className="mt-1 text-xs font-semibold uppercase tracking-[0.16em] text-copper">Specialisation — to be added</p>
+            <p className="mt-3 text-sm text-muted-foreground">Short instructor biography to be added.</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+  );
+}
+
+function ImportedSectionTheJourneyFromStudent() {
+  return (
+    <section className={"overflow-hidden \x62g-beige py-24 md:py-32"} id="student-life">
+      <div className="mx-auto grid max-w-[1400px] gap-16 px-5 md:px-10 lg:grid-cols-12">
+        <div className="lg:col-span-5">
+          <div className="reveal max-w-2xl is-visible">
+            <p className="eyebrow flex items-center gap-3 text-copper"><span className={"h-px w-8 \x62g-copper"} aria-hidden="true" />Student Experience</p>
+            <h2 className={"mt-5 text-4xl leading-[1.05] font-light md:text-5xl \x6cg:\x74ext-[\x33.\x34rem] text-forest"}>The journey from <em className="italic text-copper">student to cook.</em></h2>
+          </div>
+          <ol className={"mt-12 \x62order-t \x62order-hairline"}>
+            <li className={"reveal group grid grid-cols-[3rem_1fr] gap-4 \x62order-b \x62order-hairline py-6 is-visible"} style={{ transitionDelay: "0ms" }}>
+              <span className={"font-display text-2xl font-light italic text-copper transition-transform duration-500 \x67roup-hover:\x74ranslate-x-1"}>01</span>
+              <div>
+                <h3 className="text-xl font-normal text-forest">Practical learning</h3>
+                <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground">You cook from the very first class — technique learned by doing.</p>
+              </div>
+            </li>
+            <li className={"reveal group grid grid-cols-[3rem_1fr] gap-4 \x62order-b \x62order-hairline py-6 is-visible"} style={{ transitionDelay: "70ms" }}>
+              <span className={"font-display text-2xl font-light italic text-copper transition-transform duration-500 \x67roup-hover:\x74ranslate-x-1"}>02</span>
+              <div>
+                <h3 className="text-xl font-normal text-forest">Professional cooking techniques</h3>
+                <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground">Knife skills, heat control, preparation and plating, done properly.</p>
+              </div>
+            </li>
+            <li className={"reveal group grid grid-cols-[3rem_1fr] gap-4 \x62order-b \x62order-hairline py-6 is-visible"} style={{ transitionDelay: "140ms" }}>
+              <span className={"font-display text-2xl font-light italic text-copper transition-transform duration-500 \x67roup-hover:\x74ranslate-x-1"}>03</span>
+              <div>
+                <h3 className="text-xl font-normal text-forest">Kitchen discipline</h3>
+                <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground">Clean stations, timing, organisation and food-safety habits.</p>
+              </div>
+            </li>
+            <li className={"reveal group grid grid-cols-[3rem_1fr] gap-4 \x62order-b \x62order-hairline py-6 is-visible"} style={{ transitionDelay: "210ms" }}>
+              <span className={"font-display text-2xl font-light italic text-copper transition-transform duration-500 \x67roup-hover:\x74ranslate-x-1"}>04</span>
+              <div>
+                <h3 className="text-xl font-normal text-forest">Teamwork</h3>
+                <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground">Work alongside fellow students the way a real brigade works.</p>
+              </div>
+            </li>
+            <li className={"reveal group grid grid-cols-[3rem_1fr] gap-4 \x62order-b \x62order-hairline py-6 is-visible"} style={{ transitionDelay: "280ms" }}>
+              <span className={"font-display text-2xl font-light italic text-copper transition-transform duration-500 \x67roup-hover:\x74ranslate-x-1"}>05</span>
+              <div>
+                <h3 className="text-xl font-normal text-forest">Culinary creativity</h3>
+                <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground">Once the fundamentals are solid, you learn to make dishes your own.</p>
+              </div>
+            </li>
+          </ol>
+        </div>
+        <div className="relative lg:col-span-7">
+          <div className="grid grid-cols-12 gap-4">
+            <div className="reveal group col-span-7 overflow-hidden lg:mt-24 is-visible">
+              <img className="img-zoom aspect-[4/5] w-full object-cover" alt="Student garnishing a plated dish" width="1024" height="1280" loading="lazy" src="/site-assets/42146aca0ff874d6.jpg" />
+            </div>
+            <div className="col-span-5 flex flex-col justify-end gap-4">
+              <p className="reveal font-display text-2xl font-light leading-snug text-forest md:text-3xl is-visible">“Discipline at the station. <em className="italic text-copper">Creativity on the plate.</em>”</p>
+              <span className="eyebrow text-muted-foreground">The BCA approach</span>
+            </div>
+            <div className="reveal group col-span-12 overflow-hidden is-visible">
+              <img className="img-zoom aspect-[16/8] w-full object-cover" alt="Students plating dishes together as a team" width="1280" height="960" loading="lazy" src="/site-assets/800b2f0309b3a34b.jpg" />
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function ImportedSectionYourCulinaryJourneyStarts() {
+  return (
+    <section className={"relative isolate overflow-hidden \x62g-forest py-28 md:py-40"} id="admission">
+      <img className="absolute inset-0 -z-10 h-full w-full object-cover" alt="" aria-hidden="true" width="1920" height="1088" loading="lazy" src="/site-assets/0b2ba98d82229c0c.jpg" />
+      <div className="overlay-forest absolute inset-0 -z-10" aria-hidden="true" />
+      <div className="reveal mx-auto max-w-4xl px-5 text-center md:px-10 is-visible">
+        <p className="eyebrow flex items-center justify-center gap-3 text-copper"><span className={"h-px w-8 \x62g-copper"} aria-hidden="true" /> Admissions Open<span className={"h-px w-8 \x62g-copper"} aria-hidden="true" /></p>
+        <h2 className="mt-7 text-4xl font-light uppercase leading-[1] tracking-[-0.01em] text-ivory md:text-6xl lg:text-7xl">Your culinary journey <em className="font-normal italic text-copper">starts here.</em></h2>
+        <p className={"mx-auto mt-7 max-w-xl text-base \x74ext-ivory/\x375 md:text-lg"}>Take the first step toward developing your professional culinary skills.</p>
+        <div className={"mt-11 flex flex-col justify-center gap-3 \x73m:\x66lex-row"}>
+          <a className={"inline-flex items-center justify-center gap-2 whitespace-nowrap cursor-pointer \x66ocus-visible:\x6futline-none \x66ocus-visible:\x72ing-1 \x66ocus-visible:\x72ing-ring \x64isabled:\x70ointer-events-none disabled:opacity-50 \x64isabled:\x63ursor-not-allowed [&\x5fsvg]:\x70ointer-events-none [&\x5fsvg]:\x73ize-4 [&\x5fsvg]:\x73hrink-0 rounded-none \x62g-copper text-cream tracking-[0.14em] uppercase text-xs font-semibold \x68over:\x62g-forest transition-colors duration-500 h-14 px-8"} href="#contact">Apply for Admission <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></svg></a>
+          <a className={"inline-flex items-center justify-center gap-2 whitespace-nowrap cursor-pointer \x66ocus-visible:\x6futline-none \x66ocus-visible:\x72ing-1 \x66ocus-visible:\x72ing-ring \x64isabled:\x70ointer-events-none disabled:opacity-50 \x64isabled:\x63ursor-not-allowed [&\x5fsvg]:\x70ointer-events-none [&\x5fsvg]:\x73ize-4 [&\x5fsvg]:\x73hrink-0 rounded-none \x62order \x62order-ivory/\x340 bg-transparent text-ivory tracking-[0.14em] uppercase text-xs font-semibold \x68over:\x62order-ivory \x68over:\x62g-ivory hover:text-forest transition-colors duration-500 h-14 px-8"} href="#courses">Explore Courses</a>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function ImportedSectionVisitTheKitchenAsk() {
+  return (
+    <section className={"\x62g-cream py-24 md:py-32"} id="contact">
+      <div className="mx-auto grid max-w-[1400px] gap-16 px-5 md:px-10 lg:grid-cols-12">
+        <div className="lg:col-span-5">
+          <div className="reveal max-w-2xl is-visible">
+            <p className="eyebrow flex items-center gap-3 text-copper"><span className={"h-px w-8 \x62g-copper"} aria-hidden="true" />Contact &amp; Admission</p>
+            <h2 className={"mt-5 text-4xl leading-[1.05] font-light md:text-5xl \x6cg:\x74ext-[\x33.\x34rem] text-forest"}>Visit the kitchen. <em className="italic text-copper">Ask us anything.</em></h2>
+            <p className="mt-6 text-base leading-relaxed md:text-lg text-muted-foreground">Questions about courses or admission? Send us a message or reach the academy directly.</p>
+          </div>
+          <ul className={"mt-12 \x64ivide-y \x64ivide-hairline \x62order-y \x62order-hairline"}>
+            <li className="flex items-start gap-5 py-5">
+              <svg className={"mt-0.5 h-5 w-5 shrink-0 \x73troke-[\x31.\x35] text-copper"} xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                <path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0" />
+                <circle cx="12" cy="10" r="3" />
+              </svg>
+              <div>
+                <p className="eyebrow text-muted-foreground">Address</p>
+                <p className="mt-1.5 text-charcoal">[Academy address — to be added]</p>
+              </div>
+            </li>
+            <li className="flex items-start gap-5 py-5">
+              <svg className={"mt-0.5 h-5 w-5 shrink-0 \x73troke-[\x31.\x35] text-copper"} xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                <path d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384" />
+              </svg>
+              <div>
+                <p className="eyebrow text-muted-foreground">Phone</p>
+                <p className="mt-1.5 text-charcoal">[Phone number — to be added]</p>
+              </div>
+            </li>
+            <li className="flex items-start gap-5 py-5">
+              <svg className={"mt-0.5 h-5 w-5 shrink-0 \x73troke-[\x31.\x35] text-copper"} xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                <path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7" />
+                <rect x="2" y="4" width="20" height="16" rx="2" />
+              </svg>
+              <div>
+                <p className="eyebrow text-muted-foreground">Email</p>
+                <p className="mt-1.5 text-charcoal">[Email address — to be added]</p>
+              </div>
+            </li>
+            <li className="flex items-start gap-5 py-5">
+              <svg className={"mt-0.5 h-5 w-5 shrink-0 \x73troke-[\x31.\x35] text-copper"} xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z" />
+              </svg>
+              <div>
+                <p className="eyebrow text-muted-foreground">Facebook</p>
+                <p className="mt-1.5 text-charcoal">[Facebook page link — to be added]</p>
+              </div>
+            </li>
+          </ul>
+          <div className={"mt-8 aspect-[16/10] w-full overflow-hidden \x62order \x62order-hairline"}>
+            <div className="placeholder-hatch grid h-full w-full place-items-center text-center">
+              <div className="flex flex-col items-center gap-2 text-muted-foreground">
+                <svg className="h-6 w-6 text-forest" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                  <path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0" />
+                  <circle cx="12" cy="10" r="3" />
+                </svg>
+                <span className={"eyebrow !\x74ext-[\x30.\x362rem]"}>Google Maps location — to be added</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div className={"lg:col-span-6 \x6cg:\x63ol-start-7"}>
+          <form className={"reveal \x62order \x62order-hairline \x62g-ivory p-7 md:p-12 is-visible"} noValidate aria-labelledby="contact-form-title">
+            <h3 className="text-3xl font-light text-forest" id="contact-form-title">Send an enquiry</h3>
+            <p className="mt-2 text-sm text-muted-foreground">Fields marked * are required.</p>
+            <div className="mt-10 grid gap-8 md:grid-cols-2">
+              <div>
+                <label className="eyebrow block text-forest" htmlFor="name">Full name *</label>
+                <input className={"w-full rounded-none \x62order-0 \x62order-b \x62order-input bg-transparent px-0 py-3 text-base text-charcoal \x70laceholder:\x74ext-muted-foreground/\x370 transition-colors \x66ocus:\x62order-copper \x66ocus:\x6futline-none \x66ocus:\x72ing-0"} id="name" autoComplete="name" maxLength={100} placeholder="Your name" aria-invalid="false" name="name" />
+              </div>
+              <div>
+                <label className="eyebrow block text-forest" htmlFor="phone">Phone *</label>
+                <input className={"w-full rounded-none \x62order-0 \x62order-b \x62order-input bg-transparent px-0 py-3 text-base text-charcoal \x70laceholder:\x74ext-muted-foreground/\x370 transition-colors \x66ocus:\x62order-copper \x66ocus:\x6futline-none \x66ocus:\x72ing-0"} id="phone" autoComplete="tel" maxLength={20} placeholder="+880" aria-invalid="false" type="tel" name="phone" />
+              </div>
+              <div>
+                <label className="eyebrow block text-forest" htmlFor="email">Email</label>
+                <input className={"w-full rounded-none \x62order-0 \x62order-b \x62order-input bg-transparent px-0 py-3 text-base text-charcoal \x70laceholder:\x74ext-muted-foreground/\x370 transition-colors \x66ocus:\x62order-copper \x66ocus:\x6futline-none \x66ocus:\x72ing-0"} id="email" autoComplete="email" maxLength={255} placeholder="you@example.com" aria-invalid="false" type="email" name="email" />
+              </div>
+              <div>
+                <label className="eyebrow block text-forest" htmlFor="course" id="bb-customSelect-2P9na-label">Course of interest</label>
+                <div>
+                  <span role="combobox" aria-autocomplete="list" aria-expanded="false" aria-owns="bb-customSelect-2P9na-panel" aria-activedescendant="bb-customSelect-2P9na-selectedOption" aria-labelledby="bb-customSelect-2P9na-label" tabIndex={0}>
+                    <span>Select a course</span>
+                  </span>
+                  <select className={"w-full rounded-none \x62order-0 \x62order-b \x62order-input bg-transparent px-0 py-3 text-base text-charcoal \x70laceholder:\x74ext-muted-foreground/\x370 transition-colors \x66ocus:\x62order-copper \x66ocus:\x6futline-none \x66ocus:\x72ing-0"} id="course" name="course" tabIndex={-1} defaultValue="">
+                    <option value="" selected>Select a course</option>
+                    <option value="japanese-cuisine">Japanese Cuisine</option>
+                    <option value="continental-cuisine">Continental Cuisine</option>
+                    <option value="classic-italian-pizza">Classic Italian Pizza</option>
+                    <option value="bakery-pastry">Bakery &amp; Pastry</option>
+                  </select>
+                  <div id="bb-customSelect-2P9na-panel" role="listbox">
+                    <div role="option" id="bb-customSelect-2P9na-selectedOption">Select a course</div>
+                    <div role="option">Japanese Cuisine</div>
+                    <div role="option">Continental Cuisine</div>
+                    <div role="option">Classic Italian Pizza</div>
+                    <div role="option">Bakery &amp; Pastry</div>
+                  </div>
+                </div>
+              </div>
+              <div className="md:col-span-2">
+                <div>
+                  <label className="eyebrow block text-forest" htmlFor="message">Message</label>
+                  <textarea className={"w-full rounded-none \x62order-0 \x62order-b \x62order-input bg-transparent px-0 py-3 text-base text-charcoal \x70laceholder:\x74ext-muted-foreground/\x370 transition-colors \x66ocus:\x62order-copper \x66ocus:\x6futline-none \x66ocus:\x72ing-0 resize-none"} id="message" name="message" rows={4} maxLength={1000} placeholder="How can we help?" aria-invalid="false" />
+                </div>
+              </div>
+            </div>
+            <button className={"inline-flex items-center justify-center gap-2 whitespace-nowrap cursor-pointer \x66ocus-visible:\x6futline-none \x66ocus-visible:\x72ing-1 \x66ocus-visible:\x72ing-ring \x64isabled:\x70ointer-events-none disabled:opacity-50 \x64isabled:\x63ursor-not-allowed [&\x5fsvg]:\x70ointer-events-none [&\x5fsvg]:\x73ize-4 [&\x5fsvg]:\x73hrink-0 rounded-none \x62g-forest text-forest-foreground tracking-[0.14em] uppercase text-xs font-semibold \x68over:\x62g-copper transition-colors duration-500 h-14 px-8 mt-10 w-full sm:w-auto"} type="submit">Send Message <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.635l-19 6.5a.5.5 0 0 0-.024.937l7.93 3.18a2 2 0 0 1 1.112 1.11z" /><path d="m21.854 2.147-10.94 10.939" /></svg></button>
+          </form>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function ImportedFooter() {
+  return (
+    <footer className={"\x62g-forest-deep text-forest-foreground"}>
+      <div className="mx-auto max-w-[1400px] px-5 pb-10 pt-20 md:px-10">
+        <div className="grid gap-12 md:grid-cols-2 lg:grid-cols-12">
+          <div className="lg:col-span-4">
+            <a className="group flex items-center gap-3" aria-label="Bangladesh Chef Academy — home" href="#top">
+              <span className={"grid h-11 w-11 shrink-0 place-items-center \x62order font-display text-[0.95rem] font-medium italic tracking-tight transition-colors duration-500 \x62order-ivory/\x340 text-ivory \x67roup-hover:\x62order-copper \x67roup-hover:\x74ext-copper"} aria-hidden="true">BCA</span>
+              <span className="flex flex-col leading-none">
+                <span className="font-display text-[1.05rem] font-medium tracking-tight text-ivory">Bangladesh Chef</span>
+                <span className={"eyebrow mt-1 !\x74ext-[\x30.\x36rem] !tracking-[0.42em] \x74ext-ivory/\x360"}>Academy</span>
+              </span>
+            </a>
+            <p className={"mt-6 max-w-sm text-sm leading-relaxed \x74ext-ivory/\x365"}>Bangladesh Chef Academy is dedicated to developing skilled culinary professionals through practical training, expert guidance, and industry-focused education.</p>
+            <ul className="mt-8 flex gap-3">
+              <li>
+                <span className={"grid h-10 w-10 place-items-center \x62order \x62order-hairline-inverse \x74ext-ivory/\x340"} aria-label="Facebook link to be added" title="Facebook link to be added">
+                  <svg className="h-4 w-4" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                    <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z" />
+                  </svg>
+                </span>
+              </li>
+              <li>
+                <span className={"grid h-10 w-10 place-items-center \x62order \x62order-hairline-inverse \x74ext-ivory/\x340"} aria-label="Instagram link to be added" title="Instagram link to be added">
+                  <svg className="h-4 w-4" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                    <rect width="20" height="20" x="2" y="2" rx="5" ry="5" />
+                    <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+                    <line x1="17.5" x2="17.51" y1="6.5" y2="6.5" />
+                  </svg>
+                </span>
+              </li>
+              <li>
+                <span className={"grid h-10 w-10 place-items-center \x62order \x62order-hairline-inverse \x74ext-ivory/\x340"} aria-label="YouTube link to be added" title="YouTube link to be added">
+                  <svg className="h-4 w-4" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                    <path d="M2.5 17a24.12 24.12 0 0 1 0-10 2 2 0 0 1 1.4-1.4 49.56 49.56 0 0 1 16.2 0A2 2 0 0 1 21.5 7a24.12 24.12 0 0 1 0 10 2 2 0 0 1-1.4 1.4 49.55 49.55 0 0 1-16.2 0A2 2 0 0 1 2.5 17" />
+                    <path d="m10 15 5-3-5-3z" />
+                  </svg>
+                </span>
+              </li>
+            </ul>
+          </div>
+          <nav className={"lg:col-span-2 \x6cg:\x63ol-start-6"} aria-label="Footer">
+            <h3 className="eyebrow text-copper">Academy</h3>
+            <ul className={"mt-6 \x73pace-y-3 text-sm"}>
+              <li>
+                <a className={"\x74ext-ivory/\x375 transition-colors hover:text-ivory"} href="#top">Home</a>
+              </li>
+              <li>
+                <a className={"\x74ext-ivory/\x375 transition-colors hover:text-ivory"} href="#about">About Us</a>
+              </li>
+              <li>
+                <a className={"\x74ext-ivory/\x375 transition-colors hover:text-ivory"} href="#courses">Courses</a>
+              </li>
+              <li>
+                <a className={"\x74ext-ivory/\x375 transition-colors hover:text-ivory"} href="#instructors">Our Instructors</a>
+              </li>
+              <li>
+                <a className={"\x74ext-ivory/\x375 transition-colors hover:text-ivory"} href="#student-life">Student Life</a>
+              </li>
+              <li>
+                <a className={"\x74ext-ivory/\x375 transition-colors hover:text-ivory"} href="#contact">Contact</a>
+              </li>
+              <li>
+                <a className={"\x74ext-ivory/\x375 transition-colors hover:text-ivory"} href="#student-portal">Student Portal</a>
+              </li>
+            </ul>
+          </nav>
+          <div className="lg:col-span-2">
+            <h3 className="eyebrow text-copper">Courses</h3>
+            <ul className={"mt-6 \x73pace-y-3 text-sm"}>
+              <li>
+                <a className={"\x74ext-ivory/\x375 transition-colors hover:text-ivory"} href="#course-japanese-cuisine">Japanese Cuisine</a>
+              </li>
+              <li>
+                <a className={"\x74ext-ivory/\x375 transition-colors hover:text-ivory"} href="#course-continental-cuisine">Continental Cuisine</a>
+              </li>
+              <li>
+                <a className={"\x74ext-ivory/\x375 transition-colors hover:text-ivory"} href="#course-classic-italian-pizza">Classic Italian Pizza</a>
+              </li>
+              <li>
+                <a className={"\x74ext-ivory/\x375 transition-colors hover:text-ivory"} href="#course-bakery-pastry">Bakery &amp; Pastry</a>
+              </li>
+            </ul>
+          </div>
+          <div className="lg:col-span-3">
+            <h3 className="eyebrow text-copper">Contact</h3>
+            <ul className={"mt-6 \x73pace-y-3 text-sm \x74ext-ivory/\x375"}>
+              <li>[Academy address — to be added]</li>
+              <li>[Phone number — to be added]</li>
+              <li>[Email address — to be added]</li>
+            </ul>
+          </div>
+        </div>
+        <div className={"mt-20 flex flex-col justify-between gap-4 \x62order-t \x62order-hairline-inverse pt-8 text-xs \x74ext-ivory/\x350 \x6dd:\x66lex-row"}>
+          <p>© 2026 Bangladesh Chef Academy. All rights reserved.</p>
+          <p className={"\x66ont-bangla"} lang="bn">আপনার রান্নার প্রতিভাকে পেশাদার দক্ষতায় রূপ দিন।</p>
+        </div>
+      </div>
+    </footer>
+  );
+}
+
+
+function useImportedLayout() {
+  useEffect(() => {
+    const scrollingAreas = Array.from(document.querySelectorAll<HTMLElement>("[data-site-import-scroll-root]"));
+    const scrollTop = () =>
+      scrollingAreas.find(
+        (node) =>
+          node.clientHeight > 0 &&
+          node.scrollHeight > node.clientHeight &&
+          /^(auto|scroll)$/.test(getComputedStyle(node).overflowY),
+      )?.scrollTop ?? window.scrollY;
+    const scrollHeaders = Array.from(document.querySelectorAll<HTMLElement>("[data-site-import-scroll-header]"))
+      .slice(0, 128)
+      .flatMap((node) => {
+        try {
+          const states = JSON.parse(node.dataset["siteImportScrollHeader"] || "{}");
+          if (!states || typeof states !== "object") return [];
+          for (const key of ["desktop", "mobile"]) {
+            const state = states[key];
+            if (
+              !state ||
+              !Array.isArray(state.added) ||
+              !Array.isArray(state.removed) ||
+              state.added.length + state.removed.length > 32
+            )
+              delete states[key];
+          }
+          return [
+            {
+              node,
+              states,
+              original: new Set(node.classList),
+              originalFill: node.getAttribute("fill"),
+              transform: node.style.getPropertyValue("transform"),
+              priority: node.style.getPropertyPriority("transform"),
+            },
+          ];
+        } catch {
+          return [];
+        }
+      });
+    function syncScrollHeaders(reset = false) {
+      for (const { node, states, original, originalFill, transform, priority } of scrollHeaders) {
+        if (!reset && node.getAttribute("data-import-menu-open") === "true") continue;
+        const state = states[innerWidth < 768 ? "mobile" : "desktop"];
+        if ([states.desktop, states.mobile].some((entry) => entry && Object.hasOwn(entry, "fill"))) {
+          if (originalFill === null) node.removeAttribute("fill");
+          else node.setAttribute("fill", originalFill);
+        }
+        if (states.desktop?.transform || states.mobile?.transform) {
+          if (transform) node.style.setProperty("transform", transform, priority);
+          else node.style.removeProperty("transform");
+        }
+        for (const value of [states.desktop, states.mobile].filter(Boolean) as {
+          added: string[];
+          removed: string[];
+        }[]) {
+          for (const token of [...(value.added || []), ...(value.removed || [])]) {
+            if (typeof token !== "string" || !token || /\s/.test(token)) continue;
+            node.classList.toggle(token, original.has(token));
+          }
+        }
+        if (reset || !state || !Number.isFinite(state.threshold) || scrollTop() < state.threshold) continue;
+        let until = state.until;
+        if (
+          typeof state.untilAnchor === "string" &&
+          /^\d$/.test(state.untilAnchor) &&
+          Number.isFinite(state.untilProgress) &&
+          Math.abs(state.untilProgress) <= 2
+        ) {
+          const anchor = document.querySelector<HTMLElement>(
+            '[data-site-import-header-end="' + state.untilAnchor + '"]',
+          );
+          if (anchor) until = anchor.getBoundingClientRect().top + scrollTop() + innerHeight * state.untilProgress;
+        }
+        if (Number.isFinite(until) && scrollTop() >= until) continue;
+        if (state.fill === null) node.removeAttribute("fill");
+        else if (typeof state.fill === "string" && state.fill.length <= 256 && !/url\(/i.test(state.fill))
+          node.setAttribute("fill", state.fill);
+        if (
+          typeof state.transform === "string" &&
+          state.transform.length <= 128 &&
+          CSS.supports("transform", state.transform)
+        )
+          node.style.setProperty("transform", state.transform, "important");
+        for (const token of state.added || [])
+          if (typeof token === "string" && token && !/\s/.test(token)) node.classList.add(token);
+        for (const token of state.removed || [])
+          if (typeof token === "string" && token && !/\s/.test(token)) node.classList.remove(token);
+      }
+    }
+    const handleScroll = () => {
+      syncScrollHeaders();
+    };
+    function resizeSummaries() {
+      syncScrollHeaders();
+    }
+    document.addEventListener("load", handleScroll, true);
+    resizeSummaries();
+    const parallaxFrame = requestAnimationFrame(handleScroll);
+    window.addEventListener("resize", resizeSummaries);
+    document.addEventListener("scroll", handleScroll, { passive: true, capture: true });
+    return () => {
+      cancelAnimationFrame(parallaxFrame);
+      syncScrollHeaders(true);
+      document.removeEventListener("load", handleScroll, true);
+      window.removeEventListener("resize", resizeSummaries);
+      document.removeEventListener("scroll", handleScroll, true);
+    };
+  }, []);
 }
