@@ -152,6 +152,24 @@
 @media(max-width:950px) { .academy-mega-menu { display:none; } .mega-heading { display:none; } .mega-courses { grid-template-columns:repeat(2,minmax(0,1fr)); gap:20px 14px; margin-top:20px; } .mega-course-title { font-size:12px; align-items:start; } .mega-course p { display:none; } .mega-meta { flex-wrap:wrap; margin-top:8px; } }
 @media(prefers-reduced-motion:reduce) { .academy-home *, .academy-home *::before,.academy-home *::after { animation:none!important; transition:none!important; scroll-behavior:auto!important; } }
 .student-gallery { scroll-margin-top:100px; }
+.course-includes { background:var(--academy-tint); }
+.course-benefits { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:24px; padding:0; list-style:none; }
+.course-benefits li { display:flex; gap:12px; align-items:start; font-size:13px; line-height:1.7; }
+.course-benefits svg { width:18px; flex-shrink:0; color:var(--academy-leaf); }
+.course-support { display:grid; grid-template-columns:1fr 1fr; gap:40px; border-top:1px solid var(--academy-line); margin-top:35px; padding-top:30px; }
+.course-support h3 { font:800 19px/1.4 Manrope,sans-serif; margin-bottom:15px; }
+.course-support ul,.course-support p { font-size:13px; line-height:1.9; color:var(--academy-subtle); }
+.course-support ul { list-style:disc; padding-left:18px; }
+.admission-schedule { margin:24px 0; border-left:3px solid var(--academy-leaf); padding-left:16px; }
+.admission-schedule strong { font-size:14px; }
+.admission-schedule p { font-size:12px; line-height:1.8; margin-top:8px; color:var(--academy-subtle); }
+.course-curriculum h3 { font:800 20px/1.4 Manrope,sans-serif; margin:24px 0 14px; }
+.course-curriculum h4 { font:700 14px/1.5 Manrope,sans-serif; margin-bottom:8px; }
+.curriculum-photo { width:100%; max-height:220px; object-fit:cover; border-radius:6px; }
+.curriculum-groups { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:24px; }
+.course-curriculum ul { list-style:disc; padding-left:18px; font-size:13px; line-height:1.9; color:var(--academy-subtle); }
+.academy-home footer li { overflow-wrap:anywhere; }
+@media(max-width:650px) { .course-benefits,.course-support,.curriculum-groups { grid-template-columns:1fr; } .course-support { gap:28px; } .course-curriculum h2 { font-size:21px; } }
 .video-filters { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:24px; }
 .video-filters button { color:var(--academy-subtle); border-radius:4px; }
 .video-filters button[aria-pressed=true] { background:var(--academy-leaf); color:var(--academy-on-dark); }
