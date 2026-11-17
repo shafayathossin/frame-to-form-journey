@@ -1,3 +1,4 @@
 - [x] Import website and downloaded assets.
 - [x] Restore phone navigation and course popups.
-- [ ] Verify desktop and phone sections and controls.
+- [x] Verify desktop and phone sections, images, menus and course application destinations.
+- [ ] Enquiry delivery: no recipient or delivery service configured in the supplied website.
