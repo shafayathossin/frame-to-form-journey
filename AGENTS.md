@@ -34,3 +34,4 @@ use the editor.
 - Drive homepage entrance effects with IntersectionObserver and honor reduced motion; content remains visible without JavaScript or animation support.
 - Validate inquiries with a shared schema and save through a write-only server function; contact details stay private in Cloud management.
 - Populate video playback only with genuine supplied student recordings; unavailable entries must not simulate playback.
+- Keep public academy course and schedule data in a browser-safe shared catalog, with homepage markup in its route; shared values keep fees and course dialogs consistent and testable.
