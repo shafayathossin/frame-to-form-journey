@@ -3,8 +3,10 @@ import { useEffect, useState } from "react";
 import * as Dialog from "@radix-ui/react-dialog";
 import { createFileRoute } from "@tanstack/react-router";
 import { Button } from "@/components/ui/button";
-import { ArrowUpRight, Menu, X, Quote } from "lucide-react";
+import { ArrowUpRight, ArrowRight, ArrowLeft, Menu, X, Quote, ChefHat, Clock3, Layers, Play, Radio, Plus, Minus, Check, Sparkles } from "lucide-react";
+import useEmblaCarousel from "embla-carousel-react";
 import capturedCSS from "../styles/site.css?raw";
+import modernCSS from "../styles/home.css?raw";
 
 export const Route = createFileRoute("/")({
   head: () => ({ meta: [
@@ -33,16 +35,18 @@ function Index() {
   return (
     <div className="academy-home">
       <style>{capturedCSS}</style>
+      <style>{modernCSS}</style>
       <ImportedAsideEditWithLovable />
       <AcademyHeader menuOpen={menuOpen} toggleMenu={() => setMenuOpen(value => !value)} closeMenu={() => setMenuOpen(false)} />
       <main>
         <AcademyHero />
         <AcademyFacts />
         <AcademyCourses />
+        <AcademyKitchen />
+        <AcademyLive />
         <AcademyEnrollment />
         <AcademyReviews />
-        <ImportedSectionWherePassionMeetsProfessional />
-        <ImportedSectionLearningHappensAtThe />
+        <AcademyFAQ />
         <ImportedSectionVisitTheKitchenAsk />
       </main>
       <ImportedFooter />
