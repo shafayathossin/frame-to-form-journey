@@ -9,3 +9,5 @@
 - [x] Verify the new homepage interactions and phone layout.
 - [x] Add a student-cooking video showcase.
 - [ ] Student video playback: waiting for the user's recordings or video links.
+- [ ] Add an image-rich Courses mega menu and section scrolling effects; verify desktop and phone.
+- [ ] Match academy logo, colors and lettering: waiting for the user's logo upload.
