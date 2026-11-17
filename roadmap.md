@@ -9,3 +9,6 @@
 - [x] Verify the new homepage interactions and phone layout.
 - [x] Add a student-cooking video showcase.
 - [ ] Student video playback: waiting for the user's recordings or video links.
+- [x] Add an image-rich Courses mega menu and section scrolling effects; verify desktop and phone.
+- [x] Apply uploaded Pizza Hub logo, orange accents and browser icon; verify display.
+- [ ] Confirm website brand name: uploaded logo says Pizza Hub; awaiting the user's choice.

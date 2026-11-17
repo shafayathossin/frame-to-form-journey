@@ -3,10 +3,11 @@ import { useEffect, useState } from "react";
 import * as Dialog from "@radix-ui/react-dialog";
 import { createFileRoute } from "@tanstack/react-router";
 import { Button } from "@/components/ui/button";
-import { ArrowUpRight, ArrowRight, ArrowLeft, Menu, X, Quote, ChefHat, Clock3, Layers, Play, Radio, Plus, Minus, Check } from "lucide-react";
+import { ArrowUpRight, ArrowRight, ArrowLeft, Menu, X, Quote, ChefHat, Clock3, Layers, Play, Radio, Plus, Minus, Check, ChevronDown } from "lucide-react";
 import useEmblaCarousel from "embla-carousel-react";
 import capturedCSS from "../styles/site.css?raw";
 import modernCSS from "../styles/home.css?raw";
+import brandLogo from "@/assets/pizza-hub-logo.png.asset.json";
 
 export const Route = createFileRoute("/")({
   head: () => ({ meta: [
@@ -23,6 +24,7 @@ export const Route = createFileRoute("/")({
 
 function Index() {
   useImportedLayout();
+  useAcademyMotion();
   const [menuOpen, setMenuOpen] = useState(false);
   useEffect(() => {
     if (!menuOpen) return;
@@ -1090,12 +1092,36 @@ const academyCourses = [
   { name: "Bakery & Pastry", image: "/site-assets/23474fee00361df2.jpg", price: "৳15,000", description: "Beautiful breads, delicate pastries, precise technique.", Details: CourseDetails3 },
 ];
 const academyNavigation = [["Home", "top"], ["Courses", "courses"], ["Student life", "student-life"], ["Videos", "student-videos"], ["Reviews", "reviews"], ["Contact", "contact"]];
+const academyCourseIds = ["course-japanese-cuisine", "course-continental-cuisine", "course-classic-italian-pizza", "course-bakery-pastry"];
+function useAcademyMotion() {
+  useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches || !("IntersectionObserver" in window)) return;
+    const targets = document.querySelectorAll<HTMLElement>(".academy-home main>section>div, .academy-course, .video-grid>article");
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => { if (entry.isIntersecting) { entry.target.classList.add("academy-in-view"); observer.unobserve(entry.target); } });
+    }, { threshold: 0.08 });
+    targets.forEach(target => { target.classList.add("academy-reveal"); observer.observe(target); });
+    return () => { observer.disconnect(); targets.forEach(target => target.classList.remove("academy-reveal", "academy-in-view")); };
+  }, []);
+}
+function AcademyCourseMenu({ close }: { close: () => void }) {
+  return <><div className="mega-heading"><div><span className="academy-kicker">Find your culinary direction</span><h2>Four courses. Endless possibilities.</h2></div><Button variant="link" asChild><a href="#courses" onClick={close}>Explore all courses <ArrowUpRight /></a></Button></div><div className="mega-courses">{academyCourses.map((course, i) => <a className="mega-course" key={course.name} href={`#${academyCourseIds[i]}`} onClick={close}><div className="mega-photo"><img src={course.image} alt={course.name + " dish"} /><span>0{i + 1}</span></div><div className="mega-course-title"><strong>{course.name}</strong><ArrowUpRight size={17} /></div><p>{course.description}</p><span className="mega-meta">1 month · 12 classes <strong>{course.price}</strong></span></a>)}</div></>;
+}
 function AcademyHeader({ menuOpen, toggleMenu, closeMenu }: { menuOpen: boolean; toggleMenu: () => void; closeMenu: () => void }) {
-  return <header className="academy-header"><div className="academy-wrap academy-header-inner">
-    <a className="academy-brand" href="#top" aria-label="Bangladesh Chef Academy home"><span className="academy-monogram"><ChefHat size={25} /></span><span><strong>Bangladesh Chef</strong><small>Academy · Culinary arts</small></span></a>
-    <nav className="academy-nav" aria-label="Main">{academyNavigation.map(([label, id]) => <a key={id} href={`#${id}`}>{label}</a>)}</nav>
+  const [coursesOpen, setCoursesOpen] = useState(false);
+  const closeCourses = () => setCoursesOpen(false);
+  useEffect(() => {
+    if (!coursesOpen) return;
+    const escape = (event: KeyboardEvent) => { if (event.key === "Escape") { closeCourses(); document.querySelector<HTMLButtonElement>('.academy-nav [aria-controls="courses-mega-menu"]')?.focus(); } };
+    const outside = (event: PointerEvent) => { if (event.target instanceof Element && !event.target.closest(".academy-header")) closeCourses(); };
+    document.addEventListener("keydown", escape); document.addEventListener("pointerdown", outside);
+    return () => { document.removeEventListener("keydown", escape); document.removeEventListener("pointerdown", outside); };
+  }, [coursesOpen]);
+  return <header className="academy-header" onBlur={event => { if (!event.currentTarget.contains(event.relatedTarget)) closeCourses(); }}><div className="academy-wrap academy-header-inner">
+    <a className="academy-brand" href="#top" aria-label="Bangladesh Chef Academy home"><img className="academy-brand-logo" src={brandLogo.url} alt="Pizza Hub — Eat, Connect, Sip" width={64} height={64} /><span><strong>Bangladesh Chef</strong><small>Academy · Culinary arts</small></span></a>
+    <nav className="academy-nav" aria-label="Main">{academyNavigation.map(([label, id]) => id === "courses" ? <Button key={id} variant="ghost" className="mega-trigger" aria-expanded={coursesOpen} aria-controls="courses-mega-menu" onClick={() => setCoursesOpen(value => !value)}>Courses <ChevronDown className={coursesOpen ? "mega-chevron-open" : ""} /></Button> : <a key={id} href={`#${id}`} onClick={closeCourses}>{label}</a>)}</nav>
     <div className="flex items-center gap-3"><Button asChild variant="academy" className="hidden sm:inline-flex"><a href="#enrollment">Enroll now <ArrowUpRight /></a></Button><Button variant="academyMenu" size="icon" onClick={toggleMenu} aria-label={menuOpen ? "Close menu" : "Open menu"} aria-expanded={menuOpen} aria-controls="mobile-menu">{menuOpen ? <X /> : <Menu />}</Button></div>
-  </div>{menuOpen && <nav id="mobile-menu" className="academy-mobile-nav" aria-label="Mobile">{academyNavigation.map(([label,id]) => <a key={id} href={`#${id}`} onClick={closeMenu}>{label}</a>)}<Button variant="academy" asChild><a href="#enrollment" onClick={closeMenu}>Enroll now <ArrowUpRight /></a></Button></nav>}</header>;
+  </div>{coursesOpen && <div id="courses-mega-menu" className="academy-mega-menu"><div className="academy-wrap"><AcademyCourseMenu close={closeCourses} /></div></div>}{menuOpen && <nav id="mobile-menu" className="academy-mobile-nav" aria-label="Mobile">{academyNavigation.map(([label,id]) => id === "courses" ? <div key={id}><Button variant="ghost" className="mobile-courses-trigger" aria-expanded={coursesOpen} aria-controls="mobile-course-list" onClick={() => setCoursesOpen(value => !value)}>Courses <ChevronDown /></Button>{coursesOpen && <div id="mobile-course-list"><AcademyCourseMenu close={() => { closeCourses(); closeMenu(); }} /></div>}</div> : <a key={id} href={`#${id}`} onClick={() => { closeCourses(); closeMenu(); }}>{label}</a>)}<Button variant="academy" asChild><a href="#enrollment" onClick={closeMenu}>Enroll now <ArrowUpRight /></a></Button></nav>}</header>;
 }
 function AcademyHero() {
   return <section id="top" className="academy-hero"><img className="academy-hero-photo" src="/site-assets/c654d26dcafad152.jpg" alt="Chef guiding students in a professional culinary training kitchen" fetchPriority="high" /><div className="academy-wrap"><div className="academy-hero-copy"><span className="academy-kicker">A little passion. A world of possibility.</span><h1>Bangladesh<br />Chef Academy<span className="block"><em>Made for your future.</em></span></h1><p>Good food starts with great skills. Find yours through hands-on cooking, international cuisines, and the joy of creating something extraordinary.</p><div className="academy-hero-actions"><Button variant="academy" asChild><a href="#courses">Find your course <ArrowUpRight /></a></Button><Button variant="academyOutline" asChild><a href="#student-videos"><Play /> Student cooking stories</a></Button></div><div className="hero-chips"><span><Check /> Hands-on learning</span><span><Check /> Chef-led training</span><span><Check /> International cuisines</span></div></div></div><span className="hero-location"><ChefHat /> Your next chapter starts in the kitchen.</span></section>;
