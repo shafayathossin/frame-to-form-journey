@@ -47,6 +47,9 @@
 .academy-course-meta { padding:17px 0 0; margin:15px 0 0; border-bottom:0; border-top:1px solid var(--academy-line); }
 .academy-course-meta strong { font:800 20px Manrope,sans-serif; }
 .academy-course-meta span { font-size:9px; }
+.academy-course-meta>button { border:0; padding:0; height:30px; background:transparent; color:var(--academy-leaf); text-transform:none; font:700 11px Manrope,sans-serif; }
+.academy-header-inner>div>a.academy-button { display:inline-flex; }
+@media(max-width:650px) { .academy-header-inner>div>a.academy-button { display:none; } }
 .course-detail-trigger { padding:0; height:30px; color:var(--academy-leaf); font-weight:700; }
 .academy-course-actions { margin-top:12px; }
 .academy-course-actions .academy-button { width:100%; height:38px; }
