@@ -18,6 +18,8 @@
 .academy-hero-copy>p { font-size:14px; line-height:1.8; max-width:420px; color:var(--academy-on-dark); opacity:.85; }
 .academy-hero .academy-button:not(.academy-button-outline) { background:var(--academy-lime); border-color:var(--academy-lime); color:var(--academy-ink); }
 .academy-hero .academy-button-outline { border:0; padding-left:12px; }
+.academy-brand-banner { padding:clamp(28px,5vw,56px) 0 0; background:var(--academy-paper); }
+.academy-brand-banner img { display:block; width:100%; height:auto; border-radius:10px; box-shadow:0 24px 60px -30px rgb(0 0 0 / 0.35); }
 .hero-location { position:absolute; right:48px; bottom:36px; display:flex; align-items:center; gap:10px; font-size:11px; }
 .hero-location svg { width:18px; }
 .hero-chips { display:flex; gap:22px; margin-top:27px; font-size:10px; }
