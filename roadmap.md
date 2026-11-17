@@ -7,3 +7,4 @@
 - [x] Verify the redesigned homepage and navigation on desktop and phone.
 - [ ] Replace the homepage visual design with modern courses, sliding kitchen highlights, live cooking and video sections.
 - [ ] Verify the new homepage interactions and phone layout.
+- [ ] Add a student-cooking video showcase; actual recordings are needed for playback.
