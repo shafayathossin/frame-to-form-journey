@@ -30,3 +30,4 @@ use the editor.
 <!-- LOVABLE:END -->
 
 - Keep imported page markup and interactions in its route file, with source CSS and media separate, to preserve capture fidelity.
+- Keep homepage presentation in the index route with scoped modern CSS and use Embla for touch-accessible kitchen highlights; this preserves the imported interactions while isolating the redesign.

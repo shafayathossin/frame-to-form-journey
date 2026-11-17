@@ -300,6 +300,8 @@
   --academy-tint: oklch(0.962 0.006 160);
   --academy-overlay: linear-gradient(90deg, oklch(0.15 0.018 160 / .86), oklch(0.15 0.018 160 / .48) 48%, oklch(0.15 0.018 160 / .08));
   --academy-shadow: 0 10px 24px oklch(0.18 0.02 160 / .08);
+  --academy-lime: oklch(0.91 0.17 120);
+  --academy-inverse-line: oklch(0.98 0 0 / .25);
 }
 .academy-home { background:var(--academy-paper); color:var(--academy-ink); font-family:Manrope,sans-serif; }
 .academy-home * { letter-spacing:0; }
