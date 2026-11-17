@@ -7,7 +7,8 @@ import { ArrowUpRight, ArrowRight, ArrowLeft, Menu, X, Quote, ChefHat, Clock3, L
 import useEmblaCarousel from "embla-carousel-react";
 import capturedCSS from "../styles/site.css?raw";
 import modernCSS from "../styles/home.css?raw";
-import brandLogo from "@/assets/pizza-hub-logo.png.asset.json";
+import brandLogo from "@/assets/bca-logo.jpg.asset.json";
+import brandBanner from "@/assets/bca-hero-banner.jpg.asset.json";
 
 export const Route = createFileRoute("/")({
   head: () => ({ meta: [
@@ -42,6 +43,7 @@ function Index() {
       <AcademyHeader menuOpen={menuOpen} toggleMenu={() => setMenuOpen(value => !value)} closeMenu={() => setMenuOpen(false)} />
       <main>
         <AcademyHero />
+        <AcademyBrandBanner />
         <AcademyFacts />
         <AcademyCourses />
         <AcademyKitchen />
@@ -769,7 +771,7 @@ function ImportedSectionVisitTheKitchenAsk() {
               </svg>
               <div>
                 <p className="eyebrow text-muted-foreground">Facebook</p>
-                <p className="mt-1.5 text-charcoal">[Facebook page link — to be added]</p>
+                <p className="mt-1.5 text-charcoal"><a href="https://www.facebook.com/BangladeshChefAcademy" target="_blank" rel="noopener noreferrer" className="underline decoration-copper/40 underline-offset-4 transition-colors hover:text-forest">facebook.com/BangladeshChefAcademy</a></p>
               </div>
             </li>
           </ul>
@@ -843,11 +845,11 @@ function ImportedFooter() {
             <p className={"mt-6 max-w-sm text-sm leading-relaxed \x74ext-ivory/\x365"}>Bangladesh Chef Academy is dedicated to developing skilled culinary professionals through practical training, expert guidance, and industry-focused education.</p>
             <ul className="mt-8 flex gap-3">
               <li>
-                <span className={"grid h-10 w-10 place-items-center \x62order \x62order-hairline-inverse \x74ext-ivory/\x340"} aria-label="Facebook link to be added" title="Facebook link to be added">
+                <a className={"grid h-10 w-10 place-items-center \x62order \x62order-hairline-inverse \x74ext-ivory/\x340 transition-colors hover:text-ivory"} href="https://www.facebook.com/BangladeshChefAcademy" target="_blank" rel="noopener noreferrer" aria-label="Bangladesh Chef Academy on Facebook" title="Bangladesh Chef Academy on Facebook">
                   <svg className="h-4 w-4" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                     <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z" />
                   </svg>
-                </span>
+                </a>
               </li>
               <li>
                 <span className={"grid h-10 w-10 place-items-center \x62order \x62order-hairline-inverse \x74ext-ivory/\x340"} aria-label="Instagram link to be added" title="Instagram link to be added">
@@ -1118,13 +1120,16 @@ function AcademyHeader({ menuOpen, toggleMenu, closeMenu }: { menuOpen: boolean;
     return () => { document.removeEventListener("keydown", escape); document.removeEventListener("pointerdown", outside); };
   }, [coursesOpen]);
   return <header className="academy-header" onBlur={event => { if (!event.currentTarget.contains(event.relatedTarget)) closeCourses(); }}><div className="academy-wrap academy-header-inner">
-    <a className="academy-brand" href="#top" aria-label="Bangladesh Chef Academy home"><img className="academy-brand-logo" src={brandLogo.url} alt="Pizza Hub — Eat, Connect, Sip" width={64} height={64} /><span><strong>Bangladesh Chef</strong><small>Academy · Culinary arts</small></span></a>
+    <a className="academy-brand" href="#top" aria-label="Bangladesh Chef Academy home"><img className="academy-brand-logo" src={brandLogo.url} alt="Bangladesh Chef Academy — Skills for Global Kitchens" width={64} height={64} /><span><strong>Bangladesh Chef</strong><small>Academy · Culinary arts</small></span></a>
     <nav className="academy-nav" aria-label="Main">{academyNavigation.map(([label, id]) => id === "courses" ? <Button key={id} variant="ghost" className="mega-trigger" aria-expanded={coursesOpen} aria-controls="courses-mega-menu" onClick={() => setCoursesOpen(value => !value)}>Courses <ChevronDown className={coursesOpen ? "mega-chevron-open" : ""} /></Button> : <a key={id} href={`#${id}`} onClick={closeCourses}>{label}</a>)}</nav>
     <div className="flex items-center gap-3"><Button asChild variant="academy" className="hidden sm:inline-flex"><a href="#enrollment">Enroll now <ArrowUpRight /></a></Button><Button variant="academyMenu" size="icon" onClick={toggleMenu} aria-label={menuOpen ? "Close menu" : "Open menu"} aria-expanded={menuOpen} aria-controls="mobile-menu">{menuOpen ? <X /> : <Menu />}</Button></div>
   </div>{coursesOpen && <div id="courses-mega-menu" className="academy-mega-menu"><div className="academy-wrap"><AcademyCourseMenu close={closeCourses} /></div></div>}{menuOpen && <nav id="mobile-menu" className="academy-mobile-nav" aria-label="Mobile">{academyNavigation.map(([label,id]) => id === "courses" ? <div key={id}><Button variant="ghost" className="mobile-courses-trigger" aria-expanded={coursesOpen} aria-controls="mobile-course-list" onClick={() => setCoursesOpen(value => !value)}>Courses <ChevronDown /></Button>{coursesOpen && <div id="mobile-course-list"><AcademyCourseMenu close={() => { closeCourses(); closeMenu(); }} /></div>}</div> : <a key={id} href={`#${id}`} onClick={() => { closeCourses(); closeMenu(); }}>{label}</a>)}<Button variant="academy" asChild><a href="#enrollment" onClick={closeMenu}>Enroll now <ArrowUpRight /></a></Button></nav>}</header>;
 }
 function AcademyHero() {
   return <section id="top" className="academy-hero"><img className="academy-hero-photo" src="/site-assets/c654d26dcafad152.jpg" alt="Chef guiding students in a professional culinary training kitchen" fetchPriority="high" /><div className="academy-wrap"><div className="academy-hero-copy"><span className="academy-kicker">A little passion. A world of possibility.</span><h1>Bangladesh<br />Chef Academy<span className="block"><em>Made for your future.</em></span></h1><p>Good food starts with great skills. Find yours through hands-on cooking, international cuisines, and the joy of creating something extraordinary.</p><div className="academy-hero-actions"><Button variant="academy" asChild><a href="#courses">Find your course <ArrowUpRight /></a></Button><Button variant="academyOutline" asChild><a href="#student-videos"><Play /> Student cooking stories</a></Button></div><div className="hero-chips"><span><Check /> Hands-on learning</span><span><Check /> Chef-led training</span><span><Check /> International cuisines</span></div></div></div><span className="hero-location"><ChefHat /> Your next chapter starts in the kitchen.</span></section>;
+}
+function AcademyBrandBanner() {
+  return <section className="academy-brand-banner" aria-label="Bangladesh Chef Academy — Skills for Global Kitchens"><div className="academy-wrap"><img src={brandBanner.url} alt="Bangladesh Chef Academy — Skills for Global Kitchens. Professional Chef Training, International Standards, Career-Focused Learning." loading="lazy" /></div></section>;
 }
 function AcademyFacts() {
  return <section className="academy-facts" aria-label="Training at a glance"><div className="academy-wrap academy-facts-inner">{[["01", "Month per course"], ["12", "Classes per course"], ["10", "Hands-on practical classes"], ["04", "Culinary disciplines"]].map(([value,label]) => <article key={label}><strong>{value}</strong><span>{label}</span></article>)}</div></section>;
