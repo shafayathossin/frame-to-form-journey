@@ -14,6 +14,36 @@ export type Database = {
   }
   public: {
     Tables: {
+      academy_certificates: {
+        Row: {
+          certificate_number: string
+          course: string
+          created_at: string
+          id: string
+          issued_on: string
+          status: string
+          student_name: string
+        }
+        Insert: {
+          certificate_number: string
+          course: string
+          created_at?: string
+          id?: string
+          issued_on: string
+          status?: string
+          student_name: string
+        }
+        Update: {
+          certificate_number?: string
+          course?: string
+          created_at?: string
+          id?: string
+          issued_on?: string
+          status?: string
+          student_name?: string
+        }
+        Relationships: []
+      }
       course_inquiries: {
         Row: {
           course: string
@@ -44,12 +74,78 @@ export type Database = {
         }
         Relationships: []
       }
+      form_request_limits: {
+        Row: {
+          key: string
+          requests: number
+          window_start: string
+        }
+        Insert: {
+          key: string
+          requests?: number
+          window_start?: string
+        }
+        Update: {
+          key?: string
+          requests?: number
+          window_start?: string
+        }
+        Relationships: []
+      }
+      student_registrations: {
+        Row: {
+          address: string
+          course: string
+          created_at: string
+          email: string
+          id: string
+          location: string
+          name: string
+          nid_number: string
+          passport_number: string
+          phone: string
+          photo_path: string
+          status: string
+        }
+        Insert: {
+          address: string
+          course: string
+          created_at?: string
+          email: string
+          id?: string
+          location: string
+          name: string
+          nid_number?: string
+          passport_number?: string
+          phone: string
+          photo_path: string
+          status?: string
+        }
+        Update: {
+          address?: string
+          course?: string
+          created_at?: string
+          email?: string
+          id?: string
+          location?: string
+          name?: string
+          nid_number?: string
+          passport_number?: string
+          phone?: string
+          photo_path?: string
+          status?: string
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never
     }
     Functions: {
-      [_ in never]: never
+      consume_form_request: {
+        Args: { p_key: string; p_limit: number }
+        Returns: boolean
+      }
     }
     Enums: {
       [_ in never]: never
