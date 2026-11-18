@@ -15,4 +15,5 @@
 - [x] Add responsive video gallery with filters and accessible playback controls; real recordings pending.
 - [x] Make the header logo background transparent and verify mobile display.
 - [ ] Owner email notifications: needs a verified sending domain and notification recipient.
-- [ ] Add supplied contact, course curriculum, fees, schedules, and career/certificate information; verify course inquiries still select correctly.
+- [x] Add supplied contact, course curriculum, fees, schedules, and career/certificate information; verify course inquiries still select correctly.
+- [x] Confirm the academy address is on the second floor.
