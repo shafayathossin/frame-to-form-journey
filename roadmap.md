@@ -21,3 +21,4 @@
 - [ ] Add private student registration with photo upload and enrollment popups for each course.
 - [ ] Add exact certificate-number verification backed by real academy records.
 - [ ] Verify enrollment storage, photo privacy, and certificate checks on desktop and phone.
+- [ ] Add hover animations and side-entry scrolling effects with reduced-motion support.
