@@ -22,3 +22,4 @@
 - [ ] Add exact certificate-number verification backed by real academy records.
 - [ ] Verify enrollment storage, photo privacy, and certificate checks on desktop and phone.
 - [ ] Add hover animations and side-entry scrolling effects with reduced-motion support.
+- [ ] Refresh the full website palette to match the orange, charcoal, and white academy logo.
