@@ -21,7 +21,7 @@
 .academy-hero .academy-button:not(.academy-button-outline) { background:var(--academy-lime); border-color:var(--academy-lime); color:var(--academy-ink); }
 .academy-hero .academy-button-outline { border:0; padding-left:12px; }
 .academy-brand-banner { padding:clamp(28px,5vw,56px) 0 0; background:var(--academy-paper); }
-.academy-brand-banner img { display:block; width:100%; height:auto; border-radius:10px; box-shadow:0 24px 60px -30px rgb(0 0 0 / 0.35); }
+.academy-brand-banner img { display:block; width:100%; height:auto; border-radius:8px; box-shadow:var(--academy-banner-shadow); }
 .hero-location { position:absolute; right:48px; bottom:36px; display:flex; align-items:center; gap:10px; font-size:11px; }
 .hero-location svg { width:18px; }
 .hero-chips { display:flex; gap:22px; margin-top:27px; font-size:10px; }
@@ -181,7 +181,7 @@
 .academy-nav>a { position:relative; padding:10px 0; }
 .academy-nav>a::after { content:""; position:absolute; bottom:2px; left:0; width:100%; height:2px; background:var(--academy-gold); transform:scaleX(0); transform-origin:left; transition:transform .3s; }
 .academy-nav>a:hover::after { transform:scaleX(1); }
-.academy-enrollment-grid.academy-in-view,.live-layout { animation:academy-side-enter .8s ease-out both; }
+.academy-enrollment-grid.academy-in-view,.live-layout.academy-in-view { animation:academy-side-enter .8s ease-out both; }
 @keyframes academy-side-enter { from { opacity:.3; transform:translateX(-24px); } to { opacity:1; transform:translateX(0); } }
 @media(max-width:650px) { .certificate-layout { grid-template-columns:1fr; gap:30px; } .certificate-tool { padding:20px; } .certificate-search { flex-direction:column; } .certificate-result dl { grid-template-columns:1fr; gap:3px; } .certificate-result dd { margin-bottom:10px; } }
 .course-includes { background:var(--academy-tint); }
