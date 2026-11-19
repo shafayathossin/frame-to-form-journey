@@ -1047,7 +1047,7 @@ const academyCourseIds = ["course-japanese-cuisine", "course-continental-cuisine
 function useAcademyMotion() {
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches || !("IntersectionObserver" in window)) return;
-    const targets = document.querySelectorAll<HTMLElement>(".academy-home main>section>div, .academy-course, .video-grid>article");
+    const targets = document.querySelectorAll<HTMLElement>(".academy-home main>section>div, .academy-course, .video-grid>article, .live-layout");
     const observer = new IntersectionObserver(entries => {
       entries.forEach(entry => { if (entry.isIntersecting) { entry.target.classList.add("academy-in-view"); observer.unobserve(entry.target); } });
     }, { threshold: 0.08 });

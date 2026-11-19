@@ -17,9 +17,9 @@
 - [ ] Owner email notifications: needs a verified sending domain and notification recipient.
 - [x] Add supplied contact, course curriculum, fees, schedules, and career/certificate information; verify course inquiries still select correctly.
 - [x] Confirm the academy address is on the second floor.
-- [ ] Require both passport and NID numbers in student registration.
-- [ ] Add private student registration with photo upload and enrollment popups for each course.
-- [ ] Add exact certificate-number verification backed by real academy records.
-- [ ] Verify enrollment storage, photo privacy, and certificate checks on desktop and phone.
-- [ ] Add hover animations and side-entry scrolling effects with reduced-motion support.
-- [ ] Refresh the full website palette to match the orange, charcoal, and white academy logo.
+- [x] Require both passport and NID numbers in student registration.
+- [x] Add private student registration with photo upload and enrollment popups for each course.
+- [x] Add exact certificate-number verification backed by real academy records; start empty and remove temporary test records.
+- [x] Verify enrollment storage, photo privacy, and certificate checks on desktop and phone.
+- [x] Add hover animations and side-entry scrolling effects with reduced-motion support.
+- [x] Refresh the full website palette to match the orange, charcoal, and white academy logo.

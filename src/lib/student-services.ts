@@ -7,8 +7,8 @@ export const registrationSchema = z.object({
  course: courseInquirySchema.shape.course,
  location: z.string().trim().min(1,'Enter your city or location.').max(150),
  address: z.string().trim().min(1,'Enter your address.').max(500),
- passport_number: z.string().trim().min(1,'Passport number is required.').max(30).regex(/^[a-zA-Z0-9 -]+$/,'Enter a valid passport number.'),
- nid_number: z.string().trim().min(1,'NID number is required.').max(30).regex(/^\d+$/,'NID must contain digits only.'),
+ passport_number: z.string().trim().min(1,'Passport number is required.').max(30).regex(/^[a-zA-Z0-9 -]*$/,'Enter a valid passport number.'),
+ nid_number: z.string().trim().min(1,'NID number is required.').max(30).regex(/^\d*$/,'NID must contain digits only.'),
  website: z.string().max(0),
 });
 export const certificateLookupSchema = z.object({ number: z.string().trim().toUpperCase().min(6,'Enter the complete certificate number.').max(64).regex(/^[A-Z0-9-]+$/,'Use letters, numbers, and hyphens only.') });
