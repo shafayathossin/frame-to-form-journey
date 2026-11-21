@@ -88,6 +88,7 @@
 .video-heading span { font-size:10px; color:var(--academy-subtle); }
 .video-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:22px; }
 .video-still { position:relative; }
+.student-photo-full { display:block; width:100%; max-height:70svh; object-fit:contain; margin-top:18px; }
 .video-still img { width:100%; aspect-ratio:16/9; object-fit:cover; border-radius:5px; }
 .video-still>span { position:absolute; right:12px; bottom:12px; background:var(--academy-paper); padding:6px 9px; border-radius:3px; font-size:9px; }
 .video-grid h4 { font:700 14px Manrope,sans-serif; margin-top:15px; }

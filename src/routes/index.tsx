@@ -15,6 +15,7 @@ import { academyContact, academySchedule, courseCatalog, courseBenefits, commonO
 import { registrationSchema, certificateLookupSchema, photoIssue } from "@/lib/student-services";
 import { submitRegistration, verifyCertificate } from "@/lib/student-services.functions";
 import brandBanner from "@/assets/bca-hero-banner.jpg.asset.json";
+import { studentCookingVideos, studentPhotos, type StudentMedia } from "@/lib/student-media";
 
 export const Route = createFileRoute("/")({
   head: () => ({ meta: [
@@ -1171,21 +1172,15 @@ function AcademyInquiryForm() {
   </form>;
 }
 
-// Only genuine academy recordings belong here; never substitute stock video.
-const studentCookingVideos: { title: string; category: string; image: string; description: string; src?: string }[] = [
-  { title: 'Cooking together', category: 'Cooking', image: '/site-assets/800b2f0309b3a34b.jpg', description: 'Teamwork and hands-on preparation' },
-  { title: 'The final flourish', category: 'Plating', image: '/site-assets/42146aca0ff874d6.jpg', description: 'Plating and presentation' },
-  { title: 'Made from scratch', category: 'Baking', image: '/site-assets/80af6c5923dbd240.jpg', description: 'Baking, pastry, and creative finishing' },
-];
 function AcademyVideoGallery() {
   const [category, setCategory] = useState('All');
-  const [active, setActive] = useState<typeof studentCookingVideos[number] | null>(null);
+  const [active, setActive] = useState<StudentMedia | null>(null);
   const [playError, setPlayError] = useState(false);
   return <div id="student-videos" className="student-gallery">
-    <div className="video-heading"><div><span className="academy-kicker">Students in action</span><h3>From our students’ kitchens.</h3></div><span>Student recordings coming soon</span></div>
+    <div className="video-heading"><div><span className="academy-kicker">Students in action</span><h3>From our students’ kitchens.</h3></div><span>{studentCookingVideos.length} videos · {studentPhotos.length} photos</span></div>
     <div className="video-filters" role="group" aria-label="Filter student videos">{['All', 'Cooking', 'Plating', 'Baking'].map(item => <Button key={item} variant="ghost" aria-pressed={category === item} onClick={() => setCategory(item)}>{item}</Button>)}</div>
-    <div className="video-grid">{studentCookingVideos.filter(item => category === 'All' || item.category === category).map(video => <article key={video.title}><div className="video-still"><img src={video.image} alt={video.description + ' — illustrative photo'} loading="lazy" /><Button variant="academy" size="icon" className="video-play" disabled={!video.src} aria-label={video.src ? `Play ${video.title}` : `${video.title}: recording not available yet`} title={video.src ? `Play ${video.title}` : 'Recording coming soon'} onClick={() => { setPlayError(false); setActive(video); }}><Play /></Button>{!video.src && <span>Recording coming soon</span>}</div><h4>{video.title}</h4><p>{video.category} · {video.description}</p></article>)}</div>
-    <Dialog.Root open={Boolean(active)} onOpenChange={open => { if (!open) setActive(null); }}><Dialog.Portal><Dialog.Overlay className="video-overlay" /><Dialog.Content className="video-dialog" aria-describedby="video-description"><Dialog.Title>{active?.title}</Dialog.Title><Dialog.Description id="video-description">{active?.description}</Dialog.Description><Dialog.Close asChild><Button variant="ghost" size="icon" className="video-close" aria-label="Close video"><X /></Button></Dialog.Close>{active?.src && <video key={active.src} controls autoPlay playsInline preload="metadata" poster={active.image} onError={() => setPlayError(true)} src={active.src} aria-label={active.title} />}{playError && <p role="alert">This recording is unavailable right now. Please try again later.</p>}</Dialog.Content></Dialog.Portal></Dialog.Root>
+    <div className="video-grid">{[...studentCookingVideos, ...studentPhotos].filter(item => category === 'All' || item.category === category).map(video => <article key={video.id}><div className="video-still"><img src={video.image} alt={video.description} loading="lazy" /><Button variant="academy" size="icon" className="video-play" aria-label={video.src ? `Play ${video.title}` : `View ${video.title} ${video.id}`} title={video.src ? `Play ${video.title}` : 'View photo'} onClick={() => { setPlayError(false); setActive(video); }}>{video.src ? <Play /> : <Plus />}</Button><span>{video.src ? 'Video' : 'Photo'}</span></div><h4>{video.title}</h4><p>{video.category} · {video.description}</p></article>)}</div>
+    <Dialog.Root open={Boolean(active)} onOpenChange={open => { if (!open) setActive(null); }}><Dialog.Portal><Dialog.Overlay className="video-overlay" /><Dialog.Content className="video-dialog" aria-describedby="video-description"><Dialog.Title>{active?.title}</Dialog.Title><Dialog.Description id="video-description">{active?.description}</Dialog.Description><Dialog.Close asChild><Button variant="ghost" size="icon" className="video-close" aria-label={active?.src ? 'Close video' : 'Close photo'}><X /></Button></Dialog.Close>{active?.src ? <video key={active.src} controls autoPlay playsInline preload="metadata" poster={active.image} onError={() => setPlayError(true)} src={active.src} aria-label={active.title} /> : active && <img className="student-photo-full" src={active.image} alt={active.title} />}{playError && <p role="alert">This recording is unavailable right now. Please try again later.</p>}</Dialog.Content></Dialog.Portal></Dialog.Root>
   </div>;
 }
 
