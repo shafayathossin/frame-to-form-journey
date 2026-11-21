@@ -8,7 +8,8 @@
 - [x] Replace the homepage visual design with modern courses, sliding kitchen highlights, live cooking and video sections.
 - [x] Verify the new homepage interactions and phone layout.
 - [x] Add a student-cooking video showcase.
-- [ ] Student video playback: waiting for the user's recordings or video links.
+- [x] Add both supplied media batches to the existing gallery and verify genuine video playback.
+- [x] Export an updated unchanged-design source ZIP with local media and a conversion manifest.
 - [x] Add an image-rich Courses mega menu and section scrolling effects; verify desktop and phone.
 - [x] Apply uploaded Pizza Hub logo, orange accents and browser icon; verify display.
 - [x] Confirm brand name and apply Bangladesh Chef Academy logo.
