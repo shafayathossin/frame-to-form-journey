@@ -10,6 +10,7 @@
 - [x] Add a student-cooking video showcase.
 - [x] Add both supplied media batches to the existing gallery and verify genuine video playback.
 - [x] Export an updated unchanged-design source ZIP with local media and a conversion manifest.
+- [ ] Add the third batch of 10 photos, verify enlargement, and refresh the portable conversion ZIP.
 - [x] Add an image-rich Courses mega menu and section scrolling effects; verify desktop and phone.
 - [x] Apply uploaded Pizza Hub logo, orange accents and browser icon; verify display.
 - [x] Confirm brand name and apply Bangladesh Chef Academy logo.

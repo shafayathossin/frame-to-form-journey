@@ -28,6 +28,16 @@ import media26 from "@/assets/student-media/IMG_0337-poster.jpg.asset.json";
 import media27 from "@/assets/student-media/IMG_0337.mp4.asset.json";
 import media28 from "@/assets/student-media/IMG_0341-poster.jpg.asset.json";
 import media29 from "@/assets/student-media/IMG_0341.mp4.asset.json";
+import photo0168 from "@/assets/student-media/IMG_0168.jpg.asset.json";
+import photo0169 from "@/assets/student-media/IMG_0169.jpg.asset.json";
+import photo0170 from "@/assets/student-media/IMG_0170.jpg.asset.json";
+import photo0126 from "@/assets/student-media/IMG_0126.jpg.asset.json";
+import photo0325 from "@/assets/student-media/IMG_0325.jpg.asset.json";
+import photo0327 from "@/assets/student-media/IMG_0327.jpg.asset.json";
+import photo0328 from "@/assets/student-media/IMG_0328.jpg.asset.json";
+import photo0330 from "@/assets/student-media/IMG_0330.jpg.asset.json";
+import photo0329 from "@/assets/student-media/IMG_0329.jpg.asset.json";
+import photo0333 from "@/assets/student-media/IMG_0333.jpg.asset.json";
 
 export type StudentMedia = { id: string; title: string; category: string; description: string; image: string; src?: string };
 export const studentCookingVideos: StudentMedia[] = [
@@ -53,4 +63,14 @@ export const studentPhotos: StudentMedia[] = [
   { id: "IMG_0262", title: "Chef-led classroom training", category: "Cooking", image: media11.url, description: "Bangladesh Chef Academy" },
   { id: "IMG_0263", title: "Chef-led classroom training", category: "Cooking", image: media12.url, description: "Bangladesh Chef Academy" },
   { id: "IMG_0326", title: "Chef-led classroom training", category: "Cooking", image: media25.url, description: "Bangladesh Chef Academy" },
+  { id: "IMG_0168", title: "Pizza presentation", category: "Plating", image: photo0168.url, description: "Chef presenting freshly prepared pizzas" },
+  { id: "IMG_0169", title: "At the pizza workstation", category: "Plating", image: photo0169.url, description: "Pizza presentation at the workstation" },
+  { id: "IMG_0170", title: "Freshly prepared pizza", category: "Plating", image: photo0170.url, description: "Chef with finished pizzas" },
+  { id: "IMG_0126", title: "Meet the chef", category: "Cooking", image: photo0126.url, description: "Chef in the academy kitchen" },
+  { id: "IMG_0325", title: "Learning together", category: "Cooking", image: photo0325.url, description: "Academy learners in a classroom session" },
+  { id: "IMG_0327", title: "Chef-led lesson", category: "Cooking", image: photo0327.url, description: "Classroom instruction beside the whiteboard" },
+  { id: "IMG_0328", title: "Classroom discussion", category: "Cooking", image: photo0328.url, description: "Learners taking part in a classroom session" },
+  { id: "IMG_0330", title: "Sharing kitchen knowledge", category: "Cooking", image: photo0330.url, description: "Chefs discussing a lesson at the whiteboard" },
+  { id: "IMG_0329", title: "Academy classroom", category: "Cooking", image: photo0329.url, description: "Students attending a chef-led lesson" },
+  { id: "IMG_0333", title: "Practical kitchen guidance", category: "Cooking", image: photo0333.url, description: "Chef discussing practical preparation with learners" },
 ];
