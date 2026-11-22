@@ -25,3 +25,8 @@
 - [x] Verify enrollment storage, photo privacy, and certificate checks on desktop and phone.
 - [x] Add hover animations and side-entry scrolling effects with reduced-motion support.
 - [x] Refresh the full website palette to match the orange, charcoal, and white academy logo.
+- [ ] Add 2.5-second kitchen slider autoplay with manual navigation and motion preferences.
+- [ ] Polish student registration without changing fields or submission behavior.
+- [ ] Add single-video viewport playback with native controls and preference safeguards.
+- [ ] Redesign certificate search and feedback without changing exact lookup logic.
+- [ ] Test all four targeted improvements on desktop and mobile.

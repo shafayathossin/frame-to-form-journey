@@ -1,10 +1,12 @@
 import type { CSSProperties } from "react";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import * as Dialog from "@radix-ui/react-dialog";
 import { createFileRoute } from "@tanstack/react-router";
 import { Button } from "@/components/ui/button";
-import { ArrowUpRight, ArrowRight, ArrowLeft, Menu, X, Quote, ChefHat, Clock3, Layers, Play, Radio, Plus, Minus, Check, ChevronDown } from "lucide-react";
+import { ArrowUpRight, ArrowRight, ArrowLeft, Menu, X, Quote, ChefHat, Clock3, Layers, Play, Radio, Plus, Minus, Check, ChevronDown, ShieldCheck, Search, LoaderCircle, Upload, UserRound, MapPin, FileCheck2, AlertCircle, Maximize2 } from "lucide-react";
 import useEmblaCarousel from "embla-carousel-react";
+import Autoplay from "embla-carousel-autoplay";
+import { allowAutomaticPlayback, kitchenAdvanceMs, mostVisibleVideo } from "@/lib/media-playback";
 import capturedCSS from "../styles/site.css?raw";
 import modernCSS from "../styles/home.css?raw";
 import brandLogo from "@/assets/bca-logo-transparent.png";
@@ -1093,11 +1095,25 @@ const kitchenHighlights = [
  { image:"/site-assets/f8809c62d87d447e.jpg",title:"Get a feel for the craft.",description:"Discover the patience, precision, and practice behind beautiful food." },
  { image:"/site-assets/57ed8d6773d17840.jpg",title:"Confidence comes with practice.",description:"Build your technique through hands-on cooking in a professional kitchen." },
 ];
+function useAutomaticMedia() {
+ const [allowed, setAllowed] = useState(false);
+ useEffect(() => {
+   const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+   const connection = (navigator as Navigator & { connection?: EventTarget & { saveData?: boolean } }).connection;
+   const sync = () => setAllowed(allowAutomaticPlayback(motion.matches, Boolean(connection?.saveData)));
+   sync(); motion.addEventListener('change', sync); connection?.addEventListener('change', sync);
+   return () => { motion.removeEventListener('change', sync); connection?.removeEventListener('change', sync); };
+ }, []);
+ return allowed;
+}
 function AcademyKitchen() {
- const [ref, api] = useEmblaCarousel({loop:true,align:"start"});
+ const allowed = useAutomaticMedia();
+ const autoplay = useRef(Autoplay({delay:kitchenAdvanceMs, playOnInit:false, stopOnMouseEnter:true, stopOnFocusIn:true, stopOnInteraction:false}));
+ const [ref, api] = useEmblaCarousel({loop:true,align:"start"}, [autoplay.current]);
+ useEffect(() => { if (!api) return; if (allowed) autoplay.current.play(); else autoplay.current.stop(); }, [api, allowed]);
  const [selected,setSelected] = useState(0);
  useEffect(() => { if (!api) return; const sync=()=>setSelected(api.selectedScrollSnap());sync();api.on("select",sync);return ()=>{api.off("select",sync);}; },[api]);
- return <section className="academy-section kitchen-section" id="student-life"><div className="academy-wrap"><div className="academy-section-heading"><div><span className="academy-kicker">Beyond the recipe</span><h2>A taste of<br /><em>life in our kitchen.</em></h2></div><p>A little teamwork. A lot of creativity.<br />This is where your skills take shape.</p></div><div className="kitchen-viewport" ref={ref}><div className="kitchen-track">{kitchenHighlights.map(item=><article className="kitchen-slide" key={item.title}><img src={item.image} alt={item.title} loading="lazy" /><h3>{item.title}</h3><p>{item.description}</p></article>)}</div></div><div className="slider-bottom"><span>0{selected+1} / 0{kitchenHighlights.length}</span><div className="slider-controls"><Button variant="ghost" size="icon" aria-label="Previous kitchen highlight" title="Previous highlight" onClick={()=>api?.scrollPrev()}><ArrowLeft /></Button><Button variant="ghost" size="icon" aria-label="Next kitchen highlight" title="Next highlight" onClick={()=>api?.scrollNext()}><ArrowRight /></Button></div></div></div></section>;
+ return <section className="academy-section kitchen-section" id="student-life"><div className="academy-wrap"><div className="academy-section-heading"><div><span className="academy-kicker">Beyond the recipe</span><h2>A taste of<br /><em>life in our kitchen.</em></h2></div><p>A little teamwork. A lot of creativity.<br />This is where your skills take shape.</p></div><div className="kitchen-viewport" ref={ref}><div className="kitchen-track">{kitchenHighlights.map(item=><article className="kitchen-slide" key={item.title}><img src={item.image} alt={item.title} loading="lazy" /><h3>{item.title}</h3><p>{item.description}</p></article>)}</div></div><div className="slider-bottom"><span>0{selected+1} / 0{kitchenHighlights.length}</span><div className="slider-controls"><Button variant="ghost" size="icon" aria-label="Previous kitchen highlight" title="Previous highlight" onClick={()=>api?.scrollPrev(!allowed)}><ArrowLeft /></Button><Button variant="ghost" size="icon" aria-label="Next kitchen highlight" title="Next highlight" onClick={()=>api?.scrollNext(!allowed)}><ArrowRight /></Button></div></div></div></section>;
 }
 function AcademyLive() {
  return <section className="academy-section live-section" id="training"><div className="academy-wrap"><div className="live-layout"><div className="live-image"><img src="/site-assets/bbf7e7b7b544e5aa.jpg" alt="Chef demonstrating ingredient preparation" loading="lazy" /><span className="live-label"><Radio /> Cooking, up close</span></div><div className="live-copy"><span className="academy-kicker">See the technique. Learn the craft.</span><h2>Cooking classes.<br /><em>Real-time inspiration.</em></h2><p>Explore chef-led demonstrations, practical techniques, and the details that make a dish. Ask the academy about live cooking classes and upcoming sessions.</p><div className="live-topics"><span>Knife skills</span><span>Perfect plating</span><span>Kitchen essentials</span></div><span className="live-status"><Clock3 /> Live session schedule to be announced</span><Button variant="academy" asChild><a href="#contact">Ask about cooking classes <ArrowUpRight /></a></Button></div></div><AcademyVideoGallery /></div></section>;
@@ -1176,11 +1192,54 @@ function AcademyVideoGallery() {
   const [category, setCategory] = useState('All');
   const [active, setActive] = useState<StudentMedia | null>(null);
   const [playError, setPlayError] = useState(false);
-  return <div id="student-videos" className="student-gallery">
+  const gallery = useRef<HTMLDivElement>(null);
+  const allowed = useAutomaticMedia();
+  useEffect(() => {
+    const videos = Array.from(gallery.current?.querySelectorAll<HTMLVideoElement>('.video-still video') ?? []);
+    const visibility = new Map<HTMLVideoElement, number>();
+    const manuallyPaused = new Set<HTMLVideoElement>();
+    let selected: HTMLVideoElement | null = null;
+    let switching = false;
+    const pause = (video: HTMLVideoElement) => { switching = true; video.pause(); switching = false; };
+    const sync = () => {
+      const next = !active && !document.hidden && allowed ? mostVisibleVideo(visibility) : null;
+      if (selected !== next) {
+        for (const video of videos) if (video !== next) pause(video);
+        selected = next;
+        if (next && !manuallyPaused.has(next)) {
+          next.muted = true;
+          void next.play().catch(() => { /* Native controls remain available if autoplay is blocked. */ });
+        }
+      }
+    };
+    const observer = new IntersectionObserver(entries => {
+      for (const entry of entries) {
+        const video = entry.target as HTMLVideoElement;
+        visibility.set(video, entry.intersectionRatio);
+        if (entry.intersectionRatio < 0.5) { pause(video); manuallyPaused.delete(video); }
+      }
+      sync();
+    }, {threshold:[0, 0.25, 0.5, 0.75, 1]});
+    const onPlay = (event: Event) => {
+      const target = event.currentTarget as HTMLVideoElement;
+      for (const video of videos) if (video !== target) pause(video);
+      manuallyPaused.delete(target); selected = target;
+    };
+    const onPause = (event: Event) => {
+      if (!switching && selected === event.currentTarget) manuallyPaused.add(event.currentTarget as HTMLVideoElement);
+    };
+    for (const video of videos) { observer.observe(video); video.addEventListener('play', onPlay); video.addEventListener('pause', onPause); }
+    document.addEventListener('visibilitychange', sync);
+    return () => {
+      observer.disconnect(); document.removeEventListener('visibilitychange', sync);
+      for (const video of videos) { video.removeEventListener('play', onPlay); video.removeEventListener('pause', onPause); pause(video); }
+    };
+  }, [category, allowed, active]);
+  return <div id="student-videos" className="student-gallery" ref={gallery}>
     <div className="video-heading"><div><span className="academy-kicker">Students in action</span><h3>From our students’ kitchens.</h3></div><span>{studentCookingVideos.length} videos · {studentPhotos.length} photos</span></div>
     <div className="video-filters" role="group" aria-label="Filter student videos">{['All', 'Cooking', 'Plating', 'Baking'].map(item => <Button key={item} variant="ghost" aria-pressed={category === item} onClick={() => setCategory(item)}>{item}</Button>)}</div>
-    <div className="video-grid">{[...studentCookingVideos, ...studentPhotos].filter(item => category === 'All' || item.category === category).map(video => <article key={video.id}><div className="video-still"><img src={video.image} alt={video.description} loading="lazy" /><Button variant="academy" size="icon" className="video-play" aria-label={video.src ? `Play ${video.title}` : `View ${video.title} ${video.id}`} title={video.src ? `Play ${video.title}` : 'View photo'} onClick={() => { setPlayError(false); setActive(video); }}>{video.src ? <Play /> : <Plus />}</Button><span>{video.src ? 'Video' : 'Photo'}</span></div><h4>{video.title}</h4><p>{video.category} · {video.description}</p></article>)}</div>
-    <Dialog.Root open={Boolean(active)} onOpenChange={open => { if (!open) setActive(null); }}><Dialog.Portal><Dialog.Overlay className="video-overlay" /><Dialog.Content className="video-dialog" aria-describedby="video-description"><Dialog.Title>{active?.title}</Dialog.Title><Dialog.Description id="video-description">{active?.description}</Dialog.Description><Dialog.Close asChild><Button variant="ghost" size="icon" className="video-close" aria-label={active?.src ? 'Close video' : 'Close photo'}><X /></Button></Dialog.Close>{active?.src ? <video key={active.src} controls autoPlay playsInline preload="metadata" poster={active.image} onError={() => setPlayError(true)} src={active.src} aria-label={active.title} /> : active && <img className="student-photo-full" src={active.image} alt={active.title} />}{playError && <p role="alert">This recording is unavailable right now. Please try again later.</p>}</Dialog.Content></Dialog.Portal></Dialog.Root>
+    <div className="video-grid">{[...studentCookingVideos, ...studentPhotos].filter(item => category === 'All' || item.category === category).map(video => <article key={video.id}><div className="video-still">{video.src ? <video src={video.src} poster={video.image} controls muted playsInline preload="none" aria-label={video.title} /> : <img src={video.image} alt={video.description} loading="lazy" />}<Button variant="academy" size="icon" className={video.src ? "video-expand" : "video-play"} aria-label={video.src ? `Open ${video.title}` : `View ${video.title} ${video.id}`} title={video.src ? 'Open full video' : 'View photo'} onClick={() => { setPlayError(false); setActive(video); }}>{video.src ? <Maximize2 /> : <Plus />}</Button><span>{video.src ? 'Video' : 'Photo'}</span></div><h4>{video.title}</h4><p>{video.category} · {video.description}</p></article>)}</div>
+    <Dialog.Root open={Boolean(active)} onOpenChange={open => { if (!open) setActive(null); }}><Dialog.Portal><Dialog.Overlay className="video-overlay" /><Dialog.Content className="video-dialog" aria-describedby="video-description"><Dialog.Title>{active?.title}</Dialog.Title><Dialog.Description id="video-description">{active?.description}</Dialog.Description><Dialog.Close asChild><Button variant="ghost" size="icon" className="video-close" aria-label={active?.src ? 'Close video' : 'Close photo'}><X /></Button></Dialog.Close>{active?.src ? <video key={active.src} controls autoPlay={allowed} muted playsInline preload="metadata" poster={active.image} onError={() => setPlayError(true)} src={active.src} aria-label={active.title} /> : active && <img className="student-photo-full" src={active.image} alt={active.title} />}{playError && <p role="alert">This recording is unavailable right now. Please try again later.</p>}</Dialog.Content></Dialog.Portal></Dialog.Root>
   </div>;
 }
 
@@ -1208,12 +1267,19 @@ function AcademyRegistration({ course, close }: { course: string | null; close: 
     catch(e){setError(e instanceof Error ? e.message : 'Registration could not be saved. Please try again.');}
     finally{setBusy(false);}
   }
-  return <Dialog.Root open={course!==null} onOpenChange={open=>{if(!open && !busy)close();}}><Dialog.Portal><Dialog.Overlay className="video-overlay" /><Dialog.Content className="video-dialog registration-dialog" onEscapeKeyDown={event=>{if(busy)event.preventDefault();}} onPointerDownOutside={event=>{if(busy)event.preventDefault();}}><Dialog.Title>Student registration</Dialog.Title><Dialog.Description>Bangladesh Chef Academy · Course enrollment</Dialog.Description><Dialog.Close asChild><Button variant="ghost" size="icon" className="video-close" aria-label="Close registration" disabled={busy}><X /></Button></Dialog.Close>{reference ? <div className="inquiry-success" role="status"><Check size={32} /><h3>Registration received</h3><p>Your details and photo have been saved privately for academy review.</p><p>Reference: <span className="registration-reference">{reference}</span></p><Button variant="academy" onClick={close}>Done <Check /></Button></div> : <form noValidate onSubmit={send}><fieldset disabled={busy}><div className="inquiry-fields">
-    {[{id:'name',label:'Full name',type:'text',max:100,auto:'name'},{id:'phone',label:'Phone number',type:'tel',max:20,auto:'tel'},{id:'email',label:'Email address',type:'email',max:255,auto:'email'},{id:'location',label:'City / location',type:'text',max:150,auto:'address-level2'},{id:'passport_number',label:'Passport number',type:'text',max:30,auto:'off'},{id:'nid_number',label:'NID number',type:'text',max:30,auto:'off'}].map(field=><div key={field.id}><label htmlFor={'reg-'+field.id}>{field.label} *</label><input id={'reg-'+field.id} name={field.id} type={field.type} maxLength={field.max} autoComplete={field.auto} required aria-invalid={Boolean(errors[field.id])} aria-describedby={errors[field.id]?'reg-error-'+field.id:undefined} />{errors[field.id]&&<small className="inquiry-error" id={'reg-error-'+field.id}>{errors[field.id]}</small>}</div>)}
-    <div className="inquiry-wide"><label htmlFor="reg-course">Course selection *</label><select id="reg-course" name="course" defaultValue={course || ''} required aria-invalid={Boolean(errors['course'])}><option value="">Select your course</option>{courseCatalog.map(item=><option value={item.id} key={item.id}>{item.name} — {formatCourseFee(item.fee)}</option>)}</select>{errors['course']&&<small className="inquiry-error">{errors['course']}</small>}</div>
-    <div className="inquiry-wide"><label htmlFor="reg-address">Full address *</label><textarea id="reg-address" name="address" maxLength={500} rows={3} autoComplete="street-address" required aria-invalid={Boolean(errors['address'])} />{errors['address']&&<small className="inquiry-error">{errors['address']}</small>}</div>
-    <div className="inquiry-wide"><label htmlFor="reg-photo">Student photo *</label><input id="reg-photo" name="photo" type="file" accept="image/jpeg,image/png,image/webp" required aria-describedby="reg-photo-note" onChange={event=>{const file=event.target.files?.[0];setPreview(file && !photoIssue(file)?URL.createObjectURL(file):'');}} /><small id="reg-photo-note">JPG, PNG, or WebP · Maximum 5 MB</small>{preview&&<img className="registration-preview" src={preview} alt="Selected student photo" />}{errors['photo']&&<small className="inquiry-error">{errors['photo']}</small>}</div>
-    </div><div hidden aria-hidden="true"><label htmlFor="reg-website">Website</label><input id="reg-website" name="website" defaultValue="" tabIndex={-1} autoComplete="off" /></div><p className="registration-privacy">Your contact details, identity numbers, and photo are private and available only to academy management. Submission is an application, not confirmation of admission.</p>{error&&<p role="alert" className="inquiry-error">{error}</p>}<Button type="submit" variant="academy" disabled={busy}>{busy?'Submitting registration…':'Submit registration'} <ArrowUpRight /></Button></fieldset></form>}</Dialog.Content></Dialog.Portal></Dialog.Root>;
+  const fields = [{id:'name',label:'Full name',type:'text',max:100,auto:'name'},{id:'phone',label:'Phone number',type:'tel',max:20,auto:'tel'},{id:'email',label:'Email address',type:'email',max:255,auto:'email'},{id:'location',label:'City / location',type:'text',max:150,auto:'address-level2'},{id:'passport_number',label:'Passport number',type:'text',max:30,auto:'off'},{id:'nid_number',label:'NID number',type:'text',max:30,auto:'off'}];
+  const renderField = (field: typeof fields[number]) => <div key={field.id}><label htmlFor={'reg-'+field.id}>{field.label} <span aria-hidden="true">*</span></label><input id={'reg-'+field.id} name={field.id} type={field.type} maxLength={field.max} autoComplete={field.auto} required aria-invalid={Boolean(errors[field.id])} aria-describedby={errors[field.id]?'reg-error-'+field.id:undefined} />{errors[field.id]&&<small className="inquiry-error" id={'reg-error-'+field.id}>{errors[field.id]}</small>}</div>;
+  return <Dialog.Root open={course!==null} onOpenChange={open=>{if(!open && !busy)close();}}><Dialog.Portal><Dialog.Overlay className="video-overlay" /><Dialog.Content className="video-dialog registration-dialog" onEscapeKeyDown={event=>{if(busy)event.preventDefault();}} onPointerDownOutside={event=>{if(busy)event.preventDefault();}}>
+    <header className="registration-heading"><span className="form-emblem"><ChefHat aria-hidden="true" /></span><div><span className="form-eyebrow">Bangladesh Chef Academy</span><Dialog.Title>Student registration</Dialog.Title><Dialog.Description>Course enrollment</Dialog.Description></div></header>
+    <Dialog.Close asChild><Button variant="ghost" size="icon" className="video-close" aria-label="Close registration" disabled={busy}><X /></Button></Dialog.Close>
+    {reference ? <div className="inquiry-success" role="status"><Check size={32} /><h3>Registration received</h3><p>Your details and photo have been saved privately for academy review.</p><p>Reference: <span className="registration-reference">{reference}</span></p><Button variant="academy" onClick={close}>Done <Check /></Button></div> : <form noValidate onSubmit={send} aria-busy={busy}><fieldset disabled={busy}>
+      <fieldset className="registration-group"><legend><UserRound aria-hidden="true" /> Personal &amp; contact details</legend><div className="inquiry-fields">{fields.slice(0,3).map(renderField)}</div></fieldset>
+      <fieldset className="registration-group"><legend><FileCheck2 aria-hidden="true" /> Identity &amp; course</legend><div className="inquiry-fields">{fields.slice(4).map(renderField)}<div className="inquiry-wide"><label htmlFor="reg-course">Course selection *</label><select id="reg-course" name="course" defaultValue={course || ''} required aria-invalid={Boolean(errors['course'])} aria-describedby={errors['course']?'reg-error-course':undefined}><option value="">Select your course</option>{courseCatalog.map(item=><option value={item.id} key={item.id}>{item.name} — {formatCourseFee(item.fee)}</option>)}</select>{errors['course']&&<small className="inquiry-error" id="reg-error-course">{errors['course']}</small>}</div></div></fieldset>
+      <fieldset className="registration-group"><legend><MapPin aria-hidden="true" /> Location &amp; address</legend><div className="inquiry-fields">{fields.slice(3,4).map(renderField)}<div className="inquiry-wide"><label htmlFor="reg-address">Full address *</label><textarea id="reg-address" name="address" maxLength={500} rows={3} autoComplete="street-address" required aria-invalid={Boolean(errors['address'])} aria-describedby={errors['address']?'reg-error-address':undefined} />{errors['address']&&<small className="inquiry-error" id="reg-error-address">{errors['address']}</small>}</div></div></fieldset>
+      <fieldset className="registration-group"><legend><Upload aria-hidden="true" /> Student photo</legend><div className="inquiry-fields"><div className="inquiry-wide registration-upload"><label htmlFor="reg-photo">Student photo *</label><input id="reg-photo" name="photo" type="file" accept="image/jpeg,image/png,image/webp" required aria-invalid={Boolean(errors['photo'])} aria-describedby={'reg-photo-note'+(errors['photo']?' reg-error-photo':'')} onChange={event=>{const file=event.target.files?.[0];setPreview(file && !photoIssue(file)?URL.createObjectURL(file):'');}} /><small id="reg-photo-note">JPG, PNG, or WebP · Maximum 5 MB</small>{preview&&<img className="registration-preview" src={preview} alt="Selected student photo" />}{errors['photo']&&<small className="inquiry-error" id="reg-error-photo">{errors['photo']}</small>}</div></div></fieldset>
+      <div hidden aria-hidden="true"><label htmlFor="reg-website">Website</label><input id="reg-website" name="website" defaultValue="" tabIndex={-1} autoComplete="off" /></div>
+      <div className="registration-submit"><p className="registration-privacy"><ShieldCheck aria-hidden="true" /><span>Your contact details, identity numbers, and photo are private and available only to academy management. Submission is an application, not confirmation of admission.</span></p>{error&&<p role="alert" className="inquiry-error">{error}</p>}<Button type="submit" variant="academy" disabled={busy}>{busy?<LoaderCircle className="media-spinner" />:<ArrowUpRight />}{busy?'Submitting registration…':'Submit registration'}</Button></div>
+    </fieldset></form>}</Dialog.Content></Dialog.Portal></Dialog.Root>;
 }
 function AcademyCertificateVerification() {
  const verify=useServerFn(verifyCertificate);
@@ -1222,8 +1288,10 @@ function AcademyCertificateVerification() {
  async function check(event:React.FormEvent<HTMLFormElement>){
   event.preventDefault();if(busy)return;
   const form=event.currentTarget;const parsed=certificateLookupSchema.safeParse({number:new FormData(form).get('number')});setResult(null);setError('');
-  if(!parsed.success){setError(parsed.error.issues[0]?.message || 'Enter your certificate number.');return;}
+  if(!parsed.success){setError(parsed.error.issues[0]?.message || 'Enter your certificate number.');form.querySelector<HTMLInputElement>('input')?.focus();return;}
   setBusy(true);try{setResult(await verify({data:parsed.data}));}catch(e){setError(e instanceof Error?e.message:'Verification unavailable. Please try again.');}finally{setBusy(false);}
  }
- return <section id="certificates" className="academy-section certificate-section"><div className="academy-wrap certificate-layout"><div><span className="academy-kicker">Academy credentials</span><h2>Certificate<br /><em>verification.</em></h2><p>Check a Bangladesh Chef Academy certificate using its complete certificate number.</p></div><div className="certificate-tool"><form onSubmit={check} noValidate><label htmlFor="certificate-number">Certificate number</label><div className="certificate-search"><input id="certificate-number" name="number" maxLength={64} required autoComplete="off" onChange={()=>{setResult(null);setError('');}} /><Button type="submit" variant="academy" disabled={busy}>{busy?'Checking…':'Verify'} <Check /></Button></div></form>{error&&<p role="alert" className="inquiry-error">{error}</p>}{result&&<div className="certificate-result" role="status">{result.record ? <><h3>{result.record.status==='valid'?'Certificate verified':'Certificate revoked'}</h3><dl><dt>Student</dt><dd>{result.record.student_name}</dd><dt>Course</dt><dd>{courseCatalog.find(c=>c.id===result.record?.course)?.name || result.record.course}</dd><dt>Certificate number</dt><dd>{result.record.certificate_number}</dd><dt>Issue date</dt><dd>{result.record.issued_on}</dd><dt>Status</dt><dd>{result.record.status}</dd></dl></> : <><h3>No matching certificate</h3><p>Check the full number or contact the academy if your certificate has not yet been added.</p></>}</div>}</div></div></section>;
+ return <section id="certificates" className="academy-section certificate-section"><div className="academy-wrap certificate-layout"><div><span className="certificate-emblem"><ShieldCheck aria-hidden="true" /></span><span className="academy-kicker">Academy credentials</span><h2>Certificate<br /><em>verification.</em></h2><p>Check a Bangladesh Chef Academy certificate using its complete certificate number.</p></div>
+ <div className="certificate-tool"><div className="certificate-tool-heading"><FileCheck2 aria-hidden="true" /><div><h3>Verify a credential</h3><p>Bangladesh Chef Academy</p></div></div><form onSubmit={check} noValidate aria-busy={busy}><label htmlFor="certificate-number">Certificate number</label><div className="certificate-search"><div className="certificate-input"><Search aria-hidden="true" /><input id="certificate-number" name="number" maxLength={64} required autoComplete="off" disabled={busy} aria-invalid={Boolean(error)} aria-describedby={error?'certificate-error':'certificate-hint'} onChange={()=>{setResult(null);setError('');}} /></div><Button type="submit" variant="academy" disabled={busy}>{busy?<LoaderCircle className="media-spinner" />:<Search />}{busy?'Checking…':'Verify'}</Button></div><p id="certificate-hint" className="certificate-hint">Enter the full number printed on your certificate.</p></form>
+ <div className="certificate-feedback" aria-live="polite" aria-atomic="true">{busy ? <div className="certificate-state" role="status"><LoaderCircle className="media-spinner" /><div><h3>Checking certificate</h3><p>Confirming the academy’s issued record…</p></div></div> : error ? <div className="certificate-state certificate-state-error" role="alert" id="certificate-error"><AlertCircle /><div><h3>Unable to verify</h3><p>{error}</p></div></div> : result ? <div className="certificate-result" role="status">{result.record ? <><div className={'certificate-status '+(result.record.status==='valid'?'':'certificate-status-revoked')}>{result.record.status==='valid'?<ShieldCheck />:<AlertCircle />}<h3>{result.record.status==='valid'?'Certificate verified':'Certificate revoked'}</h3></div><dl><dt>Student</dt><dd>{result.record.student_name}</dd><dt>Course</dt><dd>{courseCatalog.find(c=>c.id===result.record?.course)?.name || result.record.course}</dd><dt>Certificate number</dt><dd>{result.record.certificate_number}</dd><dt>Issue date</dt><dd>{result.record.issued_on}</dd><dt>Status</dt><dd>{result.record.status}</dd></dl></> : <div className="certificate-state"><Search /><div><h3>No matching certificate</h3><p>Check the full number or contact the academy if your certificate has not yet been added.</p></div></div>}</div> : <div className="certificate-state"><ShieldCheck /><div><h3>Ready to verify</h3><p>Official academy records. Exact certificate match.</p></div></div>}</div></div></div></section>;
 }
