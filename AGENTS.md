@@ -35,6 +35,7 @@ use the editor.
 - Validate inquiries with a shared schema and save through a write-only server function; contact details stay private in Cloud management.
 - Populate video playback only with genuine supplied student recordings; unavailable entries must not simulate playback.
 - Keep supplied gallery media in a browser-safe catalog with CDN pointers, browser-compatible MP4s, and separate posters; this keeps future additions and portable exports straightforward.
+- Use Embla Autoplay for kitchen timing and a gallery-scoped visibility coordinator for single-video playback; shared motion/data preferences prevent unsolicited playback for opted-out visitors.
 - Keep public academy course and schedule data in a browser-safe shared catalog, with homepage markup in its route; shared values keep fees and course dialogs consistent and testable.
 - Save registrations through a validated write-only server function with private photo storage; identity and contact fields must never enter certificate results.
 - Verify certificates by exact number in a rate-limited server function and return only certificate fields; academy staff maintain issued records in Cloud, never on anonymous public endpoints.
