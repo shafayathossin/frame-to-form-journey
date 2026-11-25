@@ -1190,11 +1190,11 @@ function AcademyInquiryForm() {
 
 function AcademyVideoGallery() {
   const [category, setCategory] = useState('All');
-  const [photoIds, setPhotoIds] = useState<string[]>(studentPhotos.map(item=>item.id));
-  const [videoIds, setVideoIds] = useState<string[]>(studentCookingVideos.map(item=>item.id));
+  const [photoIds, setPhotoIds] = useState<string[]>(["IMG_0158","IMG_0160","IMG_0165","IMG_0263","IMG_0326","IMG_0168","IMG_0126","IMG_0325","IMG_0327","IMG_0328","IMG_0330","IMG_0329","IMG_0333"]);
+  const [videoIds, setVideoIds] = useState<string[]>(["IMG_0161","IMG_0306","IMG_0308","IMG_0320","IMG_0321","IMG_0337","IMG_0341"]);
   const [choosing,setChoosing] = useState(false);
-  useEffect(()=>{try{const saved=localStorage.getItem('academy-gallery-selection');if(saved){const value=JSON.parse(saved);if(Array.isArray(value.photos))setPhotoIds(value.photos);if(Array.isArray(value.videos))setVideoIds(value.videos);}}catch{/* keep defaults */}},[]);
-  const toggleMedia=(id:string,kind:'photos'|'videos')=>{const next=(kind==='photos'?photoIds:videoIds).includes(id)?(kind==='photos'?photoIds:videoIds).filter(x=>x!==id):[...(kind==='photos'?photoIds:videoIds),id];const photos=kind==='photos'?next:photoIds;const videos=kind==='videos'?next:videoIds;setPhotoIds(photos);setVideoIds(videos);try{localStorage.setItem('academy-gallery-selection',JSON.stringify({photos,videos}));}catch{/* browser storage unavailable */}};
+  useEffect(()=>{try{const saved=localStorage.getItem('academy-gallery-selection-v2');if(saved){const value=JSON.parse(saved);if(Array.isArray(value.photos))setPhotoIds(value.photos);if(Array.isArray(value.videos))setVideoIds(value.videos);}}catch{/* keep defaults */}},[]);
+  const toggleMedia=(id:string,kind:'photos'|'videos')=>{const next=(kind==='photos'?photoIds:videoIds).includes(id)?(kind==='photos'?photoIds:videoIds).filter(x=>x!==id):[...(kind==='photos'?photoIds:videoIds),id];const photos=kind==='photos'?next:photoIds;const videos=kind==='videos'?next:videoIds;setPhotoIds(photos);setVideoIds(videos);try{localStorage.setItem('academy-gallery-selection-v2',JSON.stringify({photos,videos}));}catch{/* browser storage unavailable */}};
   const [active, setActive] = useState<StudentMedia | null>(null);
   const [playError, setPlayError] = useState(false);
   const gallery = useRef<HTMLDivElement>(null);
