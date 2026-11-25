@@ -324,3 +324,21 @@
 .course-includes .course-support > div:last-child p + p { margin-top:12px; }
 @media(max-width:950px) { .course-includes .course-benefits { grid-template-columns:repeat(2,minmax(0,1fr)); } }
 @media(max-width:650px) { .academy-home .academy-brand-banner + .academy-facts { margin-top:16px; } .course-includes .course-benefits,.course-includes .course-support { grid-template-columns:1fr; } .course-includes .course-benefits li { padding:14px; min-height:60px; } }
+
+/* Certificate verification reference layout, using academy brand tokens. */
+.certificate-reference-layout { display:grid; grid-template-columns:minmax(0,1fr); gap:32px; align-items:stretch; }
+.certificate-reference-hero { position:relative; padding:clamp(28px,5vw,64px); background:var(--academy-ink); color:var(--academy-on-dark); border-radius:12px; padding-right:clamp(110px,24vw,300px); }
+.certificate-reference-hero h2,.certificate-reference-hero h2 em,.certificate-reference-hero p { color:var(--academy-on-dark); }
+.certificate-reference-hero .academy-kicker { color:var(--academy-lime); }
+.certificate-reference-hero .certificate-emblem { position:absolute; right:clamp(20px,5vw,64px); top:50%; transform:translateY(-50%); width:clamp(72px,13vw,150px); height:clamp(72px,13vw,150px); border-radius:50%; background:transparent; color:var(--academy-lime); border-color:var(--academy-inverse-line); }
+.certificate-reference-hero .certificate-emblem svg { width:42%; height:42%; }
+.certificate-steps { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:18px; }
+.certificate-steps article { background:var(--academy-paper); border:1px solid var(--academy-line); border-radius:12px; padding:24px; text-align:center; box-shadow:var(--academy-shadow); }
+.certificate-steps article>span { display:grid; place-items:center; margin:0 auto 12px; width:32px; height:32px; border-radius:50%; background:var(--academy-leaf); color:var(--academy-on-dark); font-weight:700; }
+.certificate-steps h3 { font-size:16px; font-weight:700; }
+.certificate-steps p { font-size:13px; line-height:1.7; margin-top:8px; color:var(--academy-subtle); }
+.certificate-reference-layout .certificate-tool { width:100%; max-width:620px; justify-self:center; border-radius:14px; }
+.certificate-reference-layout .certificate-tool fieldset { min-width:0; }
+.certificate-reference-layout .certificate-tool button[type=submit] { width:100%; min-height:48px; }
+.certificate-reference-layout .certificate-result + .certificate-result { margin-top:24px; padding-top:24px; border-top:1px solid var(--academy-line); }
+@media(max-width:650px) { .certificate-reference-layout { gap:20px; } .certificate-reference-hero { padding:24px; } .certificate-reference-hero .certificate-emblem { position:static; transform:none; width:56px; height:56px; margin-bottom:16px; } .certificate-steps { grid-template-columns:1fr; gap:10px; } .certificate-steps article { padding:18px; } }
