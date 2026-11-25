@@ -342,3 +342,19 @@
 .certificate-reference-layout .certificate-tool button[type=submit] { width:100%; min-height:48px; }
 .certificate-reference-layout .certificate-result + .certificate-result { margin-top:24px; padding-top:24px; border-top:1px solid var(--academy-line); }
 @media(max-width:650px) { .certificate-reference-layout { gap:20px; } .certificate-reference-hero { padding:24px; } .certificate-reference-hero .certificate-emblem { position:static; transform:none; width:56px; height:56px; margin-bottom:16px; } .certificate-steps { grid-template-columns:1fr; gap:10px; } .certificate-steps article { padding:18px; } }
+
+/* Refined culinary academy credential experience. */
+.certificate-reference-layout { grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:24px 48px; align-items:start; }
+.certificate-reference-hero { grid-column:1; grid-row:1; background:transparent; color:var(--academy-ink); padding:24px 0 0; border-radius:0; }
+.certificate-reference-hero .certificate-emblem { position:static; transform:none; width:64px; height:64px; border-radius:18px; background:var(--academy-tint); color:var(--academy-leaf); border-color:var(--academy-line); margin-bottom:24px; }
+.certificate-reference-hero .academy-kicker { color:var(--academy-leaf); }
+.certificate-reference-hero h2 { color:var(--academy-ink); font-size:clamp(30px,3.4vw,48px); line-height:1.15; }
+.certificate-reference-hero h2 em { color:var(--academy-leaf); font-size:inherit; }
+.certificate-reference-hero p { color:var(--academy-subtle); max-width:440px; line-height:1.8; margin-top:20px; }
+.certificate-reference-layout .certificate-tool { grid-column:2; grid-row:1 / span 2; max-width:none; padding:clamp(22px,3vw,40px); border-radius:20px; border:1px solid var(--academy-line); background:var(--academy-paper); }
+.certificate-steps { grid-column:1; grid-row:2; grid-template-columns:1fr; gap:0; }
+.certificate-steps article { display:grid; grid-template-columns:36px 1fr; column-gap:14px; text-align:left; padding:16px 0; border:0; border-bottom:1px solid var(--academy-line); border-radius:0; background:transparent; box-shadow:none; }
+.certificate-steps article>span { grid-row:1 / span 2; margin:0; background:var(--academy-tint); color:var(--academy-leaf); }
+.certificate-steps p { grid-column:2; margin-top:4px; }
+.certificate-reference-layout .certificate-tool button[type=submit] { border-radius:10px; min-height:52px; }
+@media(max-width:800px) { .certificate-reference-layout { grid-template-columns:1fr; gap:24px; } .certificate-reference-hero,.certificate-reference-layout .certificate-tool,.certificate-steps { grid-column:1; grid-row:auto; } .certificate-reference-hero { padding-top:0; } .certificate-reference-layout .certificate-tool { grid-row:2; } .certificate-steps { grid-row:3; } }
