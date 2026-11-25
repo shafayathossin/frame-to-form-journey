@@ -368,3 +368,17 @@
 .student-media-row .video-still:has(video) .video-expand { z-index:2; }
 @media(max-width:1000px) { .student-media-row:has(.video-still video) .video-grid { grid-template-columns:repeat(3,minmax(0,1fr)); gap:16px; } }
 @media(max-width:650px) { .student-media-row:has(.video-still video) .video-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; } }
+
+/* Independent single-line student media carousels. */
+.student-gallery { min-width:0; max-width:100%; }
+.student-media-row { min-width:0; margin-top:28px; }
+.student-row-heading { display:flex; align-items:center; justify-content:space-between; gap:16px; margin-bottom:16px; }
+.student-row-heading h4 { font-weight:700; font-size:17px; }
+.student-row-arrows { display:flex; gap:8px; }
+.student-row-arrows button { display:grid; place-items:center; width:40px; height:40px; border:1px solid var(--academy-line); border-radius:50%; background:var(--academy-paper); color:var(--academy-ink); font-size:20px; cursor:pointer; }
+.student-row-arrows button:hover { background:var(--academy-leaf); color:var(--academy-on-dark); }
+.student-media-row .video-grid,.student-media-row:has(.video-still video) .video-grid { display:flex; flex-wrap:nowrap; gap:20px; overflow-x:auto; overflow-y:hidden; scroll-snap-type:x mandatory; padding:0 0 12px; max-width:100%; scrollbar-width:thin; overscroll-behavior-inline:contain; }
+.student-media-row .video-grid>article { flex:0 0 calc((100% - 40px)/3); min-width:0; scroll-snap-align:start; }
+.student-media-row:has(.video-still video) .video-grid>article { flex:0 0 calc((100% - 80px)/5); }
+@media(max-width:950px) { .student-media-row .video-grid>article { flex-basis:calc((100% - 20px)/2); } .student-media-row:has(.video-still video) .video-grid>article { flex-basis:calc((100% - 40px)/3); } }
+@media(max-width:650px) { .student-media-row .video-grid,.student-media-row:has(.video-still video) .video-grid { gap:12px; } .student-media-row .video-grid>article { flex-basis:82%; } .student-media-row:has(.video-still video) .video-grid>article { flex-basis:44%; } }
