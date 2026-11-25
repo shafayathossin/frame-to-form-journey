@@ -382,3 +382,9 @@
 .student-media-row:has(.video-still video) .video-grid>article { flex:0 0 calc((100% - 80px)/5); }
 @media(max-width:950px) { .student-media-row .video-grid>article { flex-basis:calc((100% - 20px)/2); } .student-media-row:has(.video-still video) .video-grid>article { flex-basis:calc((100% - 40px)/3); } }
 @media(max-width:650px) { .student-media-row .video-grid,.student-media-row:has(.video-still video) .video-grid { gap:12px; } .student-media-row .video-grid>article { flex-basis:82%; } .student-media-row:has(.video-still video) .video-grid>article { flex-basis:44%; } }
+
+/* Balanced gallery pages: three cards per row on desktop, two on tablet/mobile. */
+.student-media-row:has(.video-still video) .video-grid>article { flex-basis:calc((100% - 40px)/3); }
+.student-media-row:has(.video-still video) .video-still { max-width:280px; margin-inline:auto; }
+@media(max-width:950px) { .student-media-row:has(.video-still video) .video-grid>article { flex-basis:calc((100% - 20px)/2); } }
+@media(max-width:650px) { .student-media-row .video-grid>article,.student-media-row:has(.video-still video) .video-grid>article { flex-basis:calc((100% - 12px)/2); } }
