@@ -1,6 +1,6 @@
 import { createServerFn } from '@tanstack/react-start';
 import { getRequestHeader } from '@tanstack/react-start/server';
-import { registrationSchema, certificateLookupSchema, photoIssue } from './student-services';
+import { registrationSchema, certificateLookupSchema, studentCertificateLookupSchema, photoIssue } from './student-services';
 
 export const submitRegistration = createServerFn({method:'POST'})
  .inputValidator((input: unknown) => {
@@ -42,4 +42,18 @@ export const verifyCertificate = createServerFn({method:'POST'})
   const {data:record,error}=await supabaseAdmin.from('academy_certificates').select('certificate_number,student_name,course,issued_on,status').eq('certificate_number',data.number).maybeSingle();
   if(error)throw new Error('Certificate verification is unavailable. Please try again.');
   return {record};
+ });
+
+export const verifyStudentCertificate = createServerFn({method:'POST'})
+ .inputValidator((input:unknown)=>studentCertificateLookupSchema.parse(input))
+ .handler(async ({data})=>{
+  const {supabaseAdmin}=await import('@/integrations/supabase/client.server');
+  const ip=getRequestHeader('cf-connecting-ip') || getRequestHeader('x-forwarded-for') || 'unknown';
+  const digest=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(ip));
+  const key='student-certificate:'+Array.from(new Uint8Array(digest),b=>b.toString(16).padStart(2,'0')).join('');
+  const {data:allowed,error:limitError}=await supabaseAdmin.rpc('consume_form_request',{p_key:key,p_limit:10});
+  if(limitError || !allowed)throw new Error('Please wait before checking another certificate.');
+  const {data:records,error}=await supabaseAdmin.rpc('lookup_student_certificates',{p_name:data.name,p_document:data.document,p_identity:data.identity,p_phone:data.phone});
+  if(error)throw new Error('Certificate verification is unavailable. Please try again.');
+  return {records:records ?? []};
  });
