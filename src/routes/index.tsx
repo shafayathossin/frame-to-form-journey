@@ -1190,8 +1190,8 @@ function AcademyInquiryForm() {
 
 function AcademyVideoGallery() {
   const [category, setCategory] = useState('All');
-  const photoIds = ["IMG_0158","IMG_0160","IMG_0165","IMG_0263","IMG_0326","IMG_0168","IMG_0126","IMG_0325","IMG_0327","IMG_0328","IMG_0330","IMG_0329","IMG_0333"];
-  const videoIds = ["IMG_0161","IMG_0306","IMG_0308","IMG_0320","IMG_0321","IMG_0337","IMG_0341"];
+  const photoIds = ["IMG_0158","IMG_0160","IMG_0165","IMG_0263","IMG_0326","IMG_0168","IMG_0126","IMG_0325","IMG_0327","IMG_0328","IMG_0330","IMG_0329"];
+  const videoIds = ["IMG_0161","IMG_0306","IMG_0308","IMG_0320","IMG_0321","IMG_0337"];
   const [active, setActive] = useState<StudentMedia | null>(null);
   const [playError, setPlayError] = useState(false);
   const gallery = useRef<HTMLDivElement>(null);
