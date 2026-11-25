@@ -16,6 +16,7 @@ export type Database = {
     Tables: {
       academy_certificates: {
         Row: {
+          student_registration_id: string | null
           certificate_number: string
           course: string
           created_at: string
@@ -25,6 +26,7 @@ export type Database = {
           student_name: string
         }
         Insert: {
+          student_registration_id?: string | null
           certificate_number: string
           course: string
           created_at?: string
@@ -34,6 +36,7 @@ export type Database = {
           student_name: string
         }
         Update: {
+          student_registration_id?: string | null
           certificate_number?: string
           course?: string
           created_at?: string
@@ -142,6 +145,10 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      lookup_student_certificates: {
+        Args: { p_name: string; p_document: string; p_identity: string; p_phone?: string }
+        Returns: { certificate_number: string; student_name: string; course: string; issued_on: string; status: string }[]
+      }
       consume_form_request: {
         Args: { p_key: string; p_limit: number }
         Returns: boolean
