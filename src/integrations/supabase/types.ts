@@ -146,7 +146,7 @@ export type Database = {
     }
     Functions: {
       lookup_student_certificates: {
-        Args: { p_name: string; p_document: string; p_identity: string; p_phone?: string }
+        Args: { p_identity: string; p_phone?: string }
         Returns: { certificate_number: string; student_name: string; course: string; issued_on: string; status: string }[]
       }
       consume_form_request: {
