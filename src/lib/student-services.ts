@@ -21,11 +21,9 @@ export function photoIssue(photo: {size:number;type:string} | null) {
 }
 
 export const studentCertificateLookupSchema = z.object({
- name: z.string().trim().min(2,'Enter your registered full name.').max(100),
- document: z.enum(['nid','passport']),
  identity: z.string().trim().min(5,'Enter your complete identity number.').max(30),
  phone: z.string().trim().max(20).optional().default(''),
 }).superRefine((value,ctx)=>{
- if (!(value.document==='nid' ? /^\d{5,30}$/ : /^[a-zA-Z0-9 -]{5,30}$/).test(value.identity)) ctx.addIssue({code:'custom',path:['identity'],message:'Enter a valid identity number.'});
+ if (!(/^[a-zA-Z0-9 -]{5,30}$/).test(value.identity)) ctx.addIssue({code:'custom',path:['identity'],message:'Enter a valid identity number.'});
  if(value.phone && !courseInquirySchema.shape.phone.safeParse(value.phone).success) ctx.addIssue({code:'custom',path:['phone'],message:'Enter a valid phone number.'});
 });
