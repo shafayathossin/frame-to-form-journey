@@ -1,0 +1,59 @@
+name: Export original academy media
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/export-academy-media.yml'
+permissions:
+  contents: read
+jobs:
+  export:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Collect original assets
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import pathlib, shutil, json, urllib.request
+          out=pathlib.Path('academy-media-export')
+          out.mkdir(exist_ok=True)
+          report={}
+          names='c654d26dcafad152 bbf7e7b7b544e5aa 3d25da623779f7da 800b2f0309b3a34b 42146aca0ff874d6 f8809c62d87d447e 57ed8d6773d17840 886151222f99742b 7c66f053006b19ae c46df7bf8e9cbc38 23474fee00361df2'.split()
+          for name in names:
+              path=pathlib.Path('public/site-assets')/(name+'.jpg')
+              if path.is_file():
+                  shutil.copyfile(path,out/path.name)
+                  report[path.name]='copied from repository'
+              else: report[path.name]='missing'
+          path=pathlib.Path('src/assets/bca-logo-transparent.png')
+          if path.is_file():
+              shutil.copyfile(path,out/path.name)
+              report[path.name]='copied from repository'
+          manifests=[pathlib.Path('src/assets/bca-hero-banner.jpg.asset.json')]
+          manifests += [pathlib.Path('src/assets/student-media')/(n+'.jpg.asset.json') for n in 'IMG_0158 IMG_0160 IMG_0165 IMG_0263 IMG_0326 IMG_0168 IMG_0126 IMG_0325 IMG_0327 IMG_0328 IMG_0330 IMG_0329'.split()]
+          manifests += [pathlib.Path('src/assets/student-media')/(n+'.mp4.asset.json') for n in 'IMG_0161 IMG_0306 IMG_0308 IMG_0320 IMG_0321 IMG_0337'.split()]
+          base='https://id-preview--b6903d5a-6733-47bd-9c66-90e2934330ab.lovable.app'
+          for path in manifests:
+              name=path.name.removesuffix('.asset.json')
+              try:
+                  d=json.loads(path.read_text())
+                  assert d['url'].startswith('/__l5e/assets-v1/')
+                  req=urllib.request.Request(base+d['url'],headers={'User-Agent':'Mozilla/5.0'})
+                  with urllib.request.urlopen(req,timeout=20) as r:
+                      expected=d['content_type']
+                      data=r.read(d['size']+1)
+                      assert len(data)==d['size'], 'asset length mismatch'
+                      assert (expected=='image/jpeg' and data[:3]==b'\xff\xd8\xff') or (expected=='video/mp4' and data[4:8]==b'ftyp'), 'invalid asset signature'
+                  (out/name).write_bytes(data)
+                  report[name]='downloaded and checked'
+              except Exception as e: report[name]='unavailable: '+str(e)
+          (out/'MEDIA-REPORT.json').write_text(json.dumps(report,indent=2))
+          print(json.dumps(report,indent=2))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: academy-original-media
+          path: academy-media-export/
+          retention-days: 14
