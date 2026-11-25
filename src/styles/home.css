@@ -358,3 +358,13 @@
 .certificate-steps p { grid-column:2; margin-top:4px; }
 .certificate-reference-layout .certificate-tool button[type=submit] { border-radius:10px; min-height:52px; }
 @media(max-width:800px) { .certificate-reference-layout { grid-template-columns:1fr; gap:24px; } .certificate-reference-hero,.certificate-reference-layout .certificate-tool,.certificate-steps { grid-column:1; grid-row:auto; } .certificate-reference-hero { padding-top:0; } .certificate-reference-layout .certificate-tool { grid-row:2; } .certificate-steps { grid-row:3; } }
+
+/* Portrait student recordings: preserve the full vertical frame. */
+.student-media-row:has(.video-still video) { margin-top:36px; }
+.student-media-row:has(.video-still video) > h4 { margin-bottom:18px; font-weight:700; }
+.student-media-row:has(.video-still video) .video-grid { grid-template-columns:repeat(4,minmax(0,1fr)); gap:24px; align-items:start; }
+.student-media-row .video-still:has(video) { aspect-ratio:9/16; height:auto; overflow:hidden; border-radius:12px; background:var(--academy-ink); }
+.student-media-row .video-still:has(video) video { display:block; position:absolute; inset:0; width:100%; height:100%; aspect-ratio:auto; object-fit:contain; border-radius:inherit; }
+.student-media-row .video-still:has(video) .video-expand { z-index:2; }
+@media(max-width:1000px) { .student-media-row:has(.video-still video) .video-grid { grid-template-columns:repeat(3,minmax(0,1fr)); gap:16px; } }
+@media(max-width:650px) { .student-media-row:has(.video-still video) .video-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; } }
