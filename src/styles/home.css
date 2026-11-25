@@ -307,3 +307,20 @@
   .certificate-result dl { grid-template-columns:1fr; gap:4px; }
   .certificate-result dd { margin-bottom:12px; }
 }
+/* Academy homepage: non-sticky navigation and editorial course foundations. */
+.academy-home .academy-header { position:relative; top:auto; }
+.academy-home .academy-brand-banner { padding-bottom:0; }
+.academy-home .academy-brand-banner + .academy-facts { margin-top:24px; }
+.academy-home main { background:var(--academy-paper); }
+.course-includes { background:var(--academy-paper); }
+.course-includes .academy-section-heading { padding-bottom:28px; border-bottom:1px solid var(--academy-line); }
+.course-includes .course-benefits { gap:14px; margin:28px 0 0; }
+.course-includes .course-benefits li { align-items:center; padding:20px; min-height:78px; background:var(--academy-tint); border:1px solid var(--academy-line); border-radius:12px; font-size:14px; }
+.course-includes .course-benefits svg { box-sizing:content-box; padding:8px; border-radius:50%; background:var(--academy-paper); }
+.course-includes .course-support { border:0; padding:0; margin-top:24px; gap:18px; }
+.course-includes .course-support > div { padding:clamp(22px,3vw,36px); border:1px solid var(--academy-line); border-radius:12px; background:var(--academy-tint); min-width:0; }
+.course-includes .course-support > div:first-child { background:var(--academy-ink); color:var(--academy-on-dark); }
+.course-includes .course-support > div:first-child :is(h3,ul) { color:var(--academy-on-dark); }
+.course-includes .course-support > div:last-child p + p { margin-top:12px; }
+@media(max-width:950px) { .course-includes .course-benefits { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+@media(max-width:650px) { .academy-home .academy-brand-banner + .academy-facts { margin-top:16px; } .course-includes .course-benefits,.course-includes .course-support { grid-template-columns:1fr; } .course-includes .course-benefits li { padding:14px; min-height:60px; } }
