@@ -53,7 +53,7 @@ export const verifyStudentCertificate = createServerFn({method:'POST'})
   const key='student-certificate:'+Array.from(new Uint8Array(digest),b=>b.toString(16).padStart(2,'0')).join('');
   const {data:allowed,error:limitError}=await supabaseAdmin.rpc('consume_form_request',{p_key:key,p_limit:10});
   if(limitError || !allowed)throw new Error('Please wait before checking another certificate.');
-  const {data:records,error}=await supabaseAdmin.rpc('lookup_student_certificates',{p_name:data.name,p_document:data.document,p_identity:data.identity,p_phone:data.phone});
+  const {data:records,error}=await supabaseAdmin.rpc('lookup_student_certificates',{p_identity:data.identity,p_phone:data.phone});
   if(error)throw new Error('Certificate verification is unavailable. Please try again.');
   return {records:records ?? []};
  });
