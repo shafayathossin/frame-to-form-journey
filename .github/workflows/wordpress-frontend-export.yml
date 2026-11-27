@@ -1,0 +1,25 @@
+name: WordPress frontend export
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/wordpress-frontend-export.yml'
+      - 'scripts/export-wordpress-frontend.mjs'
+permissions:
+  contents: read
+jobs:
+  export:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node scripts/export-wordpress-frontend.mjs
+      - run: unzip -t wordpress-export/original-frontend.zip
+      - uses: actions/upload-artifact@v4
+        with:
+          name: original-academy-frontend
+          path: wordpress-export/
+          if-no-files-found: error
+          retention-days: 14
