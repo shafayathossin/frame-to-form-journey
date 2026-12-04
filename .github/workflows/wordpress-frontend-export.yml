@@ -76,3 +76,9 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: gh release upload "academy-source-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}" Bangladesh-Chef-Academy-Optimized-Frontend.zip
+      - name: Upload optimized frontend for integration
+        uses: actions/upload-artifact@v4
+        with:
+          name: academy-optimized-frontend
+          path: Bangladesh-Chef-Academy-Optimized-Frontend.zip
+          retention-days: 1
