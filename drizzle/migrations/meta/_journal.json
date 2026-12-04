@@ -15,6 +15,13 @@
       "when": 1794968839425,
       "tag": "0001_student_registrations_certificates",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1796379606578,
+      "tag": "0002_student_certificate_lookup",
+      "breakpoints": true
     }
   ]
 }

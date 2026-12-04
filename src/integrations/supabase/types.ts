@@ -23,6 +23,7 @@ export type Database = {
           issued_on: string
           status: string
           student_name: string
+          student_registration_id: string | null
         }
         ComputedFields: never
         Insert: {
@@ -33,6 +34,7 @@ export type Database = {
           issued_on: string
           status?: string
           student_name: string
+          student_registration_id?: string | null
         }
         Update: {
           certificate_number?: string
@@ -42,8 +44,17 @@ export type Database = {
           issued_on?: string
           status?: string
           student_name?: string
+          student_registration_id?: string | null
         }
-        Relationships: []
+        Relationships: [
+          {
+            foreignKeyName: "academy_certificates_student_registration_id_fkey"
+            columns: ["student_registration_id"]
+            isOneToOne: false
+            referencedRelation: "student_registrations"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       course_inquiries: {
         Row: {
@@ -149,6 +160,16 @@ export type Database = {
       consume_form_request: {
         Args: { p_key: string; p_limit: number }
         Returns: boolean
+      }
+      lookup_student_certificates: {
+        Args: { p_identity: string; p_phone?: string }
+        Returns: {
+          certificate_number: string
+          course: string
+          issued_on: string
+          status: string
+          student_name: string
+        }[]
       }
     }
     Enums: {
