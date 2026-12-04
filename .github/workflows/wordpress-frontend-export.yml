@@ -6,7 +6,7 @@ on:
       - '.github/workflows/wordpress-frontend-export.yml'
       - 'scripts/export-wordpress-frontend.mjs'
 permissions:
-  contents: read
+  contents: write
 jobs:
   export:
     runs-on: ubuntu-latest
@@ -17,9 +17,16 @@ jobs:
           node-version: '22'
       - run: node scripts/export-wordpress-frontend.mjs
       - run: unzip -t wordpress-export/original-frontend.zip
-      - uses: actions/upload-artifact@v4
-        with:
-          name: original-academy-frontend
-          path: wordpress-export/
-          if-no-files-found: error
-          retention-days: 14
+      - name: Package recovered source and media
+        run: |
+          node -e "const r=require('./wordpress-export/media-recovery-report.json');if(r.some(x=>x.status!=='recovered'))process.exit(1)"
+          cd wordpress-export
+          zip -qr ../Bangladesh-Chef-Academy-Original-Source.zip .
+          cd ..
+          unzip -t Bangladesh-Chef-Academy-Original-Source.zip
+      - name: Save private repository release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          tag="academy-source-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
+          gh release create "$tag" Bangladesh-Chef-Academy-Original-Source.zip --target "$GITHUB_SHA" --title "Academy original source export" --notes "Original frontend and validated recovered media. Source package only, not an installable WordPress plugin." --prerelease
