@@ -357,6 +357,10 @@
 .certificate-steps article>span { grid-row:1 / span 2; margin:0; background:var(--academy-tint); color:var(--academy-leaf); }
 .certificate-steps p { grid-column:2; margin-top:4px; }
 .certificate-reference-layout .certificate-tool button[type=submit] { border-radius:10px; min-height:52px; }
+.certificate-tabs { display:grid; grid-template-columns:1fr 1fr; gap:6px; padding:4px; margin-bottom:20px; background:var(--academy-tint); border:1px solid var(--academy-line); border-radius:10px; }
+.certificate-tabs button { padding:10px 12px; border:0; border-radius:7px; background:transparent; color:var(--academy-subtle); font:700 12px/1.3 Manrope,sans-serif; cursor:pointer; transition:background .18s ease,color .18s ease,box-shadow .18s ease; }
+.certificate-tabs button[aria-selected=true] { background:var(--academy-paper); color:var(--academy-ink); box-shadow:0 1px 3px rgba(0,0,0,.08); }
+.certificate-tabs button:focus-visible { outline:2px solid var(--academy-leaf); outline-offset:2px; }
 @media(max-width:800px) { .certificate-reference-layout { grid-template-columns:1fr; gap:24px; } .certificate-reference-hero,.certificate-reference-layout .certificate-tool,.certificate-steps { grid-column:1; grid-row:auto; } .certificate-reference-hero { padding-top:0; } .certificate-reference-layout .certificate-tool { grid-row:2; } .certificate-steps { grid-row:3; } }
 
 /* Portrait student recordings: preserve the full vertical frame. */

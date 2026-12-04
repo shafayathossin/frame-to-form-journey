@@ -1,5 +1,5 @@
 import { describe,it,expect } from 'vitest';
-import {registrationSchema,certificateLookupSchema,photoIssue,maxPhotoBytes} from './student-services';
+import {registrationSchema,certificateLookupSchema,studentCertificateLookupSchema,photoIssue,maxPhotoBytes} from './student-services';
 const entry={name:'Student',phone:'+8801974378067',email:'student@example.com',course:'japanese-cuisine',location:'Sylhet',address:'Example address',passport_number:'A1234567',nid_number:'1234567890',website:''};
 describe('Student registration rules',()=>{
  for(const field of ['name','phone','email','location','address','passport_number','nid_number']) it(`requires ${field}`,()=>expect(registrationSchema.safeParse({...entry,[field]:''}).success).toBe(false));
@@ -11,4 +11,10 @@ describe('Student registration rules',()=>{
  it('limits photos to 5 MB',()=>{expect(photoIssue({size:maxPhotoBytes,type:'image/png'})).toBe('');expect(photoIssue({size:maxPhotoBytes+1,type:'image/png'})).not.toBe('');});
  it('rejects non-photo uploads',()=>expect(photoIssue({size:10,type:'application/pdf'})).not.toBe(''));
  it('requires an exact certificate number',()=>{expect(certificateLookupSchema.safeParse({number:'%'}).success).toBe(false);expect(certificateLookupSchema.parse({number:'bca-123456'}).number).toBe('BCA-123456');});
+ it('accepts passport or NID with optional phone for student lookup',()=>{
+  expect(studentCertificateLookupSchema.safeParse({identity:'A1234567',phone:''}).success).toBe(true);
+  expect(studentCertificateLookupSchema.safeParse({identity:'1234567890',phone:'+8801974378067'}).success).toBe(true);
+  expect(studentCertificateLookupSchema.safeParse({identity:'123',phone:''}).success).toBe(false);
+  expect(studentCertificateLookupSchema.safeParse({identity:'1234567890',phone:'bad'}).success).toBe(false);
+ });
 });

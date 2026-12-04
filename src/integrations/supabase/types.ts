@@ -16,7 +16,6 @@ export type Database = {
     Tables: {
       academy_certificates: {
         Row: {
-          student_registration_id: string | null
           certificate_number: string
           course: string
           created_at: string
@@ -24,9 +23,10 @@ export type Database = {
           issued_on: string
           status: string
           student_name: string
+          student_registration_id: string | null
         }
+        ComputedFields: never
         Insert: {
-          student_registration_id?: string | null
           certificate_number: string
           course: string
           created_at?: string
@@ -34,9 +34,9 @@ export type Database = {
           issued_on: string
           status?: string
           student_name: string
+          student_registration_id?: string | null
         }
         Update: {
-          student_registration_id?: string | null
           certificate_number?: string
           course?: string
           created_at?: string
@@ -44,8 +44,17 @@ export type Database = {
           issued_on?: string
           status?: string
           student_name?: string
+          student_registration_id?: string | null
         }
-        Relationships: []
+        Relationships: [
+          {
+            foreignKeyName: "academy_certificates_student_registration_id_fkey"
+            columns: ["student_registration_id"]
+            isOneToOne: false
+            referencedRelation: "student_registrations"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       course_inquiries: {
         Row: {
@@ -57,6 +66,7 @@ export type Database = {
           name: string
           phone: string
         }
+        ComputedFields: never
         Insert: {
           course: string
           created_at?: string
@@ -83,6 +93,7 @@ export type Database = {
           requests: number
           window_start: string
         }
+        ComputedFields: never
         Insert: {
           key: string
           requests?: number
@@ -110,6 +121,7 @@ export type Database = {
           photo_path: string
           status: string
         }
+        ComputedFields: never
         Insert: {
           address: string
           course: string
@@ -145,13 +157,19 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
-      lookup_student_certificates: {
-        Args: { p_identity: string; p_phone?: string }
-        Returns: { certificate_number: string; student_name: string; course: string; issued_on: string; status: string }[]
-      }
       consume_form_request: {
         Args: { p_key: string; p_limit: number }
         Returns: boolean
+      }
+      lookup_student_certificates: {
+        Args: { p_identity: string; p_phone?: string }
+        Returns: {
+          certificate_number: string
+          course: string
+          issued_on: string
+          status: string
+          student_name: string
+        }[]
       }
     }
     Enums: {
