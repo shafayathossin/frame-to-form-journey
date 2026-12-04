@@ -6,6 +6,7 @@ on:
       - '.github/workflows/wordpress-frontend-export.yml'
       - 'scripts/export-wordpress-frontend.mjs'
       - 'scripts/prepare-wordpress-landing.mjs'
+      - 'scripts/build-wordpress-landing.mjs'
 permissions:
   contents: write
 jobs:
@@ -25,9 +26,12 @@ jobs:
           test -f wordpress-export/landing-page/src/lib/wordpress-api.ts
           test -f wordpress-export/landing-page/src/routes/index.tsx
           node -e "const fs=require('fs');const m=require('./wordpress-export/lovable-media-manifest.json');for(const a of m){if(!fs.existsSync('wordpress-export/landing-page/public'+a.url))throw Error(a.url)}"
+      - name: Compile standalone landing
+        run: node scripts/build-wordpress-landing.mjs
       - name: Package recovered source and media
         run: |
           node -e "const r=require('./wordpress-export/media-recovery-report.json');if(r.some(x=>x.status!=='recovered'))process.exit(1)"
+          rm -rf wordpress-export/landing-page/node_modules
           cd wordpress-export
           zip -qr ../Bangladesh-Chef-Academy-Original-Source.zip .
           cd ..
@@ -38,3 +42,10 @@ jobs:
         run: |
           tag="academy-source-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
           gh release create "$tag" Bangladesh-Chef-Academy-Original-Source.zip --target "$GITHUB_SHA" --title "Academy original source export" --notes "Original frontend and validated recovered media. Source package only, not an installable WordPress plugin." --prerelease
+      - name: Transfer compiled frontend
+        continue-on-error: true
+        uses: actions/upload-artifact@v4
+        with:
+          name: academy-compiled-landing
+          path: wordpress-export/landing-page/dist/
+          retention-days: 1
