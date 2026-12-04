@@ -49,3 +49,30 @@ jobs:
           name: academy-compiled-landing
           path: wordpress-export/landing-page/dist/
           retention-days: 1
+      - name: Optimize production media
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y ffmpeg
+          python - <<'PY'
+          from pathlib import Path
+          import subprocess
+          root=Path('wordpress-export/landing-page/dist')
+          for f in root.rglob('*'):
+              if f.suffix.lower() not in ('.mp4','.mov','.webm'): continue
+              tmp=f.with_name(f.stem+'.optimized'+f.suffix)
+              codec='libvpx-vp9' if f.suffix.lower()=='.webm' else 'libx264'
+              args=['ffmpeg','-nostdin','-loglevel','error','-y','-i',str(f),'-vf',"scale='min(720,iw)':-2",'-c:v',codec,'-crf','29','-an']
+              if codec=='libx264': args+=['-preset','fast','-movflags','+faststart']
+              result=subprocess.run(args+[str(tmp)])
+              if result.returncode==0 and tmp.stat().st_size<f.stat().st_size: tmp.replace(f)
+              else: tmp.unlink(missing_ok=True)
+          PY
+          cd wordpress-export/landing-page/dist
+          zip -qr ../../../Bangladesh-Chef-Academy-Optimized-Frontend.zip .
+          cd ../../..
+          unzip -t Bangladesh-Chef-Academy-Optimized-Frontend.zip
+          du -h Bangladesh-Chef-Academy-Optimized-Frontend.zip
+      - name: Publish optimized production frontend
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release upload "academy-source-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}" Bangladesh-Chef-Academy-Optimized-Frontend.zip
