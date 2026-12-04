@@ -5,6 +5,7 @@ on:
     paths:
       - '.github/workflows/wordpress-frontend-export.yml'
       - 'scripts/export-wordpress-frontend.mjs'
+      - 'scripts/prepare-wordpress-landing.mjs'
 permissions:
   contents: write
 jobs:
@@ -17,6 +18,13 @@ jobs:
           node-version: '22'
       - run: node scripts/export-wordpress-frontend.mjs
       - run: unzip -t wordpress-export/original-frontend.zip
+      - name: Prepare independent WordPress landing source
+        run: node scripts/prepare-wordpress-landing.mjs
+      - name: Validate landing source
+        run: |
+          test -f wordpress-export/landing-page/src/lib/wordpress-api.ts
+          test -f wordpress-export/landing-page/src/routes/index.tsx
+          node -e "const fs=require('fs');const m=require('./wordpress-export/lovable-media-manifest.json');for(const a of m){if(!fs.existsSync('wordpress-export/landing-page/public'+a.url))throw Error(a.url)}"
       - name: Package recovered source and media
         run: |
           node -e "const r=require('./wordpress-export/media-recovery-report.json');if(r.some(x=>x.status!=='recovered'))process.exit(1)"
