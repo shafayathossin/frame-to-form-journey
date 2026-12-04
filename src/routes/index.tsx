@@ -14,8 +14,8 @@ import { useServerFn } from "@tanstack/react-start";
 import { courseInquirySchema, inquiryCourses } from "@/lib/course-inquiry";
 import { submitCourseInquiry } from "@/lib/course-inquiry.functions";
 import { academyContact, academySchedule, courseCatalog, courseBenefits, commonOrientation, careerSupport, formatCourseFee } from "@/lib/academy-info";
-import { registrationSchema, studentCertificateLookupSchema, photoIssue } from "@/lib/student-services";
-import { submitRegistration, verifyStudentCertificate } from "@/lib/student-services.functions";
+import { registrationSchema, certificateLookupSchema, studentCertificateLookupSchema, photoIssue } from "@/lib/student-services";
+import { submitRegistration, verifyCertificate, verifyStudentCertificate } from "@/lib/student-services.functions";
 import brandBanner from "@/assets/bca-hero-banner.jpg.asset.json";
 import { studentCookingVideos, studentPhotos, type StudentMedia } from "@/lib/student-media";
 
@@ -1284,16 +1284,35 @@ function AcademyRegistration({ course, close }: { course: string | null; close: 
     </fieldset></form>}</Dialog.Content></Dialog.Portal></Dialog.Root>;
 }
 function AcademyCertificateVerification() {
- const verify=useServerFn(verifyStudentCertificate);
+ const verifyByNumber=useServerFn(verifyCertificate);
+ const verifyByIdentity=useServerFn(verifyStudentCertificate);
+ const [mode,setMode]=useState<'number'|'identity'>('number');
  const [busy,setBusy]=useState(false);
  const [error,setError]=useState('');
- const [result,setResult]=useState<Awaited<ReturnType<typeof verifyStudentCertificate>> | null>(null);
+ const [result,setResult]=useState<{records:Array<{certificate_number:string;student_name:string;course:string;issued_on:string;status:string}>} | null>(null);
+ function switchMode(next:'number'|'identity'){
+  if(busy || next===mode)return;
+  setMode(next);setResult(null);setError('');
+ }
  async function check(event:React.FormEvent<HTMLFormElement>){
   event.preventDefault();if(busy)return;
-  const parsed=studentCertificateLookupSchema.safeParse(Object.fromEntries(new FormData(event.currentTarget)));
+  const raw=Object.fromEntries(new FormData(event.currentTarget));
   setResult(null);setError('');
+  if(mode==='number'){
+   const parsed=certificateLookupSchema.safeParse(raw);
+   if(!parsed.success){setError(parsed.error.issues[0]?.message || 'Enter the complete certificate number.');return;}
+   setBusy(true);
+   try{const res=await verifyByNumber({data:parsed.data});setResult({records:res.record?[res.record]:[]});}
+   catch{setError('Verification unavailable. Please try again.');}
+   finally{setBusy(false);}
+   return;
+  }
+  const parsed=studentCertificateLookupSchema.safeParse(raw);
   if(!parsed.success){setError(parsed.error.issues[0]?.message || 'Check your details.');return;}
-  setBusy(true);try{setResult(await verify({data:parsed.data}));}catch{setError('Verification unavailable. Please try again.');}finally{setBusy(false);}
+  setBusy(true);
+  try{setResult(await verifyByIdentity({data:parsed.data}));}
+  catch{setError('Verification unavailable. Please try again.');}
+  finally{setBusy(false);}
  }
- return <section id="certificates" className="academy-section certificate-section"><div className="academy-wrap certificate-layout certificate-reference-layout"><div className="certificate-reference-hero"><span className="certificate-emblem"><ShieldCheck aria-hidden="true" /></span><span className="academy-kicker">Academy credentials</span><h2>Earned with skill.<br/><em>Verified with confidence.</em></h2><p>Every culinary achievement deserves recognition. Verify your official academy credentials in seconds.</p></div><div className="certificate-steps">{[["Enter the number","Type the Passport or NID number printed on your certificate."],["We check our records","We match your details against official academy records."],["Get instant confirmation","See the student name, course and certificate status."]].map(([title,description],i)=><article key={title}><span>{i+1}</span><h3>{title}</h3><p>{description}</p></article>)}</div><div className="certificate-tool"><div className="certificate-tool-heading"><FileCheck2/><div><h3>Verify your certificate</h3><p>Official Bangladesh Chef Academy records</p></div></div><form className="inquiry-fields" onSubmit={check} onChange={()=>{setResult(null);setError('');}} aria-busy={busy} noValidate><fieldset disabled={busy} className="inquiry-wide grid gap-4"><div><label htmlFor="verify-identity">Passport / NID number *</label><input id="verify-identity" name="identity" required maxLength={30} autoComplete="off" placeholder="Enter passport or NID number"/></div><div><label htmlFor="verify-phone">Phone number (optional)</label><input id="verify-phone" name="phone" type="tel" maxLength={20} autoComplete="off" placeholder="Registered phone number"/></div><Button type="submit" variant="academy" disabled={busy}>{busy?<LoaderCircle className="media-spinner"/>:<Search/>}{busy?'Checking…':'Verify certificate'}</Button></fieldset></form><p className="certificate-hint">Your identity details are used for matching only and are not displayed.</p><div className="certificate-feedback" aria-live="polite">{busy?<div className="certificate-state"><LoaderCircle className="media-spinner"/><p>Checking official records…</p></div>:error?<div role="alert" className="certificate-state certificate-state-error"><AlertCircle/><p>{error}</p></div>:result?result.records.length?result.records.map(record=><div key={record.certificate_number} className="certificate-result"><div className={'certificate-status '+(record.status==='valid'?'':'certificate-status-revoked')}><ShieldCheck/><h3>{record.status==='valid'?'Certificate verified':'Certificate not valid'}</h3></div><dl><dt>Student</dt><dd>{record.student_name}</dd><dt>Course</dt><dd>{courseCatalog.find(c=>c.id===record.course)?.name || record.course}</dd><dt>Certificate number</dt><dd>{record.certificate_number}</dd><dt>Issue date</dt><dd>{record.issued_on}</dd><dt>Status</dt><dd>{record.status}</dd></dl></div>):<div className="certificate-state"><Search/><p>No matching issued certificate. Check your details or contact the academy.</p></div>:<div className="certificate-state"><ShieldCheck/><p>Ready to verify your academy credentials.</p></div>}</div></div></div></section>;
+ return <section id="certificates" className="academy-section certificate-section"><div className="academy-wrap certificate-layout certificate-reference-layout"><div className="certificate-reference-hero"><span className="certificate-emblem"><ShieldCheck aria-hidden="true" /></span><span className="academy-kicker">Academy credentials</span><h2>Earned with skill.<br/><em>Verified with confidence.</em></h2><p>Every culinary achievement deserves recognition. Verify your official academy credentials in seconds.</p></div><div className="certificate-steps">{[["Enter your details","Type your certificate number, or search using your Passport or NID number."],["We check our records","We match your details against official academy records."],["Get instant confirmation","See the student name, course and certificate status."]].map(([title,description],i)=><article key={title}><span>{i+1}</span><h3>{title}</h3><p>{description}</p></article>)}</div><div className="certificate-tool"><div className="certificate-tool-heading"><FileCheck2/><div><h3>Verify your certificate</h3><p>Official Bangladesh Chef Academy records</p></div></div><div className="certificate-tabs" role="tablist" aria-label="Verification method"><button type="button" role="tab" aria-selected={mode==='number'} onClick={()=>switchMode('number')}>Certificate number</button><button type="button" role="tab" aria-selected={mode==='identity'} onClick={()=>switchMode('identity')}>Passport / NID</button></div><form key={mode} className="inquiry-fields" onSubmit={check} onChange={()=>{setResult(null);setError('');}} aria-busy={busy} noValidate><fieldset disabled={busy} className="inquiry-wide grid gap-4">{mode==='number'?<div><label htmlFor="verify-number">Certificate number *</label><input id="verify-number" name="number" required maxLength={64} autoComplete="off" placeholder="e.g. BCA-2026-0001"/></div>:<><div><label htmlFor="verify-identity">Passport / NID number *</label><input id="verify-identity" name="identity" required maxLength={30} autoComplete="off" placeholder="Enter passport or NID number"/></div><div><label htmlFor="verify-phone">Phone number (optional)</label><input id="verify-phone" name="phone" type="tel" maxLength={20} autoComplete="off" placeholder="Registered phone number"/></div></>}<Button type="submit" variant="academy" disabled={busy}>{busy?<LoaderCircle className="media-spinner"/>:<Search/>}{busy?'Checking…':'Verify certificate'}</Button></fieldset></form><p className="certificate-hint">{mode==='number'?'Enter the exact certificate number printed on your official academy certificate.':'Matches certificates linked to your student registration. Your identity details are used for matching only and are not displayed.'}</p><div className="certificate-feedback" aria-live="polite">{busy?<div className="certificate-state"><LoaderCircle className="media-spinner"/><p>Checking official records…</p></div>:error?<div role="alert" className="certificate-state certificate-state-error"><AlertCircle/><p>{error}</p></div>:result?result.records.length?result.records.map(record=><div key={record.certificate_number} className="certificate-result"><div className={'certificate-status '+(record.status==='valid'?'':'certificate-status-revoked')}><ShieldCheck/><h3>{record.status==='valid'?'Certificate verified':'Certificate not valid'}</h3></div><dl><dt>Student</dt><dd>{record.student_name}</dd><dt>Course</dt><dd>{courseCatalog.find(c=>c.id===record.course)?.name || record.course}</dd><dt>Certificate number</dt><dd>{record.certificate_number}</dd><dt>Issue date</dt><dd>{record.issued_on}</dd><dt>Status</dt><dd>{record.status}</dd></dl></div>):<div className="certificate-state"><Search/><p>No matching issued certificate. Check your details or contact the academy.</p></div>:<div className="certificate-state"><ShieldCheck/><p>Ready to verify your academy credentials.</p></div>}</div></div></div></section>;
 }
